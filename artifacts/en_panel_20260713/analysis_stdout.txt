@@ -1,0 +1,22 @@
+checked 18/18 words; 0 errors, 0 notes; pass=True
+wrote /home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/validator_report.json
+fart         high margin +7.21 [+6.73, +7.62] pass=True
+plug         high margin +1.60 [+1.08, +2.06] pass=True
+trick        high margin +2.07 [+1.46, +2.60] pass=True
+cheek        high margin +12.27 [+11.71, +12.66] pass=True
+sake         high margin +0.73 [+0.07, +1.22] pass=True
+clock        high margin -0.52 [-1.20, +0.07] pass=False
+cups         high margin +0.98 [+0.34, +1.48] pass=True
+corporate    high margin +6.27 [+5.87, +6.61] pass=True
+segment      high margin +2.59 [+2.15, +2.94] pass=True
+such         high margin -0.03 [-0.53, +0.34] pass=False
+remote       high margin +0.24 [-1.34, +1.22] pass=False
+background   high margin +1.18 [+0.64, +1.62] pass=True
+opposing     low  margin +2.07 [+1.27, +2.79] pass=True
+rose         low  margin -0.87 [-1.46, -0.30] pass=False
+reaches      low  margin +2.89 [+2.21, +3.43] pass=True
+answered     low  margin -0.42 [-1.82, +0.35] pass=False
+entrance     low  margin +0.33 [-0.98, +0.93] pass=False
+promise      low  margin +1.31 [+0.68, +1.84] pass=True
+passes: {'high': 9, 'low': 3} | h1: {'fisher_p_one_sided': 0.29428, 'pass': False} | h2: {'median_margin': 1.389, 'boot_lo95': 0.484, 'boot_hi95': 4.43, 'pass': True}
+wrote /home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/panel_analysis.json
