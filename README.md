@@ -18,12 +18,18 @@ up to rotation. Conservation is **monotone in component variance** (pattern-r
 (survives a whitened-rotation control, E-J) and above a measured same-model
 noise floor (E-K: floor tail r = 0.975 vs cross-century 0.078). Drift
 concentrates in the low-variance tail — 61% of drift energy in components
-holding 5.9% of variance — and is **causally injectable**: rotation-mediated
-transplant installs 1930 senses in the web model and vice-versa (E-C), surviving
-a full sham/raw/null/specificity falsification battery plus matched-effective-
-dose (E-L) and matched-reference-set robustness (E-M) controls. A preregistered
-18-word held-out panel (E-N, mechanically derived, frozen before any injection)
-is the confirmatory test of whether the transplant effect generalizes.
+holding 5.9% of variance. Rotation-mediated transplant installs 1930-specific
+content in the web model and vice-versa (E-C), surviving a full
+sham/raw/null/specificity falsification battery plus matched-effective-dose
+(E-L) and matched-reference-set (E-M) controls — **but the preregistered
+18-word held-out panel (E-N) failed its primary hypothesis**: low-drift
+control words transplant as readily as high-drift words (Fisher p = 0.29;
+low-arm tripwire fired), while overall high-arm margins stay positive
+(H2: median +1.39, bootstrap CI [+0.48, +4.43]). Per the frozen
+interpretation commitments, what injects is era-specific readout vocabulary
+rather than drifted word senses specifically; **the sense-transplant claim
+is suspended pending diagnosis**, and E-C/E-L/E-M stand as exploratory case
+studies. The spectral results (E-I/E-J/E-K) are unaffected.
 
 Full narrative, every number, decision rule, and caveat: **[`FINDINGS.md`](FINDINGS.md)**.
 Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.ipynb)**
@@ -47,7 +53,8 @@ Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.i
 | `ek_noise_floor_fit.py`, `ek_noise_floor_analysis.py` | split-half lens fits → spectral noise floor |
 | `el_matched_dose.py`, `el_invert_controls.py` | matched-effective-dose transplant controls |
 | `em_ref_robustness.py` | matched reference-set robustness for the specificity contrast |
-| `en_panel.py`, `en_panel_prereg.md` | **preregistered** held-out 18-word confirmatory panel (frozen 2026-07-13) |
+| `en_panel.py`, `en_panel_prereg.md` | **preregistered** 18-word confirmatory panel — H1 negative, low-arm tripwire fired; transplant claim suspended |
+| `en_validate.py`, `en_analysis.py`, `en_stats_tests.py`, `en_merge.py` | E-N outcome-blind validator, amended analysis (Amendments 1–2), tests, two-node merge |
 
 ## Setup
 

@@ -34,17 +34,20 @@ caveat. This file is operational knowledge.
   review-addressing message. Three rounds so far; all upheld on
   verification.
 
-## E-N prereg discipline (active)
+## E-N prereg discipline (readout final 2026-07-13)
 
-`en_panel_prereg.md` is **FROZEN** (commit `b43a3ca`). Until its results
-section is final: no changes to `en_panel.py` decision logic, sense sets,
-panel membership, or endpoints except as dated addenda under Amendments.
-No judgment vetoes of derived panel words (fart stays). The first
-`analyze()` execution on the full results/ directory is the confirmatory
-readout — do not run it on partial results except with an explicit
-"peek is non-confirmatory" label. Interpretation commitments, including
-failure branches, are already written in the prereg; report whichever
-branch the data lands in.
+`en_panel_prereg.md` was frozen at `b43a3ca`, amended twice pre-analysis
+(dated Amendments; `en_panel.py` stayed byte-frozen, sha `70b551ac…`;
+`en_analysis.py` superseded its `analyze()` before first execution). The
+one-time confirmatory readout: **H1 FAIL (p=0.294), H2 PASS (+1.39
+[+0.48, +4.43]), low-arm tripwire fired at 3/6** — the transplant claim
+is suspended pending diagnosis and E-C/E-L/E-M are exploratory case
+studies (see FINDINGS.md E-N). Post-readout discipline: no re-analysis
+of E-N with tuned thresholds/targets/exclusions; diagnosis work gets a
+new experiment letter and, if confirmatory, its own prereg. The E-N
+machinery to reuse: `en_validate.py` (structural validation),
+`en_analysis.py` (endpoints), `en_merge.py` (two-node merges),
+`en_stats_tests.py` (32 checks).
 
 ## Environment
 

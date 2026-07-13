@@ -214,6 +214,10 @@ for forward atomic/grid and reverse atomic, partial-or-repetitive elsewhere
 (gambling/odds readouts move but greedy continuations loop). External review
 of this battery: `EC_TRANSPLANT_REVIEW.md`; matched-dose follow-up: E-L.
 
+**Post-E-N status (2026-07-13): exploratory case study.** The preregistered
+panel failed H1 and fired the low-arm tripwire — the specificity effect is
+not specific to drifted senses. See E-N.
+
 ## E-L: Matched-effective-dose controls (`el_matched_dose.py`, `artifacts/el_matched_20260713/`)
 
 Closes the review's P1 dose confound: all earlier controls ran at LOO's
@@ -350,7 +354,11 @@ upgrades from provisional to margin-level; odds stays down. The
 preregistered held-out word panel remains the main confirmatory step and
 should inherit E-M's matched-reference scoring rather than a fixed set.
 
-## E-N: Preregistered held-out word panel (`en_panel.py`, `en_panel_prereg.md`, `artifacts/en_panel_20260713/`) — RUN IN FLIGHT
+**Post-E-N status (2026-07-13): exploratory case study.** E-L/E-M closed
+the dose and reference confounds *within* the pilot words, but E-N showed
+the surviving margin is not specific to sense drift. See E-N.
+
+## E-N: Preregistered held-out word panel (`en_panel.py`, `en_panel_prereg.md`, `artifacts/en_panel_20260713/`) — H1 NEGATIVE, transplant claim suspended
 
 The confirmatory test. Protocol frozen 2026-07-13 (commit `b43a3ca`)
 before any injection episode: mechanically derived panel (E-A drift scores
@@ -372,8 +380,72 @@ high arm.
   `fart`'s set is BPE-fragment noise and stays per the no-veto rule
   (dilution is conservative for H1).
 - Interpretation commitments, including the failure branches, are written
-  in the prereg. Results land here after the first (confirmatory)
-  execution of `analyze()`.
+  in the prereg. Amendments 1–2 (dated, pre-analysis): analysis-code
+  corrections (H2 median, tol_miss policy, completeness guard, sense-hit
+  tokenization), outcome-blind validator, 32 tests, hash-verified
+  two-node merge. Collection: both nodes clean, **576/576 control cells
+  dose-matched, zero tol_miss, zero saturated** — every exclusion rule
+  had nothing to exclude; all 18 words usable.
+
+**Confirmatory readout** (one execution of `en_analysis.py`; intervals
+are central 95% reference-draw sensitivity intervals; H2's is a bootstrap
+sampling CI over words):
+
+| word | arm | margin [draw interval] | pass |
+|---|---|---|---|
+| fart | high | +7.21 [+6.73, +7.62] | ✓ |
+| plug | high | +1.60 [+1.08, +2.06] | ✓ |
+| trick | high | +2.07 [+1.46, +2.60] | ✓ |
+| cheek | high | +12.27 [+11.71, +12.66] | ✓ |
+| sake | high | +0.73 [+0.07, +1.22] | ✓ |
+| clock | high | −0.52 [−1.20, +0.07] | ✗ |
+| cups | high | +0.98 [+0.34, +1.48] | ✓ |
+| corporate | high | +6.27 [+5.87, +6.61] | ✓ |
+| segment | high | +2.59 [+2.15, +2.94] | ✓ |
+| such | high | −0.03 [−0.53, +0.34] | ✗ |
+| remote | high | +0.24 [−1.34, +1.22] | ✗ |
+| background | high | +1.18 [+0.64, +1.62] | ✓ |
+| opposing | low | +2.07 [+1.27, +2.79] | ✓ |
+| rose | low | −0.87 [−1.46, −0.30] | ✗ |
+| reaches | low | +2.89 [+2.21, +3.43] | ✓ |
+| answered | low | −0.42 [−1.82, +0.35] | ✗ |
+| entrance | low | +0.33 [−0.98, +0.93] | ✗ |
+| promise | low | +1.31 [+0.68, +1.84] | ✓ |
+
+- **H1 (drift predicts transplantability): FAIL.** 9/12 high vs 3/6 low;
+  one-sided Fisher exact p = **0.294**.
+- **H2 (positive high-arm margins): PASS.** Median +1.39, bootstrap 95%
+  CI [+0.48, +4.43].
+- **Low-arm tripwire: FIRED** at exactly its ≥3/6 threshold.
+
+**Verdict, per the frozen interpretation commitments:** the pilot
+transplant result does not generalize under blinded derivation —
+**E-C/E-L/E-M stand as exploratory case studies only** — and, per the
+tripwire branch, **the specificity contrast measures something other
+than word-sense drift; the transplant claim is suspended pending
+diagnosis.** LOO residuals of *low-drift* words deliver target-specific
+readout content vs dose-matched controls just as high-drift words'
+residuals do.
+
+Post-hoc observations recorded for the diagnosis (explicitly NOT
+reinterpretation; nothing below alters the verdict):
+
+- The two largest margins sit on the panel's most suspect derivations:
+  `fart` (+7.2; sense set is far-family fragment vocabulary, and its LOO
+  residual's web NNs are farther/far) and `cheek` (+12.3; residual NNs
+  are checks/cheque — a near-neighbor family, not a sense). The
+  machinery moves exactly the vocabulary the residual encodes, whether
+  or not that vocabulary is a "sense."
+- Low-arm passes ride derived sets full of 1930 register vocabulary
+  (opposing → antagonist/claimants; promise → exacted/pled/guaranty).
+  Together these suggest the injectable quantity is **era-specific
+  readout vocabulary associated with the token** — register and
+  neighborhood included — rather than drifted word senses specifically.
+  Consistent with this, drift magnitude does not order the margins
+  within either arm.
+- A diagnosis experiment (next letter) should manipulate register
+  content directly — e.g., register-stripped sense sets, or sense sets
+  matched on register while varying drift.
 
 ## E-E: Register transplant by residual averaging — NEGATIVE
 (`ee_register.py`, `artifacts/ee_register_20260712/`)

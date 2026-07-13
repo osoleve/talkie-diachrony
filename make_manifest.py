@@ -45,7 +45,16 @@ EM_ARTIFACTS = ("ref_robustness.json", "ref_robustness_analysis.json",
 EN_DIR = BASE / "diachrony/artifacts/en_panel_20260713"
 EN_ARTIFACTS = ("candidates.json", "fragcheck_vintage.json",
                 "fragcheck_web.json", "panel.json", "senses_vintage.json",
-                "senses_web.json", "sense_sets.json")
+                "senses_web.json", "sense_sets.json",
+                "merge_inventory.json", "run_timing.json",
+                "validator_report.json", "validator_stdout.txt",
+                "analysis_stdout.txt", "panel_analysis.json",
+                "run_a.log", "run_b.log",
+                *(f"results/{w}.json" for w in (
+                    "fart", "plug", "trick", "cheek", "sake", "clock",
+                    "cups", "corporate", "segment", "such", "remote",
+                    "background", "opposing", "rose", "reaches",
+                    "answered", "entrance", "promise")))
 
 
 def sha256(path: Path) -> str:
@@ -165,9 +174,12 @@ def main() -> None:
                 },
             },
             "en_panel": {
-                "status": "prereg FROZEN at b43a3ca; derivation artifacts "
-                          "below; run/analysis artifacts added after the "
-                          "confirmatory run",
+                "status": "READOUT FINAL 2026-07-13: H1 fail (p=0.294), "
+                          "H2 pass, low-arm tripwire fired; transplant "
+                          "claim suspended per frozen commitments. Prereg "
+                          "frozen at b43a3ca, Amendments 1-2 pre-analysis; "
+                          "per-word stamps verified b43a3ca-lineage by "
+                          "en_validate.py",
                 "note": "each json embeds its own git commit, dirty flag, "
                         "and script sha256 at generation time",
                 "artifacts": {
