@@ -134,6 +134,8 @@ def validate_file(word, data, sense_rec, arm, same_family, tok_decode,
                           f"excluded families, e.g. "
                           f"{[tok_decode(i) for i in fam_bad[:3]]}")
         wide = fb.get("ref_sets_wide", [])
+        if len(wide) != K_DRAWS:
+            errors.append(f"{p}: {len(wide)} wide draws != {K_DRAWS}")
         under = [len(s) for s in wide if len(s) < 4 * n_t]
         if under:
             notes.append(f"{p}: wide sets under intended {4 * n_t}: "

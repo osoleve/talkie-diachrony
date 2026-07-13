@@ -1,0 +1,2 @@
+checked 18/18 words; 0 errors, 0 notes; pass=True
+wrote /home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/validator_report.json

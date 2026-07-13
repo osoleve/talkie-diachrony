@@ -69,10 +69,14 @@ def quantiles(xs):
 
 def sample_battery(rec, sense_words, fluency):
     """Multi-seed secondary metrics for one condition's samples."""
+    import re
+
     outs = []
     for s in rec.get("samples", []):
         f = fluency(s)
-        text_words = set(s["text"].lower().split())
+        # word-regex extraction: 'molecule,' must match sense word
+        # 'molecule' (Amendment 2 — whitespace split missed punctuation)
+        text_words = set(re.findall(r"[a-z]+", s["text"].lower()))
         f["sense_hit"] = bool(text_words & set(sense_words))
         outs.append(f)
     if not outs:

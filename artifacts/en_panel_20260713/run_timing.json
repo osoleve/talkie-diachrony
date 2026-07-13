@@ -1,0 +1,41 @@
+{
+ "note": "process start times were not separately logged; per-node bounds are reconstructed from result-file and log mtimes (node-b mtimes preserved by rsync -a). Word N's file mtime is the completion time of word N.",
+ "timezone": "local (America/Chicago)",
+ "nodes": {
+  "a (elsie-1)": {
+   "words": [
+    "fart",
+    "trick",
+    "sake",
+    "cups",
+    "segment",
+    "remote",
+    "opposing",
+    "reaches",
+    "entrance"
+   ],
+   "first_word_completed": "2026-07-13T13:46:28",
+   "last_word_completed": "2026-07-13T15:14:27",
+   "log_mtime": "2026-07-13T15:14:27",
+   "note": null
+  },
+  "b (elsie-2)": {
+   "words": [
+    "plug",
+    "cheek",
+    "clock",
+    "corporate",
+    "such",
+    "background",
+    "rose",
+    "answered",
+    "promise"
+   ],
+   "first_word_completed": "2026-07-13T13:56:34",
+   "last_word_completed": "2026-07-13T15:21:59",
+   "log_mtime": "2026-07-13T15:21:59",
+   "note": "node b was relaunched once after an initial failed model load (incomplete cache sync); no partial word files were accepted \u2014 checkpoint skip requires a complete written json"
+  }
+ },
+ "confirmatory_command": ".venv/bin/python en_analysis.py"
+}

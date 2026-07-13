@@ -1,0 +1,32 @@
+{
+ "git": {
+  "commit": "a54ee9861118c941e33860b2cd681e6249279253",
+  "worktree_dirty": true,
+  "script_sha256": "80883bdc48b5d7a07c1722b223de17d3b426fbecbd4a7b60b33f6912ef894bb1"
+ },
+ "partial": false,
+ "checked": [
+  "fart",
+  "plug",
+  "trick",
+  "cheek",
+  "sake",
+  "clock",
+  "cups",
+  "corporate",
+  "segment",
+  "such",
+  "remote",
+  "background",
+  "opposing",
+  "rose",
+  "reaches",
+  "answered",
+  "entrance",
+  "promise"
+ ],
+ "n_errors": 0,
+ "errors": [],
+ "notes": [],
+ "pass": true
+}

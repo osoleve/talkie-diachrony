@@ -251,3 +251,29 @@ Tests: `en_stats_tests.py` (29 checks). Two-node merge: `en_merge.py`
   `e7489456cf1a6fd4183941bfab22c8a9d507033d28d692924ff68140ece6bc5f`
 - `en_validate.py` sha256:
   `f01c5435c791ceb85e0068bb3e74c53d3ac0ad9e3c7156c9c5942a480a5f5b75`
+
+### Amendment 2 — 2026-07-13 (pre-analysis; final external-review pass)
+
+Still before any endpoint computation; analysis/validation code and
+archival only. No change to data, endpoints, or hypotheses.
+
+1. **Sampled sense-hit tokenization** (secondary multi-seed reporting
+   only): whitespace split missed punctuation-adjacent hits
+   (`molecule,` ≠ `molecule`); replaced with ASCII word-regex extraction.
+   Does not touch H1/H2.
+2. **Validator hardening**: exactly 200 wide reference draws now required
+   per frame (the collected data satisfies this everywhere; the assertion
+   is future refusal safety).
+3. **Archival**: `validator_report.json` + `validator_stdout.txt`
+   (18/18 words, 0 errors, 0 notes), `run_timing.json` (per-node
+   completion bounds reconstructed from artifact mtimes; node-b relaunch
+   after an incomplete cache sync documented — no partial word files were
+   accepted), and the saved one-time confirmatory command:
+   `.venv/bin/python en_analysis.py`.
+4. Tests extended to 32 checks (sense-hit through punctuation, no
+   substring false-hits, wide-draw count refusal).
+
+- `en_analysis.py` sha256 (amended):
+  `a1d687e1277784f4a7f7b2f6c81d10ae7f33aa139f3b798c246c1c25e6dbe3f6`
+- `en_validate.py` sha256 (amended):
+  `80883bdc48b5d7a07c1722b223de17d3b426fbecbd4a7b60b33f6912ef894bb1`

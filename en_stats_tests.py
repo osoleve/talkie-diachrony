@@ -135,6 +135,19 @@ rep = word_report({"arm": "high", "frames": {"0": frame()}},
                   SENSE, fluency_stub)
 row = rep["frames"][0]
 check("sample battery for loo", row["samples_loo"]["sense_hit_frac"] == 0.0)
+
+# Amendment 2: punctuation must not defeat sense-hit detection
+from en_analysis import sample_battery  # noqa: E402
+hit_rec = {"samples": [{"seed": 101, "gen_ids": [1],
+                        "text": "He saw the Molecule, then left."}]}
+check("sense hit through punctuation/case",
+      sample_battery(hit_rec, ["molecule"], fluency_stub)
+      ["sense_hit_frac"] == 1.0)
+miss_rec = {"samples": [{"seed": 101, "gen_ids": [1],
+                         "text": "molecular biology"}]}
+check("no false hit on substring",
+      sample_battery(miss_rec, ["molecule"], fluency_stub)
+      ["sense_hit_frac"] == 0.0)
 check("sample battery for all controls",
       sorted(row["samples_ctrl"]) == ["randA", "randB", "raw_residual",
                                       "sham_residual"])
@@ -219,6 +232,13 @@ en_validate.validate_file("w", bad, SENSE, "high", no_family,
                           fake_decode, errors, notes)
 check("matching floor violation detected",
       any("n_cands" in e for e in errors))
+
+bad = good_file()
+bad["frames"]["0"]["ref_sets_wide"] = bad["frames"]["0"]["ref_sets_wide"][:150]
+errors = []
+en_validate.validate_file("w", bad, SENSE, "high", no_family,
+                          fake_decode, errors, notes)
+check("wide draw count enforced", any("wide draws" in e for e in errors))
 
 bad = good_file()
 bad["frames"]["0"]["controls"]["randA"]["samples"] = []
