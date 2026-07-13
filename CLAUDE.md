@@ -97,5 +97,8 @@ machinery to reuse: `en_validate.py` (structural validation),
 - **Word-level fluency metrics lie** about subword loops; compute from
   `gen_ids`, not decoded text splits.
 - The walkthrough notebook (`make_walkthrough.py` →
-  `diachrony_walkthrough.ipynb`) currently covers E-A … E-K only; E-L/E-M
-  (and E-N when results land) still need sections.
+  `diachrony_walkthrough.ipynb`) covers E-A … E-O. Cell sources need
+  `py("""\` openers with a SINGLE backslash and `\\n` inside cell print
+  strings — doubled opener backslashes have now bitten two sessions.
+  Regenerate + execute after edits (nbclient; jupyter-nbconvert isn't
+  installed in the triangle-lab venv).

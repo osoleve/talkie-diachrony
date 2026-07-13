@@ -1,5 +1,5 @@
 """Generate diachrony_walkthrough.ipynb — a follow-along notebook for the
-E-A → E-M diachronic J-space program. Cells load saved artifacts (fast) and
+E-A → E-O diachronic J-space program. Cells load saved artifacts (fast) and
 re-run the core geometry live (one layer) so the reader sees the actual math
 execute. Regenerate with:  python make_walkthrough.py
 """
@@ -43,6 +43,13 @@ This notebook walks the full experimental arc:
    to *equal output perturbation* (E-L), then the decisive specificity metric
    re-scored against 200 matched reference draws (E-M). Atomic, gambling, and
    grid survive; odds demotes to the weakest evidence tier.
+10. **E-N/E-O** — the preregistered 18-word held-out panel **fails the
+    drift-specificity hypothesis** (low-drift controls transplant as readily
+    as high-drift words; tripwire fired), and the exploratory channel
+    decomposition explains why: the injectable quantity is word-associated
+    era vocabulary — string neighborhood plus an arm-nonspecific topical
+    penumbra — not drifted senses, and not shared register. The sense-
+    transplant claim is suspended; the spectral claim (8) is untouched.
 
 **Prerequisites.** Run from `~/mechinterp-play/diachrony/` with the interpreter
 at `~/gpu-art/triangle-lab/.venv/bin/python` (has torch + tiktoken + the
@@ -641,18 +648,141 @@ same-form matching pool bottoms out at 2 candidates — residual matching
 uncertainty, disclosed rather than hidden, and the direct motivation for
 the E-N panel's preregistered matching floor.
 
-## 14. The claim, and how to reproduce everything
+## 14. E-N: The preregistered panel — the transplant claim meets its test
+
+Everything through E-M was built on four pilot words chosen *because* they
+showed the effect. E-N is the confirmatory step: an 18-word panel derived
+**mechanically and outcome-blind** from the E-A drift ranking (dictionary,
+rank, family, and BPE-fragment filters — no judgment calls), split 12
+high-drift / 6 low-drift *before* any model scoring, protocol frozen at
+commit `b43a3ca` with two dated pre-analysis amendments, run dual-node, and
+analyzed exactly once behind an outcome-blind structural validator
+(regenerate: `en_panel.py`, `en_validate.py`, `en_analysis.py`; protocol:
+`en_panel_prereg.md`).
+
+Preregistered hypotheses: **H1** — high-drift words pass (positive
+LOO−best-control margin) at a higher rate than low-drift controls (one-sided
+Fisher); **H2** — high-arm margins are positive overall (bootstrap CI on the
+median). Plus a tripwire: ≥3/6 low-arm passes means the contrast is not
+measuring drift, whatever H1 says.
+""")
+
+py("""\
+en = jload(ART / "en_panel_20260713/panel_analysis.json")
+rows = [[w, r["arm"], f"{r['margin']['mean']:+.2f}",
+         f"[{r['margin']['draw_lo95']:+.2f}, {r['margin']['draw_hi95']:+.2f}]",
+         "pass" if r["pass"] else "—"]
+        for w, r in en["words"].items()]
+table(rows, ["word", "arm", "margin", "95% draw interval", "verdict"])
+
+print(f"\\narm passes: high {en['arms']['passes']['high']}/12, "
+      f"low {en['arms']['passes']['low']}/6  (attrition: none)")
+print(f"H1 (Fisher one-sided): p = {en['h1']['fisher_p_one_sided']}  ->"
+      f" {'PASS' if en['h1']['pass'] else 'FAIL'}")
+print(f"H2 (high-arm median): {en['h2']['median_margin']:+.3f} "
+      f"bootstrap CI [{en['h2']['boot_lo95']:+.3f}, {en['h2']['boot_hi95']:+.3f}]"
+      f" -> {'PASS' if en['h2']['pass'] else 'FAIL'}")
+print(f"low-arm tripwire (>=3/6): "
+      f"{'FIRED' if en['arms']['passes']['low'] >= 3 else 'not fired'}")
+""")
+
+md("""\
+**H1 FAIL (p = 0.294), H2 PASS (+1.39 [+0.48, +4.43]), tripwire FIRED at
+exactly 3/6.** The injections do something real and positive (H2), but
+low-drift words' residuals deliver target-specific content just as readily
+— so whatever the specificity contrast measures, it is not word-sense
+drift. Per the frozen interpretation commitments: E-C/E-L/E-M demote to
+exploratory case studies and the sense-transplant claim is suspended. Note
+the two largest margins sit on `cheek` (+12.3) and `fart` (+7.2), the
+panel's most string-neighborhood-suspect derivations — which motivates the
+diagnosis.
+
+## 15. E-O: Where the margin actually lives
+
+Exploratory channel decomposition (`eo_register_strip.py`): each E-N word's
+**frozen** target set is relabeled — never altered — into three channels,
+and the E-N endpoint is re-scored per channel with pinned ratios and fresh
+matched draws. **register** = appears in the vintage-specific vocabulary of
+≥3 of 20 generic era-stable filler words (269-token pool: telegrams,
+despatches, hitherto, …); **neighborhood** = string neighbor of the panel
+word (prefix ≥3 or Levenshtein ≤2); **sense_core** = the rest, i.e. the
+putative drifted-sense content. Fixed predictions: a register story puts
+both arms' margins in the register channel; a sense story puts them in
+high-arm core.
+""")
+
+py("""\
+eo = jload(ART / "eo_register_strip_20260713/eo_analysis.json")
+CH = ("sense_core", "neighborhood", "register")
+rows = []
+for w, r in eo["words"].items():
+    row = [w, r["arm"], f"{en['words'][w]['margin']['mean']:+.2f}"]
+    for c in CH:
+        q = r["channels"].get(c)
+        row.append(f"{q['mean']:+.2f}{'*' if q['positive'] else ''}" if q else "—")
+    rows.append(row)
+table(rows, ["word", "arm", "E-N whole", "core", "neighborhood", "register"])
+print("\\n(* = 95% reference-draw sensitivity interval excludes 0)\\n")
+for k, v in eo["arm_channel"].items():
+    print(f"{k:22s} mean {v['mean_of_means']:+.2f} "
+          f"({v['n_positive_words']}/{v['n_words']} words positive)")
+
+fig, ax = plt.subplots(figsize=(7, 5.5))
+names = sorted(eo["words"], key=lambda w: (eo["words"][w]["arm"] != "high",
+                                           -en["words"][w]["margin"]["mean"]))
+colors = {"sense_core": "tab:blue", "neighborhood": "tab:orange",
+          "register": "tab:green"}
+for i, w in enumerate(names):
+    ax.plot(en["words"][w]["margin"]["mean"], i, "k|", ms=12,
+            label="E-N whole set" if i == 0 else None)
+    for j, c in enumerate(CH):
+        q = eo["words"][w]["channels"].get(c)
+        if q:
+            y = i + (j - 1) * 0.22
+            ax.errorbar(q["mean"], y,
+                        xerr=[[q["mean"] - q["draw_lo95"]],
+                              [q["draw_hi95"] - q["mean"]]],
+                        fmt="o", ms=4, capsize=2, color=colors[c],
+                        label=c if w == names[0] else None)
+ax.axvline(0, color="red", lw=1)
+ax.axhline(11.5, color="grey", lw=0.5, ls="--")
+ax.text(14.5, 5.5, "high arm", rotation=90, va="center", color="grey")
+ax.text(14.5, 14.7, "low arm", rotation=90, va="center", color="grey")
+ax.set_yticks(range(len(names))); ax.set_yticklabels(names)
+ax.invert_yaxis()
+ax.set_xlabel("LOO − best-control dspec margin")
+ax.set_title("E-O: the E-N margin, decomposed by channel")
+ax.legend(loc="lower right", fontsize=8)
+plt.tight_layout(); plt.show()
+""")
+
+md("""\
+Both pre-stated stories lose. **Register is uniformly non-positive (0/14
+words, both arms)** — the residual does not carry shared era register.
+**Neighborhood dominates wherever present (6/6 positive)**: cheek's entire
++12.3 is the check/checks family (its core is −0.2), and corporate's +9.4
+neighborhood is the single token `incorporate`, a morphological relative the
+family-exclusion stemmer missed but Levenshtein ≤2 caught. And for every
+uncontaminated word, **core reproduces the E-N margin almost exactly —
+in both arms** (high +1.46 mean, low +0.92). Working diagnosis: what
+transplants is the word's *vintage topical penumbra* plus its string
+neighborhood — word-associated era vocabulary that exists for drifted and
+undrifted words alike. A confirmatory version needs its own prereg.
+
+## 16. The claim, and how to reproduce everything
 
 > Two language models trained on corpora a century apart learn the same
 > high-variance structure of English concept space, up to a rotation.
 > Conservation of dictionary structure is monotone in component variance
 > (estimator-independent, E-J); 61% of a century's semantic-drift energy lives
 > in components carrying 5.9% of the variance, above a measured same-model
-> noise floor of 0.1% (E-K). The drift is not just measurable: its components
-> are causally injectable in both temporal directions (E-C) — an effect that
-> survives matched effective dose and 200 matched reference draws for three
-> of four pilot words (E-L, E-M) — and its axes are conserved while word
-> positions move within them (E-F, E-G).
+> noise floor of 0.1% (E-K); and the drift axes are conserved while word
+> positions move within them (E-F, E-G). Rotation-mediated injection moves
+> real, dose-matched, reference-robust era content (E-C, E-L, E-M, E-N H2) —
+> but the preregistered panel (E-N) showed the effect is **not specific to
+> drifted senses**: what injects is word-associated era vocabulary (topical
+> penumbra + string neighborhood, E-O). The sense-transplant claim is
+> suspended pending a confirmatory diagnosis experiment.
 
 | section | script | artifact dir |
 |---|---|---|
@@ -668,6 +798,8 @@ the E-N panel's preregistered matching floor.
 | E-K | `ek_noise_floor_fit.py` (~6.5 h GPU), `ek_noise_floor_analysis.py` | `ek_noise_floor_20260712/` |
 | E-L | `el_matched_dose.py`, `el_invert_controls.py` | `el_matched_20260713/` |
 | E-M | `em_ref_robustness.py` | `em_ref_robustness_20260713/` |
+| E-N | `en_panel.py` + `en_validate.py`/`en_analysis.py`/`en_merge.py` (prereg: `en_panel_prereg.md`) | `en_panel_20260713/` |
+| E-O | `eo_register_strip.py` | `eo_register_strip_20260713/` |
 
 **Standing caveats.** Behavioral experiments use one to eight carrier frames
 and small readout counts (the falsification battery, frame sweep, and
