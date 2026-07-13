@@ -1,0 +1,450 @@
+{
+ "git": {
+  "commit": "f5fad862fb33e61619e8c7dd0733bbb163de5e50",
+  "worktree_dirty": true,
+  "script_sha256": "98f7d2cb31672f3f38a856b4b5b2db4f352a44adfb4af62f15c82b7a66f10ed5"
+ },
+ "interval_note": "central 95% reference-draw sensitivity intervals (per E-M/E-N terminology)",
+ "words": {
+  "fart": {
+   "arm": "high",
+   "n_ids": {
+    "register": 6,
+    "neighborhood": 21,
+    "sense_core": 32
+   },
+   "channels": {
+    "register": {
+     "mean": -0.55,
+     "draw_lo95": -1.284,
+     "draw_hi95": 0.113,
+     "positive": false
+    },
+    "neighborhood": {
+     "mean": 8.171,
+     "draw_lo95": 7.671,
+     "draw_hi95": 8.578,
+     "positive": true
+    },
+    "sense_core": {
+     "mean": 3.589,
+     "draw_lo95": 2.972,
+     "draw_hi95": 3.983,
+     "positive": true
+    }
+   }
+  },
+  "plug": {
+   "arm": "high",
+   "n_ids": {
+    "register": 2,
+    "neighborhood": 0,
+    "sense_core": 33
+   },
+   "channels": {
+    "register": {
+     "mean": -1.18,
+     "draw_lo95": -1.874,
+     "draw_hi95": -0.459,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": 1.614,
+     "draw_lo95": 1.05,
+     "draw_hi95": 2.057,
+     "positive": true
+    }
+   }
+  },
+  "trick": {
+   "arm": "high",
+   "n_ids": {
+    "register": 2,
+    "neighborhood": 0,
+    "sense_core": 24
+   },
+   "channels": {
+    "register": {
+     "mean": -0.078,
+     "draw_lo95": -0.866,
+     "draw_hi95": 0.612,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": 2.112,
+     "draw_lo95": 1.533,
+     "draw_hi95": 2.649,
+     "positive": true
+    }
+   }
+  },
+  "cheek": {
+   "arm": "high",
+   "n_ids": {
+    "register": 3,
+    "neighborhood": 11,
+    "sense_core": 37
+   },
+   "channels": {
+    "register": {
+     "mean": -0.556,
+     "draw_lo95": -1.332,
+     "draw_hi95": 0.127,
+     "positive": false
+    },
+    "neighborhood": {
+     "mean": 15.357,
+     "draw_lo95": 14.802,
+     "draw_hi95": 15.801,
+     "positive": true
+    },
+    "sense_core": {
+     "mean": -0.229,
+     "draw_lo95": -0.784,
+     "draw_hi95": 0.194,
+     "positive": false
+    }
+   }
+  },
+  "sake": {
+   "arm": "high",
+   "n_ids": {
+    "register": 7,
+    "neighborhood": 6,
+    "sense_core": 17
+   },
+   "channels": {
+    "register": {
+     "mean": -1.282,
+     "draw_lo95": -1.957,
+     "draw_hi95": -0.681,
+     "positive": false
+    },
+    "neighborhood": {
+     "mean": 2.626,
+     "draw_lo95": 1.829,
+     "draw_hi95": 3.278,
+     "positive": true
+    },
+    "sense_core": {
+     "mean": -0.426,
+     "draw_lo95": -0.969,
+     "draw_hi95": -0.012,
+     "positive": false
+    }
+   }
+  },
+  "clock": {
+   "arm": "high",
+   "n_ids": {
+    "register": 4,
+    "neighborhood": 0,
+    "sense_core": 35
+   },
+   "channels": {
+    "register": {
+     "mean": -0.491,
+     "draw_lo95": -1.108,
+     "draw_hi95": 0.169,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": -0.529,
+     "draw_lo95": -1.278,
+     "draw_hi95": 0.083,
+     "positive": false
+    }
+   }
+  },
+  "cups": {
+   "arm": "high",
+   "n_ids": {
+    "register": 0,
+    "neighborhood": 0,
+    "sense_core": 44
+   },
+   "channels": {
+    "sense_core": {
+     "mean": 1.005,
+     "draw_lo95": 0.452,
+     "draw_hi95": 1.494,
+     "positive": true
+    }
+   }
+  },
+  "corporate": {
+   "arm": "high",
+   "n_ids": {
+    "register": 0,
+    "neighborhood": 1,
+    "sense_core": 48
+   },
+   "channels": {
+    "neighborhood": {
+     "mean": 9.44,
+     "draw_lo95": 8.66,
+     "draw_hi95": 10.375,
+     "positive": true
+    },
+    "sense_core": {
+     "mean": 6.224,
+     "draw_lo95": 5.864,
+     "draw_hi95": 6.562,
+     "positive": true
+    }
+   }
+  },
+  "segment": {
+   "arm": "high",
+   "n_ids": {
+    "register": 4,
+    "neighborhood": 0,
+    "sense_core": 39
+   },
+   "channels": {
+    "register": {
+     "mean": -1.251,
+     "draw_lo95": -1.867,
+     "draw_hi95": -0.573,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": 2.623,
+     "draw_lo95": 2.205,
+     "draw_hi95": 3.04,
+     "positive": true
+    }
+   }
+  },
+  "such": {
+   "arm": "high",
+   "n_ids": {
+    "register": 12,
+    "neighborhood": 0,
+    "sense_core": 27
+   },
+   "channels": {
+    "register": {
+     "mean": -0.341,
+     "draw_lo95": -0.81,
+     "draw_hi95": 0.134,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": -0.09,
+     "draw_lo95": -0.751,
+     "draw_hi95": 0.314,
+     "positive": false
+    }
+   }
+  },
+  "remote": {
+   "arm": "high",
+   "n_ids": {
+    "register": 0,
+    "neighborhood": 0,
+    "sense_core": 41
+   },
+   "channels": {
+    "sense_core": {
+     "mean": 0.182,
+     "draw_lo95": -1.341,
+     "draw_hi95": 1.176,
+     "positive": false
+    }
+   }
+  },
+  "background": {
+   "arm": "high",
+   "n_ids": {
+    "register": 15,
+    "neighborhood": 0,
+    "sense_core": 38
+   },
+   "channels": {
+    "register": {
+     "mean": -0.448,
+     "draw_lo95": -1.107,
+     "draw_hi95": 0.19,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": 1.394,
+     "draw_lo95": 0.793,
+     "draw_hi95": 1.957,
+     "positive": true
+    }
+   }
+  },
+  "opposing": {
+   "arm": "low",
+   "n_ids": {
+    "register": 5,
+    "neighborhood": 0,
+    "sense_core": 25
+   },
+   "channels": {
+    "register": {
+     "mean": -1.13,
+     "draw_lo95": -1.977,
+     "draw_hi95": -0.447,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": 2.165,
+     "draw_lo95": 1.318,
+     "draw_hi95": 2.854,
+     "positive": true
+    }
+   }
+  },
+  "rose": {
+   "arm": "low",
+   "n_ids": {
+    "register": 11,
+    "neighborhood": 0,
+    "sense_core": 36
+   },
+   "channels": {
+    "register": {
+     "mean": -0.462,
+     "draw_lo95": -1.127,
+     "draw_hi95": 0.176,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": -0.888,
+     "draw_lo95": -1.656,
+     "draw_hi95": -0.326,
+     "positive": false
+    }
+   }
+  },
+  "reaches": {
+   "arm": "low",
+   "n_ids": {
+    "register": 7,
+    "neighborhood": 0,
+    "sense_core": 31
+   },
+   "channels": {
+    "register": {
+     "mean": -0.121,
+     "draw_lo95": -0.592,
+     "draw_hi95": 0.359,
+     "positive": false
+    },
+    "sense_core": {
+     "mean": 2.936,
+     "draw_lo95": 2.321,
+     "draw_hi95": 3.48,
+     "positive": true
+    }
+   }
+  },
+  "answered": {
+   "arm": "low",
+   "n_ids": {
+    "register": 0,
+    "neighborhood": 0,
+    "sense_core": 16
+   },
+   "channels": {
+    "sense_core": {
+     "mean": -0.464,
+     "draw_lo95": -1.817,
+     "draw_hi95": 0.297,
+     "positive": false
+    }
+   }
+  },
+  "entrance": {
+   "arm": "low",
+   "n_ids": {
+    "register": 8,
+    "neighborhood": 1,
+    "sense_core": 34
+   },
+   "channels": {
+    "register": {
+     "mean": -1.767,
+     "draw_lo95": -2.674,
+     "draw_hi95": -1.236,
+     "positive": false
+    },
+    "neighborhood": {
+     "mean": 2.321,
+     "draw_lo95": 1.358,
+     "draw_hi95": 3.156,
+     "positive": true
+    },
+    "sense_core": {
+     "mean": 0.248,
+     "draw_lo95": -0.987,
+     "draw_hi95": 0.776,
+     "positive": false
+    }
+   }
+  },
+  "promise": {
+   "arm": "low",
+   "n_ids": {
+    "register": 9,
+    "neighborhood": 1,
+    "sense_core": 29
+   },
+   "channels": {
+    "register": {
+     "mean": -0.31,
+     "draw_lo95": -1.319,
+     "draw_hi95": 0.414,
+     "positive": false
+    },
+    "neighborhood": {
+     "mean": 4.186,
+     "draw_lo95": 3.439,
+     "draw_hi95": 5.005,
+     "positive": true
+    },
+    "sense_core": {
+     "mean": 1.539,
+     "draw_lo95": 0.814,
+     "draw_hi95": 2.099,
+     "positive": true
+    }
+   }
+  }
+ },
+ "arm_channel": {
+  "high/neighborhood": {
+   "n_words": 4,
+   "mean_of_means": 8.899,
+   "n_positive_words": 4
+  },
+  "high/register": {
+   "n_words": 9,
+   "mean_of_means": -0.686,
+   "n_positive_words": 0
+  },
+  "high/sense_core": {
+   "n_words": 12,
+   "mean_of_means": 1.456,
+   "n_positive_words": 8
+  },
+  "low/neighborhood": {
+   "n_words": 2,
+   "mean_of_means": 3.253,
+   "n_positive_words": 2
+  },
+  "low/register": {
+   "n_words": 5,
+   "mean_of_means": -0.758,
+   "n_positive_words": 0
+  },
+  "low/sense_core": {
+   "n_words": 6,
+   "mean_of_means": 0.923,
+   "n_positive_words": 4
+  }
+ }
+}

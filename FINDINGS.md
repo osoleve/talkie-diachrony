@@ -447,6 +447,94 @@ reinterpretation; nothing below alters the verdict):
   content directly — e.g., register-stripped sense sets, or sense sets
   matched on register while varying drift.
 
+## E-O: Channel decomposition of the E-N margins (`eo_register_strip.py`, `artifacts/eo_register_strip_20260713/`) — EXPLORATORY diagnosis
+
+Decomposes each E-N word's **frozen** target set (ids unaltered, only
+labeled) into three channels, then re-scores the E-N primary endpoint
+per channel — same injections (ratios pinned from the E-N artifact),
+same capped matcher, K=200 draws shared across conditions per frame:
+
+- **register** — token appears in the vintage-specific readout
+  vocabulary of ≥3 of 20 generic era-stable filler words (least-drifted
+  E-N survivors, length ≥6, panel excluded). Pool = 269 tokens
+  (telegrams, despatches, hitherto, proffered, voluminous, …).
+  *Operationalization note:* a first pass built the pool from
+  `_sense_words` output, whose SENSE_CAP=24 top-k anti-selects shared
+  vocabulary — pool degenerated to 8 tokens; fixed pre-run to the
+  uncapped strict difference (recorded in `partition.json` params).
+- **neighborhood** — string neighbor of the panel word (shared prefix
+  ≥3 or Levenshtein ≤2): the BPE-fragment/near-form penumbra.
+- **sense_core** — everything else: the putative drifted-sense content.
+
+Partition (id fractions): high arm 10.8% register / 7.7% neighborhood /
+81.5% core; low arm 18.8% / 0.9% / 80.3%. Fixed predictions in the
+script docstring: register story ⇒ register channel positive in both
+arms, core ≈ 0; sense story ⇒ core positive specifically in the high arm.
+
+Per-channel margins (mean over frames of LOO dspec − best-control
+dspec, per shared draw; central 95% reference-draw sensitivity
+intervals; * = interval excludes 0):
+
+| word | arm | E-N whole | sense_core | neighborhood | register |
+|---|---|---|---|---|---|
+| cheek | high | +12.27 | −0.23 | **+15.36*** | −0.56 |
+| fart | high | +7.21 | +3.59* | **+8.17*** | −0.55 |
+| corporate | high | +6.27 | +6.22* | +9.44* | — |
+| segment | high | +2.59 | +2.62* | — | −1.25 |
+| trick | high | +2.07 | +2.11* | — | −0.08 |
+| plug | high | +1.60 | +1.61* | — | −1.18 |
+| background | high | +1.18 | +1.39* | — | −0.45 |
+| cups | high | +0.98 | +1.00* | — | — |
+| sake | high | +0.73 | −0.43 | +2.63* | −1.28 |
+| remote | high | +0.24 | +0.18 | — | — |
+| such | high | −0.03 | −0.09 | — | −0.34 |
+| clock | high | −0.52 | −0.53 | — | −0.49 |
+| reaches | low | +2.89 | +2.94* | — | −0.12 |
+| opposing | low | +2.07 | +2.17* | — | −1.13 |
+| promise | low | +1.31 | +1.54* | +4.19* | −0.31 |
+| entrance | low | +0.33 | +0.25 | +2.32* | −1.77 |
+| answered | low | −0.42 | −0.46 | — | — |
+| rose | low | −0.87 | −0.89 | — | −0.46 |
+
+Arm × channel (mean of per-word means): high/neighborhood +8.90 (4/4
+positive), low/neighborhood +3.25 (2/2); high/core +1.46 (8/12),
+low/core +0.92 (4/6); high/register −0.69 (**0/9**), low/register −0.76
+(**0/5**).
+
+**Both pre-stated stories lose; a third pattern wins:**
+
+1. **Register channel: uniformly non-positive (0/14 words).** Injecting
+   a word's LOO residual does not preferentially boost shared vintage
+   register — if anything it loses mass relative to matched references.
+   The "injectable = era register vocabulary" hypothesis is refuted as
+   operationalized. (Scope caveat: register-as-shared-across-fillers;
+   a word-specific register component would land in core.)
+2. **Neighborhood dominates wherever present (6/6 positive).** cheek's
+   entire +12.27 is the check/checks family (core −0.23); fart is
+   majority-neighborhood; corporate's +9.44 is a single token,
+   `incorporate` — a morphological relative that `same_family`'s
+   suffix-stemming missed but Levenshtein ≤2 caught. The two E-N
+   headline margins were string-neighborhood artifacts, not sense
+   transplant.
+3. **Core margins reproduce the E-N whole-set margins almost exactly
+   for every uncontaminated word** (segment +2.62 vs +2.59, trick +2.11
+   vs +2.07, plug +1.61 vs +1.60, cups +1.00 vs +0.98, reaches +2.94 vs
+   +2.89 …) — and the core effect is **arm-nonspecific**: 8/12 high,
+   4/6 low, comparable magnitudes. This restates the E-N H1 failure at
+   channel resolution: the residual injects the word's *vintage topical
+   penumbra*, which exists for drifted and undrifted words alike.
+
+**Working diagnosis:** the transplantable quantity is
+word-associated era vocabulary (topical penumbra + string
+neighborhood), not drifted word senses and not shared register. A
+confirmatory version of this claim needs its own prereg (per the
+post-E-N discipline); candidate design: predict core margins from
+penumbra size/specificity measured independently of drift.
+
+Status: exploratory, one pass, no tuned thresholds (all constants fixed
+pre-run; the register-pool fix predates any model scoring and is the
+only post-scaffold change).
+
 ## E-E: Register transplant by residual averaging — NEGATIVE
 (`ee_register.py`, `artifacts/ee_register_20260712/`)
 
@@ -675,11 +763,12 @@ Pre-registered decision rule: floor tail r ≈ 0.9 → headline ships;
 
 ## Next
 
-- Write-up: E-A → E-L arc ("Diachronic structure of J-space: conserved
-  spectrum, drifting tail"). All controls closed; paper-ready.
-- Pre-registered larger word panel with held-out/blinded targets and
-  low-drift negative controls (review P1; the remaining confirmatory step
-  for the transplant claim — current wording is scoped accordingly).
+- Write-up: spectral arc ("conserved spectrum, drifting tail") is
+  paper-ready — E-I/E-J/E-K unaffected by the E-N outcome. The transplant
+  arc now ends at E-N (negative) + E-O (diagnosis); write it up as such.
+- Confirmatory follow-up to E-O's working diagnosis (own prereg, new
+  letter): predict per-word core margins from independently measured
+  topical-penumbra size/specificity, drift held out of the design.
 - Multi-seed generation stats; forward/inverse asymmetry quantification.
 - POS-corrected predicative frames for the adjective/adverb half of E-D.
 - Behavioral axis controls: subtract anchor own-token components.

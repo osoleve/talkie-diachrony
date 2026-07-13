@@ -1,0 +1,134 @@
+{
+ "git": {
+  "commit": "f5fad862fb33e61619e8c7dd0733bbb163de5e50",
+  "worktree_dirty": true,
+  "script_sha256": "21c59b6eb9e12315a6969314212d7f263247d9a9c02f558d3bae3fe54b663999"
+ },
+ "params": {
+  "n_fillers": 20,
+  "filler_min_len": 6
+ },
+ "note": "filler fragcheck skipped (exploratory); fillers are static-fragment-filtered via the E-N candidates file",
+ "fillers": [
+  {
+   "word": "giving",
+   "drift_cos": 0.8792,
+   "vintage_rank": 3078,
+   "web_rank": 3196
+  },
+  {
+   "word": "getting",
+   "drift_cos": 0.8764,
+   "vintage_rank": 4748,
+   "web_rank": 1759
+  },
+  {
+   "word": "making",
+   "drift_cos": 0.8731,
+   "vintage_rank": 1959,
+   "web_rank": 1476
+  },
+  {
+   "word": "received",
+   "drift_cos": 0.8713,
+   "vintage_rank": 1644,
+   "web_rank": 2628
+  },
+  {
+   "word": "taking",
+   "drift_cos": 0.8684,
+   "vintage_rank": 2837,
+   "web_rank": 2101
+  },
+  {
+   "word": "usually",
+   "drift_cos": 0.8664,
+   "vintage_rank": 3510,
+   "web_rank": 2594
+  },
+  {
+   "word": "without",
+   "drift_cos": 0.8659,
+   "vintage_rank": 1011,
+   "web_rank": 1250
+  },
+  {
+   "word": "receiving",
+   "drift_cos": 0.8653,
+   "vintage_rank": 6189,
+   "web_rank": 6136
+  },
+  {
+   "word": "bringing",
+   "drift_cos": 0.8651,
+   "vintage_rank": 6994,
+   "web_rank": 5658
+  },
+  {
+   "word": "becomes",
+   "drift_cos": 0.8646,
+   "vintage_rank": 4392,
+   "web_rank": 4529
+  },
+  {
+   "word": "practice",
+   "drift_cos": 0.8635,
+   "vintage_rank": 3338,
+   "web_rank": 2707
+  },
+  {
+   "word": "continued",
+   "drift_cos": 0.8628,
+   "vintage_rank": 3010,
+   "web_rank": 4202
+  },
+  {
+   "word": "report",
+   "drift_cos": 0.8628,
+   "vintage_rank": 1292,
+   "web_rank": 1209
+  },
+  {
+   "word": "number",
+   "drift_cos": 0.8625,
+   "vintage_rank": 1250,
+   "web_rank": 1319
+  },
+  {
+   "word": "protection",
+   "drift_cos": 0.8625,
+   "vintage_rank": 5432,
+   "web_rank": 4078
+  },
+  {
+   "word": "twenty",
+   "drift_cos": 0.862,
+   "vintage_rank": 2075,
+   "web_rank": 7697
+  },
+  {
+   "word": "became",
+   "drift_cos": 0.8618,
+   "vintage_rank": 2645,
+   "web_rank": 2992
+  },
+  {
+   "word": "others",
+   "drift_cos": 0.8618,
+   "vintage_rank": 1652,
+   "web_rank": 1757
+  },
+  {
+   "word": "contains",
+   "drift_cos": 0.8612,
+   "vintage_rank": 4421,
+   "web_rank": 4732
+  },
+  {
+   "word": "frequently",
+   "drift_cos": 0.86,
+   "vintage_rank": 4166,
+   "web_rank": 6244
+  }
+ ]
+}

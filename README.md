@@ -26,16 +26,18 @@ sham/raw/null/specificity falsification battery plus matched-effective-dose
 control words transplant as readily as high-drift words (Fisher p = 0.29;
 low-arm tripwire fired), while overall high-arm margins stay positive
 (H2: median +1.39, bootstrap CI [+0.48, +4.43]). Per the frozen
-interpretation commitments, what injects is era-specific readout vocabulary
-rather than drifted word senses specifically; **the sense-transplant claim
-is suspended pending diagnosis**, and E-C/E-L/E-M stand as exploratory case
-studies. The spectral results (E-I/E-J/E-K) are unaffected.
+interpretation commitments **the sense-transplant claim is suspended**,
+and E-C/E-L/E-M stand as exploratory case studies. An exploratory channel
+decomposition (E-O) attributes the margins to string-neighborhood tokens
+(the two headline words) plus an arm-nonspecific word-topical vintage
+penumbra, and refutes the shared-register alternative (0/14 words
+positive). The spectral results (E-I/E-J/E-K) are unaffected.
 
 Full narrative, every number, decision rule, and caveat: **[`FINDINGS.md`](FINDINGS.md)**.
 Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.ipynb)**
 (live cells recompute E-A geometry; the rest render from the tracked JSON).
 
-## The experiment arc (E-A → E-N)
+## The experiment arc (E-A → E-O)
 
 | script | what |
 |---|---|
@@ -55,6 +57,7 @@ Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.i
 | `em_ref_robustness.py` | matched reference-set robustness for the specificity contrast |
 | `en_panel.py`, `en_panel_prereg.md` | **preregistered** 18-word confirmatory panel — H1 negative, low-arm tripwire fired; transplant claim suspended |
 | `en_validate.py`, `en_analysis.py`, `en_stats_tests.py`, `en_merge.py` | E-N outcome-blind validator, amended analysis (Amendments 1–2), tests, two-node merge |
+| `eo_register_strip.py` | exploratory channel decomposition of the E-N margins — neighborhood + topical penumbra, register refuted |
 
 ## Setup
 

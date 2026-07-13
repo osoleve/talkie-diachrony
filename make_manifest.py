@@ -42,6 +42,15 @@ EL_RUNS = {
 EM_DIR = BASE / "diachrony/artifacts/em_ref_robustness_20260713"
 EM_ARTIFACTS = ("ref_robustness.json", "ref_robustness_analysis.json",
                 "match_audit_enriched.json")
+EO_DIR = BASE / "diachrony/artifacts/eo_register_strip_20260713"
+EO_WORDS = ("fart", "plug", "trick", "cheek", "sake", "clock", "cups",
+            "corporate", "segment", "such", "remote", "background",
+            "opposing", "rose", "reaches", "answered", "entrance",
+            "promise")
+EO_ARTIFACTS = ("fillers.json", "eo_senses_vintage.json",
+                "eo_senses_web.json", "partition.json",
+                "eo_analysis.json",
+                *(f"results_eo/{w}.json" for w in EO_WORDS))
 EN_DIR = BASE / "diachrony/artifacts/en_panel_20260713"
 EN_ARTIFACTS = ("candidates.json", "fragcheck_vintage.json",
                 "fragcheck_web.json", "panel.json", "senses_vintage.json",
@@ -186,6 +195,22 @@ def main() -> None:
                     name: {**file_id(EN_DIR / name),
                            "sha256": sha256(EN_DIR / name)}
                     for name in EN_ARTIFACTS
+                },
+            },
+            "eo_register_strip": {
+                "status": "EXPLORATORY diagnosis of the E-N failure: "
+                          "register channel refuted (0/14 positive), "
+                          "neighborhood dominates where present (6/6), "
+                          "core reproduces E-N margins arm-nonspecifically",
+                "note": "frozen E-N target ids relabeled, never altered; "
+                        "register pool = uncapped strict difference, K>=3 "
+                        "of 20 fillers (capped first pass degenerated to 8 "
+                        "tokens, fixed before any model scoring); each json "
+                        "embeds git commit, dirty flag, script sha256",
+                "artifacts": {
+                    name: {**file_id(EO_DIR / name),
+                           "sha256": sha256(EO_DIR / name)}
+                    for name in EO_ARTIFACTS
                 },
             },
         },

@@ -344,9 +344,130 @@
      "sha256": "76cea3f09fba93084f2d687678d347c805cb6e1005cf7ad8c1101744f3ab7594"
     }
    }
+  },
+  "eo_register_strip": {
+   "status": "EXPLORATORY diagnosis of the E-N failure: register channel refuted (0/14 positive), neighborhood dominates where present (6/6), core reproduces E-N margins arm-nonspecifically",
+   "note": "frozen E-N target ids relabeled, never altered; register pool = uncapped strict difference, K>=3 of 20 fillers (capped first pass degenerated to 8 tokens, fixed before any model scoring); each json embeds git commit, dirty flag, script sha256",
+   "artifacts": {
+    "fillers.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/fillers.json",
+     "bytes": 2379,
+     "sha256": "27fd34d85441cdb4da4e00cabe86414633ec6061cd3c806bab38579ba62c4f02"
+    },
+    "eo_senses_vintage.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/eo_senses_vintage.json",
+     "bytes": 163390,
+     "sha256": "05793b641792a4b501891a68b211feecb4b0cf14ea65ee8229f01fcee1a62d52"
+    },
+    "eo_senses_web.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/eo_senses_web.json",
+     "bytes": 248931,
+     "sha256": "d5a2507fd4f03048851157bec7710f0229e3fa5e35fe8543cf291a7b454cef41"
+    },
+    "partition.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/partition.json",
+     "bytes": 36984,
+     "sha256": "cc0ed1f6b05b83c0ba78d7f0cc22f7567ea082ac6f1bd57a2da778d14220a7d6"
+    },
+    "eo_analysis.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/eo_analysis.json",
+     "bytes": 8005,
+     "sha256": "23f47252d29afab2217c773470ae4b0872006c0ea6a86f13ba8f5e0dab50fcd7"
+    },
+    "results_eo/fart.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/fart.json",
+     "bytes": 1816889,
+     "sha256": "239bc15933ec7729d5dbfd2609ed62d550bb45d6859030bfd380ee60a9a19535"
+    },
+    "results_eo/plug.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/plug.json",
+     "bytes": 1128088,
+     "sha256": "f9524f216b6f7ca9776dfcd4a46d7079933091cbd133a146512325b46674e3b3"
+    },
+    "results_eo/trick.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/trick.json",
+     "bytes": 935613,
+     "sha256": "9a2afddfbdc80c7bc8de67466bc96215da6a221930619e4559cd9734da4116ad"
+    },
+    "results_eo/cheek.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/cheek.json",
+     "bytes": 1643056,
+     "sha256": "9edaeba205355c9eea647ea07d93dab544e3eb61b31587379f579afab051d8b6"
+    },
+    "results_eo/sake.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/sake.json",
+     "bytes": 1197855,
+     "sha256": "7ee84174953d08b876578f6f158176fbd929d6b1e8e326c27ef3f6eb81ed74b0"
+    },
+    "results_eo/clock.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/clock.json",
+     "bytes": 1218418,
+     "sha256": "ec291d457fc68fde285c8495a330e7a523cd85d0b125cdfb08229c00be1f2e2d"
+    },
+    "results_eo/cups.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/cups.json",
+     "bytes": 1125906,
+     "sha256": "d129e2335cee6a75ae43f23ac7ab474603fdef5204d45daf1bfb03caedea9e24"
+    },
+    "results_eo/corporate.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/corporate.json",
+     "bytes": 1424966,
+     "sha256": "18b76af74ac339171dcff6f72cf10ae0735246d9763ce7ddd3a38c6a0632172e"
+    },
+    "results_eo/segment.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/segment.json",
+     "bytes": 1292913,
+     "sha256": "ee74333bd04741a4593e4621e33257fceb487cb64ea62a20666db899c3c711b7"
+    },
+    "results_eo/such.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/such.json",
+     "bytes": 1199072,
+     "sha256": "8d66956fbfdbed7dd025534b911f47633cbe1c646a450fecef645ba32a96f06a"
+    },
+    "results_eo/remote.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/remote.json",
+     "bytes": 1062899,
+     "sha256": "a9ef37c7e0d77019883d6c31efa3d6dd4ad70d541d2038243a722f5c5c25030f"
+    },
+    "results_eo/background.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/background.json",
+     "bytes": 1506548,
+     "sha256": "113ff7dcae7c467ea9b70e515bc9f7bada4609bb3ae0f05d31507418a3d59039"
+    },
+    "results_eo/opposing.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/opposing.json",
+     "bytes": 1014738,
+     "sha256": "c5821f14bbd6c1f56a09d5e057c1c6c5c4f4487978bbb6fca37b4f091490e12f"
+    },
+    "results_eo/rose.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/rose.json",
+     "bytes": 1378153,
+     "sha256": "15c2af15fc3921231ce343023419ce082bb4b70fce6b6aaeedc2e535a8c1532e"
+    },
+    "results_eo/reaches.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/reaches.json",
+     "bytes": 1189308,
+     "sha256": "046b939aa914195ebf0f25f9a4b53afef39996eba74047765496f4a5d6718f6c"
+    },
+    "results_eo/answered.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/answered.json",
+     "bytes": 537828,
+     "sha256": "6f696bae82752033cf4f91a4d18c70afd072b12af3f2de893b2e14bf0262ca23"
+    },
+    "results_eo/entrance.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/entrance.json",
+     "bytes": 1481502,
+     "sha256": "bf3b1607b4378501c03e8e532ed8531b2a08b459edab024b7251fe5b8ea485d2"
+    },
+    "results_eo/promise.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/promise.json",
+     "bytes": 1396829,
+     "sha256": "a2a0fbdf19b60918169df01ca5117d2b125942ae26959d5b916e09c214e886b3"
+    }
+   }
   }
  },
- "manifest_generated_at_commit": "07a8cee84573966297e20d15da05bb2ff8a8ee10",
+ "manifest_generated_at_commit": "f5fad862fb33e61619e8c7dd0733bbb163de5e50",
  "manifest_worktree_dirty": true,
  "results_commit_note": "the commit containing an artifact is identifiable from git history (git log --follow on the artifact path); the manifest does not attempt to self-reference its containing commit"
 }
