@@ -535,6 +535,35 @@ Status: exploratory, one pass, no tuned thresholds (all constants fixed
 pre-run; the register-pool fix predates any model scoring and is the
 only post-scaffold change).
 
+**Penumbra pilot (`eo_penumbra_pilot.py` → `penumbra_pilot.json`;
+exploratory, artifact-only, no model forwards).** Which derivation-time
+word properties order the E-O core margins? Spearman vs core margin,
+n=18, 100k-permutation two-sided p:
+
+| predictor | rho | p |
+|---|---|---|
+| penumbra size (uncapped vintage-specific vocab count) | +0.30 | 0.22 |
+| penumbra mean logit | −0.30 | 0.23 |
+| penumbra top-10 logit | −0.01 | 0.96 |
+| core target-id count | +0.14 | 0.58 |
+| LOO residual norm | degenerate (vectors stored unit-norm) | — |
+| LOO↔sham residual cosine | −0.26 | 0.30 |
+| **first-order alignment** (U·J·residual contrast, core ids vs the word's actual reference-draw ids) | **+0.52** | **0.029** |
+| drift arm (high=1) | +0.09 | 0.75 |
+
+Only the mechanistic linearization of the endpoint predicts it —
+supporting "the margin measures residual↔readout-direction alignment,
+not any scalar word property" — and even it explains only about a
+quarter of the rank variance; `fart` realizes +3.59 from near-zero
+first-order alignment (nonlinear amplification, consistent with its
+fragment-heavy set). Caveats: seven predictors tested post-hoc
+(Bonferroni would put fo_align at p≈0.2); fo_align shares the reference
+draws with the outcome by construction (it is the endpoint's linear
+model, so the test is of linear-response adequacy, not of an
+independent property). Design implication for a confirmatory E-P:
+preregister first-order alignment as the predictor of realized core
+margin on a **fresh** panel, with drift rank as the null contrast.
+
 ## E-E: Register transplant by residual averaging — NEGATIVE
 (`ee_register.py`, `artifacts/ee_register_20260712/`)
 
@@ -767,8 +796,11 @@ Pre-registered decision rule: floor tail r ≈ 0.9 → headline ships;
   paper-ready — E-I/E-J/E-K unaffected by the E-N outcome. The transplant
   arc now ends at E-N (negative) + E-O (diagnosis); write it up as such.
 - Confirmatory follow-up to E-O's working diagnosis (own prereg, new
-  letter): predict per-word core margins from independently measured
-  topical-penumbra size/specificity, drift held out of the design.
+  letter): the penumbra pilot narrows the design — scalar penumbra
+  properties don't order core margins, first-order residual↔readout
+  alignment does (rho +0.52, p 0.029 unadjusted, n=18). E-P should
+  preregister fo_align as predictor of realized core margin on a fresh
+  panel, drift rank as the null contrast.
 - Multi-seed generation stats; forward/inverse asymmetry quantification.
 - POS-corrected predicative frames for the adjective/adverb half of E-D.
 - Behavioral axis controls: subtract anchor own-token components.

@@ -1,0 +1,244 @@
+{
+ "git": {
+  "commit": "b5680512a30c851ab337d9abd06a112a84ffeebd",
+  "dirty": true,
+  "script_sha256": "a14f36d6c3063aaae3f893d9f1b2ef13e0c7152a8a17904482886b7ac5f47db8"
+ },
+ "n_words": 18,
+ "n_perm": 100000,
+ "note": "EXPLORATORY pilot; post-hoc predictors on the E-N panel \u2014 motivates, does not test, the penumbra hypothesis. Confirmatory version needs a fresh panel and its own prereg.",
+ "words": {
+  "background": {
+   "arm": "high",
+   "core_margin": 1.394,
+   "pen_n": 231,
+   "pen_mean_lg": 11.552,
+   "pen_top10": 14.681,
+   "core_ids": 38,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0271,
+   "fo_align": 0.0333
+  },
+  "cheek": {
+   "arm": "high",
+   "core_margin": -0.229,
+   "pen_n": 272,
+   "pen_mean_lg": 12.05,
+   "pen_top10": 19.788,
+   "core_ids": 37,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.029,
+   "fo_align": 0.0099
+  },
+  "clock": {
+   "arm": "high",
+   "core_margin": -0.529,
+   "pen_n": 139,
+   "pen_mean_lg": 11.454,
+   "pen_top10": 14.687,
+   "core_ids": 35,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0266,
+   "fo_align": 0.0068
+  },
+  "corporate": {
+   "arm": "high",
+   "core_margin": 6.224,
+   "pen_n": 132,
+   "pen_mean_lg": 12.459,
+   "pen_top10": 15.994,
+   "core_ids": 48,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0502,
+   "fo_align": 0.0384
+  },
+  "cups": {
+   "arm": "high",
+   "core_margin": 1.005,
+   "pen_n": 204,
+   "pen_mean_lg": 11.138,
+   "pen_top10": 14.856,
+   "core_ids": 44,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0258,
+   "fo_align": 0.0134
+  },
+  "fart": {
+   "arm": "high",
+   "core_margin": 3.589,
+   "pen_n": 328,
+   "pen_mean_lg": 10.713,
+   "pen_top10": 16.688,
+   "core_ids": 32,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0076,
+   "fo_align": 0.0054
+  },
+  "plug": {
+   "arm": "high",
+   "core_margin": 1.614,
+   "pen_n": 184,
+   "pen_mean_lg": 10.793,
+   "pen_top10": 15.138,
+   "core_ids": 33,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0185,
+   "fo_align": 0.024
+  },
+  "remote": {
+   "arm": "high",
+   "core_margin": 0.182,
+   "pen_n": 179,
+   "pen_mean_lg": 13.131,
+   "pen_top10": 19.613,
+   "core_ids": 41,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0434,
+   "fo_align": 0.0222
+  },
+  "sake": {
+   "arm": "high",
+   "core_margin": -0.426,
+   "pen_n": 90,
+   "pen_mean_lg": 11.892,
+   "pen_top10": 14.919,
+   "core_ids": 17,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0284,
+   "fo_align": -0.0039
+  },
+  "segment": {
+   "arm": "high",
+   "core_margin": 2.623,
+   "pen_n": 198,
+   "pen_mean_lg": 10.345,
+   "pen_top10": 13.5,
+   "core_ids": 39,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0222,
+   "fo_align": 0.0263
+  },
+  "such": {
+   "arm": "high",
+   "core_margin": -0.09,
+   "pen_n": 198,
+   "pen_mean_lg": 10.948,
+   "pen_top10": 13.35,
+   "core_ids": 27,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0261,
+   "fo_align": 0.0088
+  },
+  "trick": {
+   "arm": "high",
+   "core_margin": 2.112,
+   "pen_n": 110,
+   "pen_mean_lg": 11.526,
+   "pen_top10": 13.85,
+   "core_ids": 24,
+   "resid_norm": 1.0,
+   "loo_sham_cos": -0.0028,
+   "fo_align": 0.0245
+  },
+  "answered": {
+   "arm": "low",
+   "core_margin": -0.464,
+   "pen_n": 183,
+   "pen_mean_lg": 11.661,
+   "pen_top10": 18.625,
+   "core_ids": 16,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0085,
+   "fo_align": 0.0078
+  },
+  "entrance": {
+   "arm": "low",
+   "core_margin": 0.248,
+   "pen_n": 140,
+   "pen_mean_lg": 11.975,
+   "pen_top10": 16.0,
+   "core_ids": 34,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0085,
+   "fo_align": 0.0143
+  },
+  "opposing": {
+   "arm": "low",
+   "core_margin": 2.165,
+   "pen_n": 87,
+   "pen_mean_lg": 12.811,
+   "pen_top10": 15.319,
+   "core_ids": 25,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0163,
+   "fo_align": 0.0278
+  },
+  "promise": {
+   "arm": "low",
+   "core_margin": 1.539,
+   "pen_n": 196,
+   "pen_mean_lg": 11.688,
+   "pen_top10": 15.962,
+   "core_ids": 29,
+   "resid_norm": 1.0,
+   "loo_sham_cos": -0.0008,
+   "fo_align": 0.0161
+  },
+  "reaches": {
+   "arm": "low",
+   "core_margin": 2.936,
+   "pen_n": 376,
+   "pen_mean_lg": 10.163,
+   "pen_top10": 14.687,
+   "core_ids": 31,
+   "resid_norm": 1.0,
+   "loo_sham_cos": -0.0055,
+   "fo_align": 0.0055
+  },
+  "rose": {
+   "arm": "low",
+   "core_margin": -0.888,
+   "pen_n": 74,
+   "pen_mean_lg": 12.03,
+   "pen_top10": 13.919,
+   "core_ids": 36,
+   "resid_norm": 1.0,
+   "loo_sham_cos": 0.0086,
+   "fo_align": -0.0011
+  }
+ },
+ "spearman_vs_core_margin": {
+  "pen_n": {
+   "rho": 0.301,
+   "perm_p_two_sided": 0.22372
+  },
+  "pen_mean_lg": {
+   "rho": -0.296,
+   "perm_p_two_sided": 0.23373
+  },
+  "pen_top10": {
+   "rho": -0.013,
+   "perm_p_two_sided": 0.95956
+  },
+  "core_ids": {
+   "rho": 0.137,
+   "perm_p_two_sided": 0.58424
+  },
+  "resid_norm": {
+   "rho": 0.0,
+   "perm_p_two_sided": 1.0
+  },
+  "loo_sham_cos": {
+   "rho": -0.256,
+   "perm_p_two_sided": 0.30241
+  },
+  "fo_align": {
+   "rho": 0.523,
+   "perm_p_two_sided": 0.02857
+  },
+  "arm_high": {
+   "rho": 0.091,
+   "perm_p_two_sided": 0.74889
+  }
+ }
+}

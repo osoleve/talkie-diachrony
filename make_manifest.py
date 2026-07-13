@@ -49,7 +49,7 @@ EO_WORDS = ("fart", "plug", "trick", "cheek", "sake", "clock", "cups",
             "promise")
 EO_ARTIFACTS = ("fillers.json", "eo_senses_vintage.json",
                 "eo_senses_web.json", "partition.json",
-                "eo_analysis.json",
+                "eo_analysis.json", "penumbra_pilot.json",
                 *(f"results_eo/{w}.json" for w in EO_WORDS))
 EN_DIR = BASE / "diachrony/artifacts/en_panel_20260713"
 EN_ARTIFACTS = ("candidates.json", "fragcheck_vintage.json",

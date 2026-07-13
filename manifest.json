@@ -374,6 +374,11 @@
      "bytes": 8005,
      "sha256": "23f47252d29afab2217c773470ae4b0872006c0ea6a86f13ba8f5e0dab50fcd7"
     },
+    "penumbra_pilot.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/penumbra_pilot.json",
+     "bytes": 4935,
+     "sha256": "5ef4600ebc256cd45d732d5856b184b7a38df1e255f6bdad073ed3fd932ee84b"
+    },
     "results_eo/fart.json": {
      "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eo_register_strip_20260713/results_eo/fart.json",
      "bytes": 1816889,
@@ -467,7 +472,7 @@
    }
   }
  },
- "manifest_generated_at_commit": "f5fad862fb33e61619e8c7dd0733bbb163de5e50",
+ "manifest_generated_at_commit": "b5680512a30c851ab337d9abd06a112a84ffeebd",
  "manifest_worktree_dirty": true,
  "results_commit_note": "the commit containing an artifact is identifiable from git history (git log --follow on the artifact path); the manifest does not attempt to self-reference its containing commit"
 }
