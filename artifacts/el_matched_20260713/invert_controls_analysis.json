@@ -1,0 +1,110 @@
+{
+ "atomic": {
+  "rows": [
+   {
+    "frame": 0,
+    "loo": 4,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 1
+   },
+   {
+    "frame": 1,
+    "loo": 1,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   },
+   {
+    "frame": 2,
+    "loo": 4,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   }
+  ],
+  "loo_nonzero": 3,
+  "wins_vs_best_control": 3
+ },
+ "gambling": {
+  "rows": [
+   {
+    "frame": 0,
+    "loo": 2,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   },
+   {
+    "frame": 1,
+    "loo": 2,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 1
+   },
+   {
+    "frame": 2,
+    "loo": 2,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   }
+  ],
+  "loo_nonzero": 3,
+  "wins_vs_best_control": 3
+ },
+ "grid": {
+  "rows": [
+   {
+    "frame": 0,
+    "loo": 1,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   },
+   {
+    "frame": 1,
+    "loo": 1,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   },
+   {
+    "frame": 2,
+    "loo": 1,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   }
+  ],
+  "loo_nonzero": 3,
+  "wins_vs_best_control": 3
+ },
+ "odds": {
+  "rows": [
+   {
+    "frame": 0,
+    "loo": 1,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   },
+   {
+    "frame": 1,
+    "loo": 1,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   },
+   {
+    "frame": 2,
+    "loo": 1,
+    "sham": 0,
+    "raw": 0,
+    "rand_max": 0
+   }
+  ],
+  "loo_nonzero": 3,
+  "wins_vs_best_control": 3
+ }
+}

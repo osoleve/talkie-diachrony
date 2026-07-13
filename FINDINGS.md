@@ -183,9 +183,9 @@ to single tokens in the vintage vocab (unreachable: nuclear, casino(s),
 online, apps, addiction, blackout).
 
 - **12/12 (word × frame) cells nonzero for LOO residual; sham 0 in all 12.**
-  Raw and random controls ran only at frame 0 (raw 0, rand max 1 across
-  those 4 cells) — the full 12-cell comparison is LOO vs sham; raw/random
-  coverage completed in E-L follow-ups.
+  Raw and random controls originally ran only at frame 0; coverage completed
+  in E-L (`el_invert_controls.py`): raw 0 and sham 0 in all 12 cells, rand
+  max 1 in two cells — **LOO strictly beats the best control in 12/12**.
 - **atomic**: unsteered 1930 continuation is *"theory, and the theory of the
   conservation of energy"*. With the rotated 2026 residual: *"bomb. He had a
   feeling that it was a bomb, and that it was a bomb that would be used in
@@ -213,6 +213,59 @@ directions, across frames; (2) *coherent generation transfer* is strongest
 for forward atomic/grid and reverse atomic, partial-or-repetitive elsewhere
 (gambling/odds readouts move but greedy continuations loop). External review
 of this battery: `EC_TRANSPLANT_REVIEW.md`; matched-dose follow-up: E-L.
+
+## E-L: Matched-effective-dose controls (`el_matched_dose.py`, `artifacts/el_matched_20260713/`)
+
+Closes the review's P1 dose confound: all earlier controls ran at LOO's
+*ratio* (0.15), but equal residual-space norm ≠ equal effective dose — LOO
+landed next-token KL ~1.3 while randoms landed ~0.06, leaving "big kicks
+surface era vocabulary" as a causal alternative (acute for atomic: 5× sham,
+45× random). Here every control's ratio is bisected until its next-token KL
+matches that (word, frame)'s LOO KL at 0.15 (prefill-only probes; tolerance
+10%). **128/128 control cells matched.** LOO also traced at doses
+0.05/0.08/0.15/0.30 for a dose-response curve.
+
+Dose economics alone are informative: to reach LOO's KL, sham/raw need ratio
+0.12–0.25 while random ⊥-own directions need 0.30–0.60 — 2–4× the norm, at
+the edge of the degeneracy regime.
+
+**Continuous scoring + a new confound caught in smoke:** target log-mass
+(logsumexp over target-token log-probs in the band-layer readouts) rises for
+*controls* at matched dose too (+1.4–1.7) — because a large perturbation
+flattens the readout, mechanically raising the mass of any small set. Fixed
+with a specificity contrast: dspec = Δ(target mass) − Δ(reference mass) over
+a fixed 64-token random word-like reference set. Under dspec, control gains
+flip negative (they boost reference more than target); LOO stays positive.
+
+Per word (LOO@0.15 vs best control at matched KL, 8 frames):
+
+| word | dspec wins | hit wins | LOO dspec | best-ctrl dspec |
+|---|---|---|---|---|
+| atomic | **8/8** | 7/8 | +0.96 | −1.21 |
+| gambling | **8/8** | 6/8 (+2 tie) | +1.87 | +0.18 |
+| grid | **8/8** | 1/8 (+7 tie) | +1.09 | −0.99 |
+| odds | 3/8 | 6/8 (+2 tie) | −0.78 | −0.34 |
+
+- **atomic** — the review's most-exposed word — survives outright: at
+  matched KL the LOO advantage is intact on both metrics.
+- **grid** shows why continuous scoring was needed: 7/8 hit-count ties
+  resolve to clean 8/8 dspec wins (hits are floor-censored at small counts).
+- **odds** retreats: readout hits survive at matched dose (6/8) but the mass
+  shift is generic, not target-concentrated (dref +4.6–6.8 nats — the
+  residual pushes toward generic word-space, consistent with its high
+  rotated↔own cosine ~0.6). Dose-response confirms overdrive: dspec +0.27 at
+  ratio 0.05 declining to −1.76 at 0.30 against its tiny natural coupling
+  (target KL 0.09–0.22). Odds' transplant claim is readout-hit-level only.
+- **Fluency at matched KL favors LOO**: distinct-2 0.80/0.85 (atomic/
+  gambling) vs 0.55/0.79 for controls — the transported residual perturbs
+  coherently; dose-matched controls degenerate.
+
+Verdict: the dose confound is closed for atomic, gambling, grid — at equal
+output perturbation the transported residual delivers target-specific
+content that no control family reproduces. odds drops to the weakest
+evidence tier. Inverse raw/random control coverage completed in
+`el_invert_controls.py`: all 3 frames × 4 words, LOO strict wins 12/12
+(sham/raw 0 everywhere, rand max 1).
 
 ## E-E: Register transplant by residual averaging — NEGATIVE
 (`ee_register.py`, `artifacts/ee_register_20260712/`)
@@ -442,10 +495,13 @@ Pre-registered decision rule: floor tail r ≈ 0.9 → headline ships;
 
 ## Next
 
-- Write-up: E-A → E-K arc ("Diachronic structure of J-space: conserved
+- Write-up: E-A → E-L arc ("Diachronic structure of J-space: conserved
   spectrum, drifting tail"). All controls closed; paper-ready.
+- Pre-registered larger word panel with held-out/blinded targets and
+  low-drift negative controls (review P1; the remaining confirmatory step
+  for the transplant claim — current wording is scoped accordingly).
+- Multi-seed generation stats; forward/inverse asymmetry quantification.
 - POS-corrected predicative frames for the adjective/adverb half of E-D.
-- Matched-KL dose-response; multi-seed gen stats; forward/inverse asymmetry.
 - Behavioral axis controls: subtract anchor own-token components.
 - Bonus artifact: the two half-lenses merge (jlens.merge) into a 233-prompt
   lens fitted on this box — could be published alongside the originals.
