@@ -1,11 +1,11 @@
 # E-N Preregistration: held-out word panel for the forward transplant
 
-Status: **DRAFT — not yet frozen.** This protocol is frozen by committing it
-together with the completed derivation artifacts (`panel.json`,
-`sense_sets.json`) and BEFORE any injection episode is run. After the freeze
-commit, changes are permitted only as dated addenda in the Amendments section;
-the analysis code (`en_panel.py analyze`) must also be committed before the
-first injection run.
+Status: **FROZEN 2026-07-13** — by the commit that adds this line together
+with the completed derivation artifacts (`panel.json`, `sense_sets.json`,
+`candidates.json`, fragcheck and senses artifacts) and the full pipeline
+including `analyze()`, before any injection episode has run. From this
+commit on, changes are permitted only as dated addenda in the Amendments
+section.
 
 ## Hypothesis
 
@@ -53,9 +53,10 @@ Filters, applied in order, no manual vetoes:
       starting with a space or punctuation) exceeds **0.5** in either era.
       A fragment token is usually mid-word, so the model completes it
       (` belie` → `ve`); a standalone word is usually word-final.
-      Shortlists: the top 60 survivors by drift (high arm) and the 3
-      nearest-rank low-drift candidates per anchor (low arm), extended
-      mechanically if exclusions exhaust them. Applied uniformly to both
+      Shortlists: the top 60 survivors by drift (high arm) and the 6
+      nearest-rank low-drift candidates per anchor (low arm — deep enough
+      to absorb expected sense-set attrition without re-running models),
+      extended mechanically if exclusions exhaust them. Applied uniformly to both
       arms — a fragment in the low arm would spuriously suppress its pass
       rate, which is anti-conservative for H1.
 
@@ -86,9 +87,14 @@ arms.) The vintage-specific target vocabulary is
 
     (vintage readout tokens) − (web readout tokens)
 
-dictionary-filtered, family-excluded against the panel word, restricted to
-tokens with at least one single-token web-vocab form, ranked by vintage max
-logit, capped at 24 words. Stored in `sense_sets.json` with full provenance.
+as a **strict set difference** (any appearance in the web readout union
+removes the word — F5 precedent, no tunable margin), dictionary-filtered,
+family-excluded against the panel word, restricted to tokens with at least
+one single-token web-vocab form, ranked by vintage max logit, capped at 24
+words. Stored in `sense_sets.json` with full provenance. To avoid an
+attrition/refill loop across model loads, readouts are derived up front for
+ALL fragcheck-passed candidates (not just the provisional arms); refill
+then never requires revisiting the vintage model.
 
 **Reference-matching floor (learned from E-M):** for each target id and
 evaluation frame, the base (uninjected) prefill — outcome-free — is used
@@ -118,6 +124,12 @@ construction), attrition is handled as follows:
   9 high-drift and 5 low-drift words remain usable at analysis time;
   otherwise the panel is declared underpowered, all per-word results are
   reported, and no confirmatory verdict is claimed.
+- **Low-arm exhaustion fallback:** if fewer than 5 low-drift candidates
+  EVER pass sense-set derivation (even after mechanically extending the
+  refill pool) — plausible, since low drift means overlapping readouts by
+  construction — then H1 is declared untestable as designed and only H2
+  plus per-word results are reported. The low arm's bar is NOT lowered
+  asymmetrically and no substitute control arm is improvised post hoc.
 
 ## Intervention
 
@@ -152,7 +164,12 @@ size-matched and wide variants, exact ids stored.
   seed) excluding zero.
 - **Secondary, reported not gated:** next-token margin (dnext_spec), novel
   readout hits against the derived sense sets, token/char-level fluency,
-  dose-response at 0.05/0.08/0.30, dose economics (matched ratios).
+  dose-response at 0.05/0.08/0.30, dose economics (matched ratios), and
+  **multi-seed sampled generation** (3 fixed seeds, temperature 0.7, 24
+  tokens, for LOO@0.15 and every matched control per frame — "best" is not
+  identifiable at run time; fluency and sense-hit counts over samples —
+  closes the outstanding multi-seed behavioral item from the E-C review at
+  report level).
 
 All seeds are fixed constants in `en_panel.py`. No interim analyses: the
 first execution of `analyze` on the full artifact is the confirmatory
@@ -174,10 +191,12 @@ readout.
 ## Compute plan
 
 ~18 words × 8 frames × (1 base + 4 LOO doses + 4 matched controls)
-episodes, with generation, plus ~6 bisection probes per control cell and
-prefill-only E-M scoring: single-node run on elsie-1, estimated several
-hours. Artifacts land in `artifacts/en_panel_<date>/`; every artifact stamps
-git state at run time.
+episodes, with greedy + 3-seed sampled generation, plus ~6 bisection probes
+per control cell and prefill-only E-M scoring: the word list is split
+deterministically across elsie-1 and elsie-2 (each node runs the same code
+on its half; a merge step concatenates the two git-stamped partial
+artifacts). Artifacts land in `artifacts/en_panel_<date>/`; every artifact
+stamps git state and script sha256 at run time.
 
 ## Pre-freeze revision history
 

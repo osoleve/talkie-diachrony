@@ -1,7 +1,8 @@
 {
  "git": {
-  "commit": "bcfc7409477bebceaa38adc175ef096a3652a70a",
-  "worktree_dirty": true
+  "commit": "6455bef5dc9632141dffe86d30cab54b6ffe9716",
+  "worktree_dirty": true,
+  "script_sha256": "025241b27079b22cb2dd6e0b154de9e38d7e7967613331e384e0243ac548f85e"
  },
  "params": {
   "n_high": 12,
@@ -119,10 +120,10 @@
    "matched_to": "trick"
   },
   {
-   "word": "desires",
-   "drift_cos": 0.8215,
-   "vintage_rank": 10132,
-   "web_rank": 12839,
+   "word": "reaches",
+   "drift_cos": 0.8324,
+   "vintage_rank": 13050,
+   "web_rank": 12714,
    "matched_to": "sake"
   },
   {
@@ -133,17 +134,17 @@
    "matched_to": "cups"
   },
   {
-   "word": "employed",
-   "drift_cos": 0.8193,
-   "vintage_rank": 3197,
-   "web_rank": 9088,
+   "word": "entrance",
+   "drift_cos": 0.8272,
+   "vintage_rank": 7082,
+   "web_rank": 9048,
    "matched_to": "segment"
   },
   {
-   "word": "persons",
-   "drift_cos": 0.8177,
-   "vintage_rank": 2257,
-   "web_rank": 7235,
+   "word": "promise",
+   "drift_cos": 0.8489,
+   "vintage_rank": 6389,
+   "web_rank": 7184,
    "matched_to": "remote"
   }
  ]
