@@ -350,6 +350,31 @@ upgrades from provisional to margin-level; odds stays down. The
 preregistered held-out word panel remains the main confirmatory step and
 should inherit E-M's matched-reference scoring rather than a fixed set.
 
+## E-N: Preregistered held-out word panel (`en_panel.py`, `en_panel_prereg.md`, `artifacts/en_panel_20260713/`) — RUN IN FLIGHT
+
+The confirmatory test. Protocol frozen 2026-07-13 (commit `b43a3ca`)
+before any injection episode: mechanically derived panel (E-A drift scores
+→ dictionary/rank/family filters → two-stage fragment-dominance exclusion,
+including a model completion test that catches BPE fragments outranking
+their own completions), algorithmic sense sets (strict vintage-minus-web
+readout difference on 6 derivation frames disjoint from the 8 evaluation
+frames), reference-matching floor (no silent band widening), E-L dose
+matching + E-M paired matched-reference scoring, and preregistered
+decision rules: H1 = one-sided Fisher exact on pass rates, 12 high-drift
+vs 6 rank-matched low-drift words; H2 = bootstrap median margin over the
+high arm.
+
+- High arm: fart, plug, trick, cheek, sake, clock, cups, corporate,
+  segment, such, remote, background. Low arm: opposing, rose, reaches,
+  answered, entrance, promise. Zero derivation attrition.
+- Derived sense sets pass face validity (plug → chewing/cigar/
+  switchboard; remote → ancestry/contingencies; clock → steeple/chimes);
+  `fart`'s set is BPE-fragment noise and stays per the no-veto rule
+  (dilution is conservative for H1).
+- Interpretation commitments, including the failure branches, are written
+  in the prereg. Results land here after the first (confirmatory)
+  execution of `analyze()`.
+
 ## E-E: Register transplant by residual averaging — NEGATIVE
 (`ee_register.py`, `artifacts/ee_register_20260712/`)
 

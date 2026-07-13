@@ -21,13 +21,15 @@ concentrates in the low-variance tail — 61% of drift energy in components
 holding 5.9% of variance — and is **causally injectable**: rotation-mediated
 transplant installs 1930 senses in the web model and vice-versa (E-C), surviving
 a full sham/raw/null/specificity falsification battery plus matched-effective-
-dose (E-L) and matched-reference-set robustness (E-M) controls.
+dose (E-L) and matched-reference-set robustness (E-M) controls. A preregistered
+18-word held-out panel (E-N, mechanically derived, frozen before any injection)
+is the confirmatory test of whether the transplant effect generalizes.
 
 Full narrative, every number, decision rule, and caveat: **[`FINDINGS.md`](FINDINGS.md)**.
 Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.ipynb)**
 (live cells recompute E-A geometry; the rest render from the tracked JSON).
 
-## The experiment arc (E-A → E-M)
+## The experiment arc (E-A → E-N)
 
 | script | what |
 |---|---|
@@ -45,6 +47,7 @@ Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.i
 | `ek_noise_floor_fit.py`, `ek_noise_floor_analysis.py` | split-half lens fits → spectral noise floor |
 | `el_matched_dose.py`, `el_invert_controls.py` | matched-effective-dose transplant controls |
 | `em_ref_robustness.py` | matched reference-set robustness for the specificity contrast |
+| `en_panel.py`, `en_panel_prereg.md` | **preregistered** held-out 18-word confirmatory panel (frozen 2026-07-13) |
 
 ## Setup
 

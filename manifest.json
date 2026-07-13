@@ -173,9 +173,50 @@
      "sha256": "7b5d9dad43f6f3e52ef41b46b8e760ac8fdb966aa64100425bcac32353428c25"
     }
    }
+  },
+  "en_panel": {
+   "status": "prereg FROZEN at b43a3ca; derivation artifacts below; run/analysis artifacts added after the confirmatory run",
+   "note": "each json embeds its own git commit, dirty flag, and script sha256 at generation time",
+   "artifacts": {
+    "candidates.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/candidates.json",
+     "bytes": 382990,
+     "sha256": "5fb5f172658af6e4bd0ad61763820c15a05d0841b732de03103ef89e892883c4"
+    },
+    "fragcheck_vintage.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/fragcheck_vintage.json",
+     "bytes": 2145,
+     "sha256": "869cc45417706fc33887161acbfc8e0061093855fcabe0fa11f3e2d8c0345d6b"
+    },
+    "fragcheck_web.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/fragcheck_web.json",
+     "bytes": 2148,
+     "sha256": "7b6fe68193700c296e2d71387cab2181281bc0be514f63f32cf697facedea699"
+    },
+    "panel.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/panel.json",
+     "bytes": 2527,
+     "sha256": "9d11cbeed82cc384553f46ce1d3056797ac42046c34780103e8967cd9a9a033c"
+    },
+    "senses_vintage.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/senses_vintage.json",
+     "bytes": 577463,
+     "sha256": "b723c7c1ccc362da71d37ab41687144cd045ca08ad1a1fb841b554f32736d6c4"
+    },
+    "senses_web.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/senses_web.json",
+     "bytes": 871384,
+     "sha256": "682ea78493a3259e6e5cfab638e9fe977202195512c208ed7c947ab71603edaa"
+    },
+    "sense_sets.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/en_panel_20260713/sense_sets.json",
+     "bytes": 30772,
+     "sha256": "0118b7451ae1364b256034ae5c32055be705d2415b2587e23e5d48d14bedacad"
+    }
+   }
   }
  },
- "manifest_generated_at_commit": "bcfc7409477bebceaa38adc175ef096a3652a70a",
+ "manifest_generated_at_commit": "b43a3cae253df862dd9d460de1b2006870cef31c",
  "manifest_worktree_dirty": true,
  "results_commit_note": "the commit containing an artifact is identifiable from git history (git log --follow on the artifact path); the manifest does not attempt to self-reference its containing commit"
 }

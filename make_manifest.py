@@ -42,6 +42,10 @@ EL_RUNS = {
 EM_DIR = BASE / "diachrony/artifacts/em_ref_robustness_20260713"
 EM_ARTIFACTS = ("ref_robustness.json", "ref_robustness_analysis.json",
                 "match_audit_enriched.json")
+EN_DIR = BASE / "diachrony/artifacts/en_panel_20260713"
+EN_ARTIFACTS = ("candidates.json", "fragcheck_vintage.json",
+                "fragcheck_web.json", "panel.json", "senses_vintage.json",
+                "senses_web.json", "sense_sets.json")
 
 
 def sha256(path: Path) -> str:
@@ -158,6 +162,18 @@ def main() -> None:
                     name: {**file_id(EM_DIR / name),
                            "sha256": sha256(EM_DIR / name)}
                     for name in EM_ARTIFACTS
+                },
+            },
+            "en_panel": {
+                "status": "prereg FROZEN at b43a3ca; derivation artifacts "
+                          "below; run/analysis artifacts added after the "
+                          "confirmatory run",
+                "note": "each json embeds its own git commit, dirty flag, "
+                        "and script sha256 at generation time",
+                "artifacts": {
+                    name: {**file_id(EN_DIR / name),
+                           "sha256": sha256(EN_DIR / name)}
+                    for name in EN_ARTIFACTS
                 },
             },
         },
