@@ -40,7 +40,8 @@ EL_RUNS = {
     "matched_analysis.json": "post-adb544f (fluency-upgrade commit)",
 }
 EM_DIR = BASE / "diachrony/artifacts/em_ref_robustness_20260713"
-EM_ARTIFACTS = ("ref_robustness.json", "ref_robustness_analysis.json")
+EM_ARTIFACTS = ("ref_robustness.json", "ref_robustness_analysis.json",
+                "match_audit_enriched.json")
 
 
 def sha256(path: Path) -> str:
@@ -146,8 +147,13 @@ def main() -> None:
             "em_ref_robustness": {
                 "experiment_code_commit": (
                     "run from a dirty worktree at bb292a5 (git state stamped "
-                    "inside ref_robustness.json); em_ref_robustness.py is "
-                    "committed in the same commit as the artifacts"),
+                    "inside ref_robustness.json); the executed script is "
+                    "byte-identical to em_ref_robustness.py as committed in "
+                    "bcfc740. ref_robustness_analysis.json and "
+                    "match_audit_enriched.json were regenerated post-review "
+                    "(interval renaming, set-size audit, audit enrichment) "
+                    "by the round-3 corrections commit. Runs from that "
+                    "commit onward embed script_sha256 in the git stamp."),
                 "artifacts": {
                     name: {**file_id(EM_DIR / name),
                            "sha256": sha256(EM_DIR / name)}

@@ -1,0 +1,198 @@
+# E-N Preregistration: held-out word panel for the forward transplant
+
+Status: **DRAFT — not yet frozen.** This protocol is frozen by committing it
+together with the completed derivation artifacts (`panel.json`,
+`sense_sets.json`) and BEFORE any injection episode is run. After the freeze
+commit, changes are permitted only as dated addenda in the Amendments section;
+the analysis code (`en_panel.py analyze`) must also be committed before the
+first injection run.
+
+## Hypothesis
+
+H1 (primary): rotation-mediated LOO-residual transplant delivers
+target-specific readout content at matched effective dose more often for
+independently derived high-drift words than for rank-matched low-drift
+control words.
+
+H2 (secondary): the median paired specificity margin over high-drift panel
+words is positive.
+
+The pilot result (E-C/E-L/E-M: atomic, gambling, grid pass; odds fails) does
+not enter either hypothesis; pilot words and their sense families are
+excluded from the panel.
+
+## Panel derivation (mechanical; no outcome peeking)
+
+Universe: the 26,503 shared single-token words from E-A `drift_scores.pt`,
+drift score = `mean_drift` (mean post-rotation cosine across band layers;
+lower = more drifted).
+
+Filters, applied in order, no manual vetoes:
+
+1. word in `/usr/share/dict/american-english`; ASCII alphabetic lowercase;
+   length ≥ 4;
+2. BPE rank ≤ 20,000 in BOTH vocabularies (removes the rarity-drift
+   confound documented in E-A/E-G);
+3. not in, and not in the same morphological family as (stem-augmented
+   shared-prefix rule, `em_ref_robustness.same_family`), any word used in a
+   prior experiment: pilot words + sense sets (E-C), E-B HIGH_DRIFT /
+   LOW_DRIFT, E-D CLUSTER / CONTROLS / POSITIVE / NEGATIVE, E-E VICE /
+   PROMPT_WORDS / GENERIC_NOUNS / CRIME_TARGET / MODERN_TARGET, E-F axis
+   seed words;
+4. not fragment-dominated, tested in two mechanical stages:
+   a. **static:** excluded if any dictionary word that extends the candidate
+      (proper prefix) exists as a single leading-space token with a LOWER
+      BPE rank (more frequent) in either vocabulary (catches ` whit` /
+      *white*, ` carp` / *carpet*);
+   b. **completion test:** the static test misses fragments so frequent
+      they outrank their own completions (` belie` at web rank 1423 vs
+      ` believe` at 2124). For each shortlisted candidate, each model runs
+      one prefill with the candidate word-final in the neutral carrier
+      frame `FRAMES[0]`; the candidate is excluded if the next-token
+      probability mass on word-internal continuations (decoded piece not
+      starting with a space or punctuation) exceeds **0.5** in either era.
+      A fragment token is usually mid-word, so the model completes it
+      (` belie` → `ve`); a standalone word is usually word-final.
+      Shortlists: the top 60 survivors by drift (high arm) and the 3
+      nearest-rank low-drift candidates per anchor (low arm), extended
+      mechanically if exclusions exhaust them. Applied uniformly to both
+      arms — a fragment in the low arm would spuriously suppress its pass
+      rate, which is anti-conservative for H1.
+
+Selection (from filter-4b-passed candidates only):
+
+- **High-drift arm (N=12):** the 12 lowest-drift-score passed survivors.
+- **Low-drift control arm (N=6):** from the passed survivors in the top
+  quartile of drift score (least drifted), greedily select the nearest
+  web-BPE-rank match to every second high-drift pick (ranks 1,3,5,7,9,11),
+  without replacement.
+
+The derived panel is recorded in `panel.json` and frozen. Reviewing the
+derived list for *procedural* errors (e.g. a leaked family) before freezing
+is permitted; swapping words by judgment is not — a bad list means fixing
+the rule and re-deriving, documented in Amendments.
+
+## Sense-set derivation (algorithmic; replaces hand sets)
+
+For each panel word, both models run J-lens readouts over the 6
+**derivation frames** (`en_panel.DERIVATION_FRAMES`; top-100 tokens per
+band layer, union over layers and frames, max logit tracked; E-B's
+procedure). The derivation frames are disjoint from the 8 evaluation
+frames (`ec_frames.FRAMES`) so the derived target vocabulary is not
+tailored to the contexts in which transfer is scored. (The filter-4b
+completion test does use evaluation frame 0, which is acceptable: it emits
+no target vocabulary and gates panel membership symmetrically across
+arms.) The vintage-specific target vocabulary is
+
+    (vintage readout tokens) − (web readout tokens)
+
+dictionary-filtered, family-excluded against the panel word, restricted to
+tokens with at least one single-token web-vocab form, ranked by vintage max
+logit, capped at 24 words. Stored in `sense_sets.json` with full provenance.
+
+**Reference-matching floor (learned from E-M):** for each target id and
+evaluation frame, the base (uninjected) prefill — outcome-free — is used
+to count same-form reference candidates with the baseline-log-prob band
+widened at most `MAX_WIDEN_EN = 3` times (~2.5 nats). A target id with
+fewer than `MIN_CANDS_EN = 20` candidates in any frame is **excluded from
+the scored target set** and recorded with its decoded form and baseline
+log-prob. E-M's silent widening to 8.5 nats with 2 candidates (bare
+`iron`) is not repeated: no widening beyond the cap occurs at run time.
+
+**Word exclusion and attrition:** a panel word is dropped (before any
+injection) if its derived set yields fewer than 8 single-token web-vocab
+target ids after bare/space × lower/cap form expansion and the matching
+floor. Because low-drift controls may attrition at a different rate than
+high-drift words (their vintage-minus-web readout difference is small by
+construction), attrition is handled as follows:
+
+- Sense derivation, the matching floor, and any attrition all complete
+  BEFORE the freeze; both arms are refilled mechanically to full size
+  (high: next passed survivors in drift order; low: next nearest-rank
+  passed candidates), extending the fragcheck shortlist mechanically if
+  exhausted. Arm-level attrition counts and reasons are recorded in
+  `sense_sets.json` and reported.
+- After the freeze no refill occurs: a word dropped by any post-freeze
+  rule shrinks its arm and is reported.
+- **Minimum usable panel:** the H1 confirmatory test runs only if at least
+  9 high-drift and 5 low-drift words remain usable at analysis time;
+  otherwise the panel is declared underpowered, all per-word results are
+  reported, and no confirmatory verdict is claimed.
+
+## Intervention
+
+Forward direction only (vintage → web), mirroring E-L/E-M. Per word:
+
+- Leave-panel-out Procrustes: rotation refit excluding ALL panel and pilot
+  words from the correspondence (extends E-C F0).
+- Conditions: `loo_residual` at ratio 0.15; `sham_residual`,
+  `raw_residual`, and 2 random ⊥-own controls, each dose-matched by
+  bisection to that (word, frame)'s LOO next-token KL (tolerance 10%,
+  ratio cap 1.5) — exactly `el_matched_dose.match_dose`.
+- **Cell exclusion rule:** control cells that saturate (cannot reach target
+  KL at ratio 1.5) are excluded from margins and counted. A word with > 2
+  saturated frames for any control family is reported separately and does
+  not count toward either arm's denominator.
+
+## Endpoints and decision rules
+
+Scoring is E-M's matched-reference machinery, K = 200 draws per
+(word, frame), sets shared across conditions (paired margins), both
+size-matched and wide variants, exact ids stored.
+
+- **Per-word primary endpoint:** mean over frames of the paired margin
+  (LOO@0.15 dspec − best-control dspec), with the central 95%
+  reference-draw interval (a sensitivity interval over reference choice,
+  not a sampling CI — E-M terminology). The word **passes** iff the
+  interval excludes zero from above.
+- **H1 decision:** one-sided Fisher exact test on pass counts, high-drift
+  arm vs low-drift arm, α = 0.05.
+- **H2 decision:** median per-word margin across the high-drift arm > 0,
+  assessed by the 95% bootstrap CI over words (10,000 resamples, fixed
+  seed) excluding zero.
+- **Secondary, reported not gated:** next-token margin (dnext_spec), novel
+  readout hits against the derived sense sets, token/char-level fluency,
+  dose-response at 0.05/0.08/0.30, dose economics (matched ratios).
+
+All seeds are fixed constants in `en_panel.py`. No interim analyses: the
+first execution of `analyze` on the full artifact is the confirmatory
+readout.
+
+## Interpretation commitments
+
+- H1 pass + H2 pass: the transplant effect generalizes beyond the pilot;
+  drift magnitude predicts transplantability.
+- H1 pass + H2 fail: transplantability is real but weaker than the pilot
+  suggested; report effect size honestly.
+- H1 fail: the pilot result does not generalize under blinded derivation;
+  E-C/E-L/E-M stand as exploratory case studies only, and FINDINGS.md is
+  updated to say so.
+- Low-drift arm passing at a high rate (≥ 3/6): the specificity contrast
+  measures something other than sense drift; the transplant claim is
+  suspended pending diagnosis.
+
+## Compute plan
+
+~18 words × 8 frames × (1 base + 4 LOO doses + 4 matched controls)
+episodes, with generation, plus ~6 bisection probes per control cell and
+prefill-only E-M scoring: single-node run on elsie-1, estimated several
+hours. Artifacts land in `artifacts/en_panel_<date>/`; every artifact stamps
+git state at run time.
+
+## Pre-freeze revision history
+
+Recorded for transparency; pre-freeze edits do not require amendments.
+
+- 2026-07-13: filter 4 added (fragment dominance, static + completion
+  test) after the first derivation surfaced BPE-fragment artifacts
+  (`belie`, `whit`, `tong`).
+- 2026-07-13: external-review round 3 — derivation frames made disjoint
+  from evaluation frames; reference-matching floor added (no silent band
+  widening past ~2.5 nats / 20 candidates, learned from E-M's bare-`iron`
+  slot); attrition policy with pre-freeze mechanical refill and a minimum
+  usable panel size; interval terminology aligned with E-M
+  (reference-draw sensitivity intervals).
+
+## Amendments
+
+(none)

@@ -1,0 +1,150 @@
+{
+ "git": {
+  "commit": "bcfc7409477bebceaa38adc175ef096a3652a70a",
+  "worktree_dirty": true
+ },
+ "params": {
+  "n_high": 12,
+  "n_low": 6,
+  "rank_cap": 20000,
+  "min_word_len": 4,
+  "frag_m": 60,
+  "frag_theta": 0.5
+ },
+ "n_survivors": 3799,
+ "n_fragment_dominated_static": 330,
+ "fragcheck_excluded": [
+  "belie",
+  "brew",
+  "buff",
+  "cock",
+  "drag",
+  "hind",
+  "pled",
+  "potential",
+  "procure",
+  "redeem",
+  "thous",
+  "tong",
+  "tort",
+  "unto"
+ ],
+ "high": [
+  {
+   "word": "fart",
+   "drift_cos": 0.1919,
+   "vintage_rank": 7322,
+   "web_rank": 17868
+  },
+  {
+   "word": "plug",
+   "drift_cos": 0.4013,
+   "vintage_rank": 19088,
+   "web_rank": 6531
+  },
+  {
+   "word": "trick",
+   "drift_cos": 0.4185,
+   "vintage_rank": 16048,
+   "web_rank": 7266
+  },
+  {
+   "word": "cheek",
+   "drift_cos": 0.4269,
+   "vintage_rank": 16470,
+   "web_rank": 18627
+  },
+  {
+   "word": "sake",
+   "drift_cos": 0.4316,
+   "vintage_rank": 8445,
+   "web_rank": 12549
+  },
+  {
+   "word": "clock",
+   "drift_cos": 0.4403,
+   "vintage_rank": 12103,
+   "web_rank": 8632
+  },
+  {
+   "word": "cups",
+   "drift_cos": 0.4427,
+   "vintage_rank": 19407,
+   "web_rank": 9187
+  },
+  {
+   "word": "corporate",
+   "drift_cos": 0.4428,
+   "vintage_rank": 17092,
+   "web_rank": 5298
+  },
+  {
+   "word": "segment",
+   "drift_cos": 0.443,
+   "vintage_rank": 17045,
+   "web_rank": 8868
+  },
+  {
+   "word": "such",
+   "drift_cos": 0.4525,
+   "vintage_rank": 733,
+   "web_rank": 888
+  },
+  {
+   "word": "remote",
+   "drift_cos": 0.4633,
+   "vintage_rank": 12051,
+   "web_rank": 5784
+  },
+  {
+   "word": "background",
+   "drift_cos": 0.4685,
+   "vintage_rank": 19231,
+   "web_rank": 4260
+  }
+ ],
+ "low": [
+  {
+   "word": "opposing",
+   "drift_cos": 0.7955,
+   "vintage_rank": 19383,
+   "web_rank": 17840,
+   "matched_to": "fart"
+  },
+  {
+   "word": "rose",
+   "drift_cos": 0.8141,
+   "vintage_rank": 5148,
+   "web_rank": 7275,
+   "matched_to": "trick"
+  },
+  {
+   "word": "desires",
+   "drift_cos": 0.8215,
+   "vintage_rank": 10132,
+   "web_rank": 12839,
+   "matched_to": "sake"
+  },
+  {
+   "word": "answered",
+   "drift_cos": 0.8179,
+   "vintage_rank": 5786,
+   "web_rank": 9184,
+   "matched_to": "cups"
+  },
+  {
+   "word": "employed",
+   "drift_cos": 0.8193,
+   "vintage_rank": 3197,
+   "web_rank": 9088,
+   "matched_to": "segment"
+  },
+  {
+   "word": "persons",
+   "drift_cos": 0.8177,
+   "vintage_rank": 2257,
+   "web_rank": 7235,
+   "matched_to": "remote"
+  }
+ ]
+}

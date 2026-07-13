@@ -205,11 +205,15 @@ def set_masses(lps: torch.Tensor, sets: list[list[int]]) -> torch.Tensor:
 
 
 def git_state() -> dict:
+    import hashlib
+
     def g(*a):
         return subprocess.run(["git", "-C", str(BASE / "diachrony"), *a],
                               capture_output=True, text=True).stdout.strip()
     return {"commit": g("rev-parse", "HEAD"),
-            "worktree_dirty": bool(g("status", "--porcelain"))}
+            "worktree_dirty": bool(g("status", "--porcelain")),
+            "script_sha256": hashlib.sha256(
+                Path(__file__).read_bytes()).hexdigest()}
 
 
 def run(words, frames, k_draws=K_DRAWS, out_name="ref_robustness.json"):
@@ -278,16 +282,24 @@ def run(words, frames, k_draws=K_DRAWS, out_name="ref_robustness.json"):
 
 
 def _quantiles(xs: list[float]) -> dict:
+    """Central 95% reference-draw interval — sensitivity to reference
+    choice, NOT a sampling CI over words/prompts (re-review round 3)."""
     s = sorted(xs)
     q = lambda p: s[min(len(s) - 1, int(p * len(s)))]
-    return {"mean": round(sum(xs) / len(xs), 3), "lo95": round(q(0.025), 3),
-            "hi95": round(q(0.975), 3)}
+    return {"mean": round(sum(xs) / len(xs), 3),
+            "draw_lo95": round(q(0.025), 3),
+            "draw_hi95": round(q(0.975), 3)}
 
 
 def analyze(in_name="ref_robustness.json") -> None:
     data = json.loads((OUT_DIR / in_name).read_text())
     k = data["k_draws"]
-    report = {"k_draws": k, "git": data["git"], "words": {}}
+    report = {"k_draws": k, "git": data["git"],
+              "interval_note": (
+                  "draw_lo95/draw_hi95 are central 95% reference-draw "
+                  "sensitivity intervals over the K matched reference "
+                  "draws, not sampling CIs over words or prompts"),
+              "words": {}}
     for word, wblock in data["words"].items():
         frames = wblock["frames"]
         per_frame = []
@@ -318,6 +330,8 @@ def analyze(in_name="ref_robustness.json") -> None:
             margins_w.append(m_w)
             margins_next.append(m_n)
             audit = fb["match_audit"]
+            n_targets = len(fb["match_audit"])
+            wide_sizes = [len(s) for s in fb["ref_sets_wide"]]
             per_frame.append({
                 "frame": int(fi),
                 "win_frac": round(sum(x > 0 for x in m) / k, 3),
@@ -326,6 +340,11 @@ def analyze(in_name="ref_robustness.json") -> None:
                 "margin": _quantiles(m),
                 "audit_min_cands": min(a["n_cands"] for a in audit),
                 "audit_max_band": max(a["lp_band"] for a in audit),
+                "narrow_set_sizes": sorted(
+                    {len(s) for s in fb["ref_sets"]}),
+                "wide_set_size_min": min(wide_sizes),
+                "wide_set_size_intended": (
+                    data["wide_mult"] * n_targets),
             })
         n_frames = len(margins)
         all_wins = [sum(margins[f][j] > 0 for f in range(n_frames))
@@ -342,11 +361,46 @@ def analyze(in_name="ref_robustness.json") -> None:
         r = report["words"][word]
         print(f"{word:9s} all-frames-win in {r['frac_draws_all_frames_win']:.0%} "
               f"of draws  margin {r['word_margin']['mean']:+.2f} "
-              f"[{r['word_margin']['lo95']:+.2f}, "
-              f"{r['word_margin']['hi95']:+.2f}]", flush=True)
+              f"draw-interval [{r['word_margin']['draw_lo95']:+.2f}, "
+              f"{r['word_margin']['draw_hi95']:+.2f}]", flush=True)
     out = OUT_DIR / in_name.replace(".json", "_analysis.json")
     out.write_text(json.dumps(report, indent=1))
     print(f"wrote {out}")
+
+
+def audit_enrich() -> None:
+    """Decoded form + baseline readout log-prob per audited target id
+    (re-review round 3, item 2). Base prefills only — no injections; the
+    scored artifact is not mutated."""
+    from ec_frames import FRAMES
+    from talkie_lens_ui.runtime import TalkieJLensRuntime
+
+    results = json.loads((OUT_DIR / "ref_robustness.json").read_text())
+    rt = TalkieJLensRuntime.load(
+        "talkie-web-13b-base", LENS_DIR / "talkie-web-13b-base/jacobian_lens.pt"
+    )
+    lm_head = rt.native_model.lm_head_gain(rt.native_model.lm_head)
+    out = {"git": git_state(), "words": {}}
+    for word, wblock in results["words"].items():
+        frames = {}
+        for fi, fb in wblock["frames"].items():
+            ids = rt.encode_prompt(FRAMES[int(fi)].format(word))
+            lps, _ = readout_lps(rt, lm_head, ids, None, 0.0)
+            mean_lp = lps.mean(0)
+            frames[fi] = [
+                {**a, "token": rt.tokenizer.decode([a["target_id"]]),
+                 "baseline_logprob": round(float(mean_lp[a["target_id"]]), 3)}
+                for a in fb["match_audit"]]
+        out["words"][word] = frames
+    path = OUT_DIR / "match_audit_enriched.json"
+    path.write_text(json.dumps(out, indent=1))
+    for word, frames in out["words"].items():
+        worst = min((a for fa in frames.values() for a in fa),
+                    key=lambda a: a["n_cands"])
+        print(f"{word:9s} worst slot: {worst['token']!r} ({worst['form']}) "
+              f"n_cands={worst['n_cands']} "
+              f"baseline_lp={worst['baseline_logprob']}")
+    print(f"wrote {path}")
 
 
 def pool_stats() -> None:
@@ -375,5 +429,7 @@ if __name__ == "__main__":
         run(WORDS, FRAMES)
     elif mode == "analyze":
         analyze(sys.argv[2] if len(sys.argv) > 2 else "ref_robustness.json")
+    elif mode == "audit":
+        audit_enrich()
     else:
         raise SystemExit(f"unknown mode {mode!r}")

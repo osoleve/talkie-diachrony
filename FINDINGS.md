@@ -276,8 +276,9 @@ Verdict: the dose confound is closed for atomic and gambling — at equal
 output perturbation the transported residual delivers target-specific
 content that no control family reproduces. Grid survives matched dose on
 relative specificity and next-token evidence; its reference-set robustness
-is established in E-M (margin +1.20, 95% CI [+0.62, +1.88] over 200 matched
-reference draws), closing the dose confound at the margin level — though the
+is established in E-M (margin +1.20, central 95% reference-draw interval
+[+0.62, +1.88] over 200 matched draws), closing the dose confound at the
+margin level — though the
 binary 8/8 sweep turns out to be draw-sensitive (see E-M). odds drops to
 the weakest evidence tier. Inverse raw/random control coverage completed in
 `el_invert_controls.py`: all 3 frames × 4 words, LOO strict wins 12/12
@@ -306,9 +307,11 @@ per-draw margin**: LOO dspec − best-control dspec at the same draw. Exact
 target and reference ids, matching audits, and the run's git state are
 stored in the artifact.
 
-Per word (LOO@0.15 vs best matched control, 8 frames × 200 draws):
+Per word (LOO@0.15 vs best matched control, 8 frames × 200 draws; intervals
+are central 95% **reference-draw sensitivity intervals** — spread over
+reference choice, not sampling CIs over words or prompts):
 
-| word | margin mean [95% CI] | all-8-frames win | weakest frame |
+| word | margin mean [95% draw interval] | all-8-frames win | weakest frame |
 |---|---|---|---|
 | atomic | **+1.70 [+1.11, +2.24]** | 86% of draws | 0.94 |
 | gambling | **+1.37 [+0.85, +1.91]** | 61% | 0.81 |
@@ -317,22 +320,30 @@ Per word (LOO@0.15 vs best matched control, 8 frames × 200 draws):
 
 - **atomic/gambling**: the robustness check the re-review predicted — both
   margins stay decisively positive under matched references.
-- **grid**: the *margin* is reference-robust (CI excludes zero; wide-variant
+- **grid**: the *margin* is reference-robust (draw interval excludes zero;
+  wide-variant
   per-frame wins 0.86–1.00), but the E-L "8/8 sweep" was partly a draw
   artifact — only 41% of matched draws reproduce it, with frame 4 winning in
   just 67%. The right claim is magnitude, not sweep.
-- **odds**: confirmed weakest tier — CI spans zero, all-8 in 2% of draws.
+- **odds**: confirmed weakest tier — draw interval spans zero, all-8 in 2%
+  of draws.
 - **New nuance**: gambling's *next-token* specificity is not
   reference-robust (per-frame next-token win fractions 0.17–0.70); its case
   rests on readout dspec and hits, not dnext_spec. Atomic and grid keep
   strong next-token wins (0.71–1.00).
 
-Matching-audit caveat, disclosed in the artifact: the in-prompt target token
-(e.g. ` grid` inside its own frame) has extreme baseline log-prob, so its
-slot bottoms out at 2–9 candidates even at the widest band (8.5 nats) for
-grid and some odds frames. Pairing means this inflates margin variance
-rather than biasing it, but grid's per-slot matching is loose for that
-token.
+Matching-audit caveat, disclosed in the artifact: a few target tokens are
+bare/capitalized forms of extremely common words — bare `iron` (grid,
+2–9 candidates across all 8 frames) and four forms of `against` (odds) —
+whose baseline log-probs are so extreme that the same-form candidate pool
+bottoms out even at the widest band (8.5 nats). Pairing the draws across
+conditions removes shared reference noise, but with 2–3 poorly matched
+candidates a systematic mismatch for those slots cannot be ruled out;
+treat it as residual matching uncertainty (decoded forms and baseline
+log-probs per target id: `match_audit_enriched.json`). The same slots leave
+some wide-variant sets slightly under size (grid 58–59 of 60, odds 46 of 48
+in one frame; achieved sizes recorded in the analysis artifact) — narrow
+sets, which carry the headline margins, are all full-size.
 
 Verdict: the reference-set confound is closed. Grid's dose-confound closure
 upgrades from provisional to margin-level; odds stays down. The

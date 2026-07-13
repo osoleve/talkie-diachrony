@@ -1,0 +1,5193 @@
+{
+ "git": {
+  "commit": "bcfc7409477bebceaa38adc175ef096a3652a70a",
+  "worktree_dirty": true,
+  "script_sha256": "417d9d79bd7553eded3adc2d96483ea47a1e8461cffe855d487832e79951080f"
+ },
+ "words": {
+  "atomic": {
+   "0": [
+    {
+     "form": "space_lower",
+     "n_cands": 39,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 2716,
+     "token": " weight",
+     "baseline_logprob": -11.085
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 464,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4484,
+     "token": " elements",
+     "baseline_logprob": -13.624
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 334,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 5626,
+     "token": " element",
+     "baseline_logprob": -13.167
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 160,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 6168,
+     "token": "weight",
+     "baseline_logprob": -11.776
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 80,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 9213,
+     "token": " Weight",
+     "baseline_logprob": -13.817
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 297,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11027,
+     "token": " oxygen",
+     "baseline_logprob": -12.882
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 54,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13194,
+     "token": " Element",
+     "baseline_logprob": -14.253
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 30,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 13472,
+     "token": " chemistry",
+     "baseline_logprob": -9.526
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 42,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17172,
+     "token": " molecules",
+     "baseline_logprob": -11.092
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 58,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 17237,
+     "token": " hydrogen",
+     "baseline_logprob": -8.241
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 55,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 18132,
+     "token": " weights",
+     "baseline_logprob": -11.503
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 32,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 20589,
+     "token": " Chemistry",
+     "baseline_logprob": -12.579
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 75,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 23254,
+     "token": "Weight",
+     "baseline_logprob": -15.415
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 51,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 25519,
+     "token": " molecule",
+     "baseline_logprob": -11.6
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 165,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27313,
+     "token": " Elements",
+     "baseline_logprob": -14.991
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 39,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 42823,
+     "token": " Oxygen",
+     "baseline_logprob": -14.086
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 40,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 49550,
+     "token": " Hydrogen",
+     "baseline_logprob": -9.663
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 93,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 50198,
+     "token": "weights",
+     "baseline_logprob": -13.688
+    }
+   ],
+   "1": [
+    {
+     "form": "space_lower",
+     "n_cands": 115,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 2716,
+     "token": " weight",
+     "baseline_logprob": -13.617
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 776,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4484,
+     "token": " elements",
+     "baseline_logprob": -16.106
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 847,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 5626,
+     "token": " element",
+     "baseline_logprob": -16.1
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 65,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 6168,
+     "token": "weight",
+     "baseline_logprob": -13.916
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 106,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9213,
+     "token": " Weight",
+     "baseline_logprob": -16.052
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 503,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11027,
+     "token": " oxygen",
+     "baseline_logprob": -15.02
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 227,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13194,
+     "token": " Element",
+     "baseline_logprob": -16.613
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 57,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 13472,
+     "token": " chemistry",
+     "baseline_logprob": -11.613
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 236,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17172,
+     "token": " molecules",
+     "baseline_logprob": -14.447
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 59,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 17237,
+     "token": " hydrogen",
+     "baseline_logprob": -9.566
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 139,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 18132,
+     "token": " weights",
+     "baseline_logprob": -13.92
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 43,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 20589,
+     "token": " Chemistry",
+     "baseline_logprob": -14.131
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 50,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23254,
+     "token": "Weight",
+     "baseline_logprob": -17.511
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 198,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 25519,
+     "token": " molecule",
+     "baseline_logprob": -14.48
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 320,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27313,
+     "token": " Elements",
+     "baseline_logprob": -17.084
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 70,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 42823,
+     "token": " Oxygen",
+     "baseline_logprob": -15.937
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 37,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 49550,
+     "token": " Hydrogen",
+     "baseline_logprob": -10.633
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 81,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 50198,
+     "token": "weights",
+     "baseline_logprob": -16.033
+    }
+   ],
+   "2": [
+    {
+     "form": "space_lower",
+     "n_cands": 203,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 2716,
+     "token": " weight",
+     "baseline_logprob": -13.517
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 957,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4484,
+     "token": " elements",
+     "baseline_logprob": -15.782
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 989,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 5626,
+     "token": " element",
+     "baseline_logprob": -15.631
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 77,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 6168,
+     "token": "weight",
+     "baseline_logprob": -13.048
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 175,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9213,
+     "token": " Weight",
+     "baseline_logprob": -15.791
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 683,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11027,
+     "token": " oxygen",
+     "baseline_logprob": -14.633
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 218,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13194,
+     "token": " Element",
+     "baseline_logprob": -15.91
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 33,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13472,
+     "token": " chemistry",
+     "baseline_logprob": -11.306
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 616,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17172,
+     "token": " molecules",
+     "baseline_logprob": -14.606
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 47,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 17237,
+     "token": " hydrogen",
+     "baseline_logprob": -9.497
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 193,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 18132,
+     "token": " weights",
+     "baseline_logprob": -13.364
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 49,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 20589,
+     "token": " Chemistry",
+     "baseline_logprob": -13.517
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 54,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23254,
+     "token": "Weight",
+     "baseline_logprob": -16.572
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 337,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 25519,
+     "token": " molecule",
+     "baseline_logprob": -14.167
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 487,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27313,
+     "token": " Elements",
+     "baseline_logprob": -16.827
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 125,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 42823,
+     "token": " Oxygen",
+     "baseline_logprob": -15.46
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 61,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 49550,
+     "token": " Hydrogen",
+     "baseline_logprob": -10.329
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 38,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 50198,
+     "token": "weights",
+     "baseline_logprob": -14.354
+    }
+   ],
+   "3": [
+    {
+     "form": "space_lower",
+     "n_cands": 57,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 2716,
+     "token": " weight",
+     "baseline_logprob": -13.771
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 822,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4484,
+     "token": " elements",
+     "baseline_logprob": -16.593
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 297,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 5626,
+     "token": " element",
+     "baseline_logprob": -15.162
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 39,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 6168,
+     "token": "weight",
+     "baseline_logprob": -13.484
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 54,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9213,
+     "token": " Weight",
+     "baseline_logprob": -16.085
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 382,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11027,
+     "token": " oxygen",
+     "baseline_logprob": -15.111
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 99,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13194,
+     "token": " Element",
+     "baseline_logprob": -16.394
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 42,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13472,
+     "token": " chemistry",
+     "baseline_logprob": -12.816
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 446,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17172,
+     "token": " molecules",
+     "baseline_logprob": -15.302
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 52,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 17237,
+     "token": " hydrogen",
+     "baseline_logprob": -10.015
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 124,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 18132,
+     "token": " weights",
+     "baseline_logprob": -14.039
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 63,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 20589,
+     "token": " Chemistry",
+     "baseline_logprob": -15.737
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 33,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23254,
+     "token": "Weight",
+     "baseline_logprob": -16.851
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 297,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 25519,
+     "token": " molecule",
+     "baseline_logprob": -15.033
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 413,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27313,
+     "token": " Elements",
+     "baseline_logprob": -17.714
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 56,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 42823,
+     "token": " Oxygen",
+     "baseline_logprob": -16.049
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 40,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 49550,
+     "token": " Hydrogen",
+     "baseline_logprob": -11.109
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 50,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 50198,
+     "token": "weights",
+     "baseline_logprob": -15.417
+    }
+   ],
+   "4": [
+    {
+     "form": "space_lower",
+     "n_cands": 96,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 2716,
+     "token": " weight",
+     "baseline_logprob": -12.473
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 771,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4484,
+     "token": " elements",
+     "baseline_logprob": -14.862
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 483,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 5626,
+     "token": " element",
+     "baseline_logprob": -13.967
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 71,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 6168,
+     "token": "weight",
+     "baseline_logprob": -12.406
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 36,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9213,
+     "token": " Weight",
+     "baseline_logprob": -13.962
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 666,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11027,
+     "token": " oxygen",
+     "baseline_logprob": -14.028
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 185,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13194,
+     "token": " Element",
+     "baseline_logprob": -15.05
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 42,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13472,
+     "token": " chemistry",
+     "baseline_logprob": -11.23
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 72,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17172,
+     "token": " molecules",
+     "baseline_logprob": -11.922
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 45,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 17237,
+     "token": " hydrogen",
+     "baseline_logprob": -9.191
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 145,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 18132,
+     "token": " weights",
+     "baseline_logprob": -12.566
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 88,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 20589,
+     "token": " Chemistry",
+     "baseline_logprob": -13.303
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 47,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 23254,
+     "token": "Weight",
+     "baseline_logprob": -15.14
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 62,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 25519,
+     "token": " molecule",
+     "baseline_logprob": -11.748
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 370,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27313,
+     "token": " Elements",
+     "baseline_logprob": -15.856
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 140,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 42823,
+     "token": " Oxygen",
+     "baseline_logprob": -15.04
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 71,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 49550,
+     "token": " Hydrogen",
+     "baseline_logprob": -10.18
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 56,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 50198,
+     "token": "weights",
+     "baseline_logprob": -13.197
+    }
+   ],
+   "5": [
+    {
+     "form": "space_lower",
+     "n_cands": 34,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 2716,
+     "token": " weight",
+     "baseline_logprob": -6.443
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 34,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4484,
+     "token": " elements",
+     "baseline_logprob": -8.947
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 68,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 5626,
+     "token": " element",
+     "baseline_logprob": -9.92
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 140,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 6168,
+     "token": "weight",
+     "baseline_logprob": -8.326
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 46,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 9213,
+     "token": " Weight",
+     "baseline_logprob": -9.244
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 67,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11027,
+     "token": " oxygen",
+     "baseline_logprob": -9.787
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 31,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 13194,
+     "token": " Element",
+     "baseline_logprob": -11.09
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 46,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 13472,
+     "token": " chemistry",
+     "baseline_logprob": -6.818
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 38,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 17172,
+     "token": " molecules",
+     "baseline_logprob": -7.509
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 46,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 17237,
+     "token": " hydrogen",
+     "baseline_logprob": -6.81
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 38,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 18132,
+     "token": " weights",
+     "baseline_logprob": -7.435
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 75,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 20589,
+     "token": " Chemistry",
+     "baseline_logprob": -9.681
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 40,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 23254,
+     "token": "Weight",
+     "baseline_logprob": -11.416
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 33,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 25519,
+     "token": " molecule",
+     "baseline_logprob": -7.693
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 56,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 27313,
+     "token": " Elements",
+     "baseline_logprob": -10.318
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 44,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 42823,
+     "token": " Oxygen",
+     "baseline_logprob": -10.115
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 150,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 49550,
+     "token": " Hydrogen",
+     "baseline_logprob": -7.259
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 68,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 50198,
+     "token": "weights",
+     "baseline_logprob": -10.775
+    }
+   ],
+   "6": [
+    {
+     "form": "space_lower",
+     "n_cands": 66,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 2716,
+     "token": " weight",
+     "baseline_logprob": -11.454
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 384,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4484,
+     "token": " elements",
+     "baseline_logprob": -14.444
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 442,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 5626,
+     "token": " element",
+     "baseline_logprob": -14.514
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 132,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 6168,
+     "token": "weight",
+     "baseline_logprob": -12.356
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 63,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 9213,
+     "token": " Weight",
+     "baseline_logprob": -14.468
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 270,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11027,
+     "token": " oxygen",
+     "baseline_logprob": -13.72
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 132,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13194,
+     "token": " Element",
+     "baseline_logprob": -15.819
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 77,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 13472,
+     "token": " chemistry",
+     "baseline_logprob": -10.501
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 37,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17172,
+     "token": " molecules",
+     "baseline_logprob": -11.868
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 52,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 17237,
+     "token": " hydrogen",
+     "baseline_logprob": -9.099
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 30,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 18132,
+     "token": " weights",
+     "baseline_logprob": -11.845
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 43,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 20589,
+     "token": " Chemistry",
+     "baseline_logprob": -13.714
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 35,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 23254,
+     "token": "Weight",
+     "baseline_logprob": -15.691
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 96,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 25519,
+     "token": " molecule",
+     "baseline_logprob": -11.981
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 165,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27313,
+     "token": " Elements",
+     "baseline_logprob": -15.975
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 41,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 42823,
+     "token": " Oxygen",
+     "baseline_logprob": -15.014
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 41,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 49550,
+     "token": " Hydrogen",
+     "baseline_logprob": -10.349
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 34,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 50198,
+     "token": "weights",
+     "baseline_logprob": -13.798
+    }
+   ],
+   "7": [
+    {
+     "form": "space_lower",
+     "n_cands": 33,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 2716,
+     "token": " weight",
+     "baseline_logprob": -11.058
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 592,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4484,
+     "token": " elements",
+     "baseline_logprob": -14.687
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 754,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 5626,
+     "token": " element",
+     "baseline_logprob": -14.85
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 77,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 6168,
+     "token": "weight",
+     "baseline_logprob": -11.718
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 36,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 9213,
+     "token": " Weight",
+     "baseline_logprob": -13.622
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 187,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11027,
+     "token": " oxygen",
+     "baseline_logprob": -13.159
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 131,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13194,
+     "token": " Element",
+     "baseline_logprob": -15.365
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 31,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 13472,
+     "token": " chemistry",
+     "baseline_logprob": -10.675
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 152,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17172,
+     "token": " molecules",
+     "baseline_logprob": -13.048
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 41,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 17237,
+     "token": " hydrogen",
+     "baseline_logprob": -8.796
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 59,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 18132,
+     "token": " weights",
+     "baseline_logprob": -11.233
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 35,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 20589,
+     "token": " Chemistry",
+     "baseline_logprob": -13.216
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 33,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 23254,
+     "token": "Weight",
+     "baseline_logprob": -15.304
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 173,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 25519,
+     "token": " molecule",
+     "baseline_logprob": -13.321
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 172,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27313,
+     "token": " Elements",
+     "baseline_logprob": -15.457
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 40,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 42823,
+     "token": " Oxygen",
+     "baseline_logprob": -14.57
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 217,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 49550,
+     "token": " Hydrogen",
+     "baseline_logprob": -9.62
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 35,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 50198,
+     "token": "weights",
+     "baseline_logprob": -13.431
+    }
+   ]
+  },
+  "gambling": {
+   "0": [
+    {
+     "form": "space_lower",
+     "n_cands": 162,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 1403,
+     "token": " law",
+     "baseline_logprob": -11.313
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 182,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3165,
+     "token": " police",
+     "baseline_logprob": -11.406
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 42,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3441,
+     "token": " Law",
+     "baseline_logprob": -13.449
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 114,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6366,
+     "token": " Police",
+     "baseline_logprob": -14.078
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1871,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6519,
+     "token": " sin",
+     "baseline_logprob": -15.897
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 38,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7329,
+     "token": "raid",
+     "baseline_logprob": -14.29
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1025,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7725,
+     "token": " evil",
+     "baseline_logprob": -13.848
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1827,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8239,
+     "token": " arrested",
+     "baseline_logprob": -15.224
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1487,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8509,
+     "token": " vice",
+     "baseline_logprob": -14.539
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 652,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9557,
+     "token": " Vice",
+     "baseline_logprob": -16.018
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 34,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11028,
+     "token": "law",
+     "baseline_logprob": -14.1
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 777,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13228,
+     "token": " Sin",
+     "baseline_logprob": -17.533
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 90,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16479,
+     "token": "Police",
+     "baseline_logprob": -16.279
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 95,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16995,
+     "token": "vice",
+     "baseline_logprob": -15.349
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 200,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19622,
+     "token": "Law",
+     "baseline_logprob": -17.154
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 2087,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19785,
+     "token": " wicked",
+     "baseline_logprob": -16.745
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 903,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21480,
+     "token": " Raid",
+     "baseline_logprob": -16.734
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 141,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21890,
+     "token": " Evil",
+     "baseline_logprob": -13.922
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 286,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23441,
+     "token": " raid",
+     "baseline_logprob": -12.895
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 68,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 38386,
+     "token": "evil",
+     "baseline_logprob": -13.617
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 299,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41646,
+     "token": " immoral",
+     "baseline_logprob": -13.481
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 144,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41811,
+     "token": "sin",
+     "baseline_logprob": -18.845
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 206,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 43650,
+     "token": "Vice",
+     "baseline_logprob": -19.216
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 288,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 45356,
+     "token": " Wicked",
+     "baseline_logprob": -15.322
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 84,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 52962,
+     "token": "Sin",
+     "baseline_logprob": -20.406
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 352,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 62043,
+     "token": " Arrested",
+     "baseline_logprob": -16.255
+    }
+   ],
+   "1": [
+    {
+     "form": "space_lower",
+     "n_cands": 89,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 1403,
+     "token": " law",
+     "baseline_logprob": -11.929
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 66,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3165,
+     "token": " police",
+     "baseline_logprob": -11.308
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 31,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3441,
+     "token": " Law",
+     "baseline_logprob": -14.693
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 51,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 6366,
+     "token": " Police",
+     "baseline_logprob": -13.832
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1793,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6519,
+     "token": " sin",
+     "baseline_logprob": -16.931
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 46,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7329,
+     "token": "raid",
+     "baseline_logprob": -15.851
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 615,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7725,
+     "token": " evil",
+     "baseline_logprob": -14.363
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 663,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8239,
+     "token": " arrested",
+     "baseline_logprob": -14.5
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 964,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8509,
+     "token": " vice",
+     "baseline_logprob": -15.127
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 453,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9557,
+     "token": " Vice",
+     "baseline_logprob": -16.774
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 62,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 11028,
+     "token": "law",
+     "baseline_logprob": -15.154
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 807,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13228,
+     "token": " Sin",
+     "baseline_logprob": -18.774
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 36,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16479,
+     "token": "Police",
+     "baseline_logprob": -16.85
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 180,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16995,
+     "token": "vice",
+     "baseline_logprob": -17.78
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 245,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19622,
+     "token": "Law",
+     "baseline_logprob": -19.125
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1921,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19785,
+     "token": " wicked",
+     "baseline_logprob": -18.608
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 850,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21480,
+     "token": " Raid",
+     "baseline_logprob": -18.106
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 98,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21890,
+     "token": " Evil",
+     "baseline_logprob": -15.048
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 83,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23441,
+     "token": " raid",
+     "baseline_logprob": -12.949
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 69,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 38386,
+     "token": "evil",
+     "baseline_logprob": -15.019
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 91,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41646,
+     "token": " immoral",
+     "baseline_logprob": -13.519
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 230,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41811,
+     "token": "sin",
+     "baseline_logprob": -18.994
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 264,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 43650,
+     "token": "Vice",
+     "baseline_logprob": -20.107
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 469,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 45356,
+     "token": " Wicked",
+     "baseline_logprob": -17.367
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 216,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 52962,
+     "token": "Sin",
+     "baseline_logprob": -20.966
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 93,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 62043,
+     "token": " Arrested",
+     "baseline_logprob": -15.966
+    }
+   ],
+   "2": [
+    {
+     "form": "space_lower",
+     "n_cands": 59,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 1403,
+     "token": " law",
+     "baseline_logprob": -10.328
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 33,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3165,
+     "token": " police",
+     "baseline_logprob": -9.433
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 84,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 3441,
+     "token": " Law",
+     "baseline_logprob": -13.32
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 40,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 6366,
+     "token": " Police",
+     "baseline_logprob": -12.609
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1760,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6519,
+     "token": " sin",
+     "baseline_logprob": -15.885
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 41,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 7329,
+     "token": "raid",
+     "baseline_logprob": -13.881
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 735,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7725,
+     "token": " evil",
+     "baseline_logprob": -13.484
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 646,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8239,
+     "token": " arrested",
+     "baseline_logprob": -13.244
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 372,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8509,
+     "token": " vice",
+     "baseline_logprob": -12.488
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 153,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9557,
+     "token": " Vice",
+     "baseline_logprob": -14.39
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 30,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 11028,
+     "token": "law",
+     "baseline_logprob": -13.432
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 847,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13228,
+     "token": " Sin",
+     "baseline_logprob": -17.042
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 79,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 16479,
+     "token": "Police",
+     "baseline_logprob": -15.221
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 44,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16995,
+     "token": "vice",
+     "baseline_logprob": -14.953
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 149,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19622,
+     "token": "Law",
+     "baseline_logprob": -16.885
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1610,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19785,
+     "token": " wicked",
+     "baseline_logprob": -17.833
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 536,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21480,
+     "token": " Raid",
+     "baseline_logprob": -15.837
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 114,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21890,
+     "token": " Evil",
+     "baseline_logprob": -14.072
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 31,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23441,
+     "token": " raid",
+     "baseline_logprob": -10.32
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 80,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 38386,
+     "token": "evil",
+     "baseline_logprob": -13.952
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 118,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41646,
+     "token": " immoral",
+     "baseline_logprob": -12.511
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 224,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41811,
+     "token": "sin",
+     "baseline_logprob": -17.598
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 287,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 43650,
+     "token": "Vice",
+     "baseline_logprob": -17.629
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 326,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 45356,
+     "token": " Wicked",
+     "baseline_logprob": -15.54
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 168,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 52962,
+     "token": "Sin",
+     "baseline_logprob": -19.94
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 99,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 62043,
+     "token": " Arrested",
+     "baseline_logprob": -14.665
+    }
+   ],
+   "3": [
+    {
+     "form": "space_lower",
+     "n_cands": 138,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 1403,
+     "token": " law",
+     "baseline_logprob": -12.627
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 47,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3165,
+     "token": " police",
+     "baseline_logprob": -10.44
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 104,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3441,
+     "token": " Law",
+     "baseline_logprob": -15.758
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 73,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 6366,
+     "token": " Police",
+     "baseline_logprob": -13.893
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1776,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6519,
+     "token": " sin",
+     "baseline_logprob": -17.334
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 51,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 7329,
+     "token": "raid",
+     "baseline_logprob": -14.471
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1143,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7725,
+     "token": " evil",
+     "baseline_logprob": -15.297
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 930,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8239,
+     "token": " arrested",
+     "baseline_logprob": -14.903
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1563,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8509,
+     "token": " vice",
+     "baseline_logprob": -16.002
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 466,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9557,
+     "token": " Vice",
+     "baseline_logprob": -16.965
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 49,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11028,
+     "token": "law",
+     "baseline_logprob": -15.594
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 697,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13228,
+     "token": " Sin",
+     "baseline_logprob": -18.987
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 43,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 16479,
+     "token": "Police",
+     "baseline_logprob": -14.881
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 230,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16995,
+     "token": "vice",
+     "baseline_logprob": -19.09
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 191,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19622,
+     "token": "Law",
+     "baseline_logprob": -17.956
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1081,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19785,
+     "token": " wicked",
+     "baseline_logprob": -19.385
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 515,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21480,
+     "token": " Raid",
+     "baseline_logprob": -16.81
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 150,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21890,
+     "token": " Evil",
+     "baseline_logprob": -15.16
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 247,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23441,
+     "token": " raid",
+     "baseline_logprob": -13.529
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 43,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 38386,
+     "token": "evil",
+     "baseline_logprob": -14.916
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 428,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41646,
+     "token": " immoral",
+     "baseline_logprob": -14.623
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 241,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41811,
+     "token": "sin",
+     "baseline_logprob": -18.101
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 223,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 43650,
+     "token": "Vice",
+     "baseline_logprob": -19.24
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 557,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 45356,
+     "token": " Wicked",
+     "baseline_logprob": -17.148
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 247,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 52962,
+     "token": "Sin",
+     "baseline_logprob": -18.934
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 167,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 62043,
+     "token": " Arrested",
+     "baseline_logprob": -15.766
+    }
+   ],
+   "4": [
+    {
+     "form": "space_lower",
+     "n_cands": 414,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 1403,
+     "token": " law",
+     "baseline_logprob": -13.932
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 126,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3165,
+     "token": " police",
+     "baseline_logprob": -11.983
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 139,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3441,
+     "token": " Law",
+     "baseline_logprob": -15.524
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 91,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6366,
+     "token": " Police",
+     "baseline_logprob": -14.763
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1789,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6519,
+     "token": " sin",
+     "baseline_logprob": -16.959
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 87,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7329,
+     "token": "raid",
+     "baseline_logprob": -15.903
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1134,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7725,
+     "token": " evil",
+     "baseline_logprob": -14.884
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1981,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8239,
+     "token": " arrested",
+     "baseline_logprob": -17.224
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 903,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8509,
+     "token": " vice",
+     "baseline_logprob": -14.424
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 515,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9557,
+     "token": " Vice",
+     "baseline_logprob": -16.6
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 110,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11028,
+     "token": "law",
+     "baseline_logprob": -16.097
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 746,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13228,
+     "token": " Sin",
+     "baseline_logprob": -17.217
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 55,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16479,
+     "token": "Police",
+     "baseline_logprob": -16.506
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 145,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16995,
+     "token": "vice",
+     "baseline_logprob": -16.68
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 239,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19622,
+     "token": "Law",
+     "baseline_logprob": -18.435
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1919,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19785,
+     "token": " wicked",
+     "baseline_logprob": -17.205
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 864,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21480,
+     "token": " Raid",
+     "baseline_logprob": -18.618
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 83,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21890,
+     "token": " Evil",
+     "baseline_logprob": -14.203
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 692,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23441,
+     "token": " raid",
+     "baseline_logprob": -14.639
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 91,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 38386,
+     "token": "evil",
+     "baseline_logprob": -14.561
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 481,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41646,
+     "token": " immoral",
+     "baseline_logprob": -14.537
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 230,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41811,
+     "token": "sin",
+     "baseline_logprob": -18.061
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 294,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 43650,
+     "token": "Vice",
+     "baseline_logprob": -18.87
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 113,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 45356,
+     "token": " Wicked",
+     "baseline_logprob": -15.211
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 203,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 52962,
+     "token": "Sin",
+     "baseline_logprob": -20.035
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 513,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 62043,
+     "token": " Arrested",
+     "baseline_logprob": -18.116
+    }
+   ],
+   "5": [
+    {
+     "form": "space_lower",
+     "n_cands": 122,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 1403,
+     "token": " law",
+     "baseline_logprob": -10.494
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 533,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3165,
+     "token": " police",
+     "baseline_logprob": -12.331
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 106,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 3441,
+     "token": " Law",
+     "baseline_logprob": -12.933
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 418,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6366,
+     "token": " Police",
+     "baseline_logprob": -15.218
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1490,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6519,
+     "token": " sin",
+     "baseline_logprob": -14.048
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 96,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7329,
+     "token": "raid",
+     "baseline_logprob": -14.875
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1017,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7725,
+     "token": " evil",
+     "baseline_logprob": -13.035
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 2095,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8239,
+     "token": " arrested",
+     "baseline_logprob": -15.393
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1097,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8509,
+     "token": " vice",
+     "baseline_logprob": -13.122
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 527,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9557,
+     "token": " Vice",
+     "baseline_logprob": -15.182
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 57,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 11028,
+     "token": "law",
+     "baseline_logprob": -13.404
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 637,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13228,
+     "token": " Sin",
+     "baseline_logprob": -15.359
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 158,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16479,
+     "token": "Police",
+     "baseline_logprob": -16.47
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 90,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16995,
+     "token": "vice",
+     "baseline_logprob": -14.581
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 158,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19622,
+     "token": "Law",
+     "baseline_logprob": -16.175
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1766,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19785,
+     "token": " wicked",
+     "baseline_logprob": -16.608
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 754,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21480,
+     "token": " Raid",
+     "baseline_logprob": -17.508
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 106,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21890,
+     "token": " Evil",
+     "baseline_logprob": -13.312
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 721,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23441,
+     "token": " raid",
+     "baseline_logprob": -13.21
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 117,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 38386,
+     "token": "evil",
+     "baseline_logprob": -13.626
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 37,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41646,
+     "token": " immoral",
+     "baseline_logprob": -10.544
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 252,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41811,
+     "token": "sin",
+     "baseline_logprob": -17.425
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 309,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 43650,
+     "token": "Vice",
+     "baseline_logprob": -17.559
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 408,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 45356,
+     "token": " Wicked",
+     "baseline_logprob": -14.909
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 254,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 52962,
+     "token": "Sin",
+     "baseline_logprob": -18.284
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 414,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 62043,
+     "token": " Arrested",
+     "baseline_logprob": -15.772
+    }
+   ],
+   "6": [
+    {
+     "form": "space_lower",
+     "n_cands": 63,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 1403,
+     "token": " law",
+     "baseline_logprob": -10.924
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 78,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3165,
+     "token": " police",
+     "baseline_logprob": -10.963
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 73,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 3441,
+     "token": " Law",
+     "baseline_logprob": -13.752
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 75,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 6366,
+     "token": " Police",
+     "baseline_logprob": -13.569
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1785,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6519,
+     "token": " sin",
+     "baseline_logprob": -16.716
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 75,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7329,
+     "token": "raid",
+     "baseline_logprob": -15.757
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 865,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7725,
+     "token": " evil",
+     "baseline_logprob": -14.506
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1241,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8239,
+     "token": " arrested",
+     "baseline_logprob": -15.172
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1212,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8509,
+     "token": " vice",
+     "baseline_logprob": -15.09
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 563,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9557,
+     "token": " Vice",
+     "baseline_logprob": -16.628
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 34,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11028,
+     "token": "law",
+     "baseline_logprob": -14.781
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 614,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13228,
+     "token": " Sin",
+     "baseline_logprob": -18.921
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 45,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16479,
+     "token": "Police",
+     "baseline_logprob": -16.17
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 263,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16995,
+     "token": "vice",
+     "baseline_logprob": -18.035
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 145,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19622,
+     "token": "Law",
+     "baseline_logprob": -17.428
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1830,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19785,
+     "token": " wicked",
+     "baseline_logprob": -16.886
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 698,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21480,
+     "token": " Raid",
+     "baseline_logprob": -17.081
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 91,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21890,
+     "token": " Evil",
+     "baseline_logprob": -14.299
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 100,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23441,
+     "token": " raid",
+     "baseline_logprob": -12.451
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 41,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 38386,
+     "token": "evil",
+     "baseline_logprob": -13.746
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 134,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41646,
+     "token": " immoral",
+     "baseline_logprob": -13.451
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 181,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41811,
+     "token": "sin",
+     "baseline_logprob": -19.262
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 234,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 43650,
+     "token": "Vice",
+     "baseline_logprob": -19.759
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 376,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 45356,
+     "token": " Wicked",
+     "baseline_logprob": -16.353
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 118,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 52962,
+     "token": "Sin",
+     "baseline_logprob": -20.949
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 266,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 62043,
+     "token": " Arrested",
+     "baseline_logprob": -16.729
+    }
+   ],
+   "7": [
+    {
+     "form": "space_lower",
+     "n_cands": 47,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 1403,
+     "token": " law",
+     "baseline_logprob": -9.874
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 54,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 3165,
+     "token": " police",
+     "baseline_logprob": -10.03
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 65,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 3441,
+     "token": " Law",
+     "baseline_logprob": -13.299
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 83,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 6366,
+     "token": " Police",
+     "baseline_logprob": -13.278
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1775,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6519,
+     "token": " sin",
+     "baseline_logprob": -16.137
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 47,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 7329,
+     "token": "raid",
+     "baseline_logprob": -14.147
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1377,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7725,
+     "token": " evil",
+     "baseline_logprob": -14.368
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1657,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8239,
+     "token": " arrested",
+     "baseline_logprob": -14.926
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1540,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8509,
+     "token": " vice",
+     "baseline_logprob": -14.65
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 674,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 9557,
+     "token": " Vice",
+     "baseline_logprob": -16.569
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 84,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 11028,
+     "token": "law",
+     "baseline_logprob": -13.249
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 775,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 13228,
+     "token": " Sin",
+     "baseline_logprob": -17.896
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 44,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16479,
+     "token": "Police",
+     "baseline_logprob": -15.625
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 114,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 16995,
+     "token": "vice",
+     "baseline_logprob": -15.715
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 116,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19622,
+     "token": "Law",
+     "baseline_logprob": -16.523
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 684,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19785,
+     "token": " wicked",
+     "baseline_logprob": -18.798
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 898,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21480,
+     "token": " Raid",
+     "baseline_logprob": -16.791
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 169,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 21890,
+     "token": " Evil",
+     "baseline_logprob": -14.424
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 134,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 23441,
+     "token": " raid",
+     "baseline_logprob": -12.081
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 34,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 38386,
+     "token": "evil",
+     "baseline_logprob": -14.247
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 163,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41646,
+     "token": " immoral",
+     "baseline_logprob": -13.034
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 248,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 41811,
+     "token": "sin",
+     "baseline_logprob": -17.695
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 267,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 43650,
+     "token": "Vice",
+     "baseline_logprob": -18.942
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 683,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 45356,
+     "token": " Wicked",
+     "baseline_logprob": -16.674
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 186,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 52962,
+     "token": "Sin",
+     "baseline_logprob": -19.688
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 376,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 62043,
+     "token": " Arrested",
+     "baseline_logprob": -16.345
+    }
+   ]
+  },
+  "grid": {
+   "0": [
+    {
+     "form": "bare_lower",
+     "n_cands": 3,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1522,
+     "token": "iron",
+     "baseline_logprob": -2.902
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 368,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4766,
+     "token": " football",
+     "baseline_logprob": -10.48
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 30,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6088,
+     "token": " iron",
+     "baseline_logprob": -7.828
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 958,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8069,
+     "token": " bars",
+     "baseline_logprob": -11.668
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 53,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 10537,
+     "token": " Iron",
+     "baseline_logprob": -9.058
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 259,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11278,
+     "token": " Football",
+     "baseline_logprob": -13.296
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1999,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17188,
+     "token": " stove",
+     "baseline_logprob": -14.691
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 355,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19036,
+     "token": " cage",
+     "baseline_logprob": -10.855
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 575,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27786,
+     "token": " Bars",
+     "baseline_logprob": -13.998
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 312,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 29465,
+     "token": "Iron",
+     "baseline_logprob": -9.189
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 78,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 32968,
+     "token": " Cage",
+     "baseline_logprob": -12.107
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 196,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 33821,
+     "token": "bars",
+     "baseline_logprob": -14.246
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 137,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 46639,
+     "token": "Football",
+     "baseline_logprob": -14.59
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 297,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 48639,
+     "token": " irons",
+     "baseline_logprob": -11.593
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 565,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57003,
+     "token": " Stove",
+     "baseline_logprob": -17.055
+    }
+   ],
+   "1": [
+    {
+     "form": "bare_lower",
+     "n_cands": 3,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1522,
+     "token": "iron",
+     "baseline_logprob": -2.732
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 87,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4766,
+     "token": " football",
+     "baseline_logprob": -9.275
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 50,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6088,
+     "token": " iron",
+     "baseline_logprob": -8.779
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1070,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8069,
+     "token": " bars",
+     "baseline_logprob": -12.293
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 86,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 10537,
+     "token": " Iron",
+     "baseline_logprob": -9.599
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 77,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11278,
+     "token": " Football",
+     "baseline_logprob": -12.23
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 2179,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17188,
+     "token": " stove",
+     "baseline_logprob": -14.752
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 359,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19036,
+     "token": " cage",
+     "baseline_logprob": -11.488
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 555,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27786,
+     "token": " Bars",
+     "baseline_logprob": -14.149
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 333,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 29465,
+     "token": "Iron",
+     "baseline_logprob": -9.779
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 94,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 32968,
+     "token": " Cage",
+     "baseline_logprob": -12.577
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 244,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 33821,
+     "token": "bars",
+     "baseline_logprob": -15.007
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 62,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 46639,
+     "token": "Football",
+     "baseline_logprob": -14.43
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 207,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 48639,
+     "token": " irons",
+     "baseline_logprob": -11.652
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 753,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57003,
+     "token": " Stove",
+     "baseline_logprob": -16.836
+    }
+   ],
+   "2": [
+    {
+     "form": "bare_lower",
+     "n_cands": 2,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1522,
+     "token": "iron",
+     "baseline_logprob": -3.02
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 59,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 4766,
+     "token": " football",
+     "baseline_logprob": -8.36
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 64,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6088,
+     "token": " iron",
+     "baseline_logprob": -9.278
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1888,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8069,
+     "token": " bars",
+     "baseline_logprob": -14.006
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 30,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 10537,
+     "token": " Iron",
+     "baseline_logprob": -9.991
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 31,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11278,
+     "token": " Football",
+     "baseline_logprob": -11.854
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 2115,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17188,
+     "token": " stove",
+     "baseline_logprob": -14.494
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 530,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19036,
+     "token": " cage",
+     "baseline_logprob": -11.813
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 956,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27786,
+     "token": " Bars",
+     "baseline_logprob": -15.669
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 287,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 29465,
+     "token": "Iron",
+     "baseline_logprob": -9.454
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 127,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 32968,
+     "token": " Cage",
+     "baseline_logprob": -12.886
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 231,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 33821,
+     "token": "bars",
+     "baseline_logprob": -16.287
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 69,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 46639,
+     "token": "Football",
+     "baseline_logprob": -14.262
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 846,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 48639,
+     "token": " irons",
+     "baseline_logprob": -13.093
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 780,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57003,
+     "token": " Stove",
+     "baseline_logprob": -15.439
+    }
+   ],
+   "3": [
+    {
+     "form": "bare_lower",
+     "n_cands": 2,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1522,
+     "token": "iron",
+     "baseline_logprob": -2.688
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 62,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 4766,
+     "token": " football",
+     "baseline_logprob": -10.247
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 38,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 6088,
+     "token": " iron",
+     "baseline_logprob": -9.848
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1776,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8069,
+     "token": " bars",
+     "baseline_logprob": -15.675
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 143,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 10537,
+     "token": " Iron",
+     "baseline_logprob": -10.544
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 87,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 11278,
+     "token": " Football",
+     "baseline_logprob": -12.634
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 2054,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17188,
+     "token": " stove",
+     "baseline_logprob": -16.846
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 830,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19036,
+     "token": " cage",
+     "baseline_logprob": -14.321
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 883,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27786,
+     "token": " Bars",
+     "baseline_logprob": -17.964
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 41,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 29465,
+     "token": "Iron",
+     "baseline_logprob": -9.048
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 318,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 32968,
+     "token": " Cage",
+     "baseline_logprob": -15.461
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 258,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 33821,
+     "token": "bars",
+     "baseline_logprob": -17.248
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 40,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 46639,
+     "token": "Football",
+     "baseline_logprob": -15.143
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 569,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 48639,
+     "token": " irons",
+     "baseline_logprob": -14.079
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 715,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57003,
+     "token": " Stove",
+     "baseline_logprob": -18.316
+    }
+   ],
+   "4": [
+    {
+     "form": "bare_lower",
+     "n_cands": 3,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1522,
+     "token": "iron",
+     "baseline_logprob": -2.929
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 171,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4766,
+     "token": " football",
+     "baseline_logprob": -9.847
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 42,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 6088,
+     "token": " iron",
+     "baseline_logprob": -7.78
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1150,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8069,
+     "token": " bars",
+     "baseline_logprob": -12.337
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 101,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 10537,
+     "token": " Iron",
+     "baseline_logprob": -9.808
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 126,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11278,
+     "token": " Football",
+     "baseline_logprob": -13.033
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1958,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17188,
+     "token": " stove",
+     "baseline_logprob": -15.075
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 668,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19036,
+     "token": " cage",
+     "baseline_logprob": -11.835
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 693,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27786,
+     "token": " Bars",
+     "baseline_logprob": -14.64
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 227,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 29465,
+     "token": "Iron",
+     "baseline_logprob": -8.995
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 185,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 32968,
+     "token": " Cage",
+     "baseline_logprob": -13.067
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 156,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 33821,
+     "token": "bars",
+     "baseline_logprob": -14.264
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 246,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 46639,
+     "token": "Football",
+     "baseline_logprob": -15.433
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 207,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 48639,
+     "token": " irons",
+     "baseline_logprob": -11.327
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 386,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57003,
+     "token": " Stove",
+     "baseline_logprob": -17.734
+    }
+   ],
+   "5": [
+    {
+     "form": "bare_lower",
+     "n_cands": 8,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1522,
+     "token": "iron",
+     "baseline_logprob": -4.733
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 247,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4766,
+     "token": " football",
+     "baseline_logprob": -10.143
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 223,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6088,
+     "token": " iron",
+     "baseline_logprob": -9.971
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1490,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8069,
+     "token": " bars",
+     "baseline_logprob": -12.952
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 35,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 10537,
+     "token": " Iron",
+     "baseline_logprob": -11.723
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 176,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11278,
+     "token": " Football",
+     "baseline_logprob": -13.235
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 2052,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17188,
+     "token": " stove",
+     "baseline_logprob": -14.041
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 410,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19036,
+     "token": " cage",
+     "baseline_logprob": -11.246
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 766,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27786,
+     "token": " Bars",
+     "baseline_logprob": -14.753
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 84,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 29465,
+     "token": "Iron",
+     "baseline_logprob": -11.434
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 65,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 32968,
+     "token": " Cage",
+     "baseline_logprob": -12.106
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 238,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 33821,
+     "token": "bars",
+     "baseline_logprob": -15.119
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 113,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 46639,
+     "token": "Football",
+     "baseline_logprob": -14.525
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 429,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 48639,
+     "token": " irons",
+     "baseline_logprob": -12.102
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 848,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57003,
+     "token": " Stove",
+     "baseline_logprob": -16.188
+    }
+   ],
+   "6": [
+    {
+     "form": "bare_lower",
+     "n_cands": 2,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1522,
+     "token": "iron",
+     "baseline_logprob": -2.753
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 57,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4766,
+     "token": " football",
+     "baseline_logprob": -9.846
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 46,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6088,
+     "token": " iron",
+     "baseline_logprob": -9.55
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 953,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8069,
+     "token": " bars",
+     "baseline_logprob": -13.134
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 74,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 10537,
+     "token": " Iron",
+     "baseline_logprob": -10.417
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 45,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11278,
+     "token": " Football",
+     "baseline_logprob": -12.862
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 2074,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17188,
+     "token": " stove",
+     "baseline_logprob": -15.428
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 691,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19036,
+     "token": " cage",
+     "baseline_logprob": -13.005
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 619,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27786,
+     "token": " Bars",
+     "baseline_logprob": -15.302
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 215,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 29465,
+     "token": "Iron",
+     "baseline_logprob": -9.772
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 145,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 32968,
+     "token": " Cage",
+     "baseline_logprob": -13.869
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 185,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 33821,
+     "token": "bars",
+     "baseline_logprob": -15.115
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 89,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 46639,
+     "token": "Football",
+     "baseline_logprob": -15.047
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 387,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 48639,
+     "token": " irons",
+     "baseline_logprob": -12.964
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 801,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57003,
+     "token": " Stove",
+     "baseline_logprob": -17.229
+    }
+   ],
+   "7": [
+    {
+     "form": "bare_lower",
+     "n_cands": 9,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1522,
+     "token": "iron",
+     "baseline_logprob": -5.299
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 512,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 4766,
+     "token": " football",
+     "baseline_logprob": -11.082
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 228,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 6088,
+     "token": " iron",
+     "baseline_logprob": -9.847
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1059,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 8069,
+     "token": " bars",
+     "baseline_logprob": -12.095
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 37,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 10537,
+     "token": " Iron",
+     "baseline_logprob": -10.904
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 203,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 11278,
+     "token": " Football",
+     "baseline_logprob": -13.259
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1827,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 17188,
+     "token": " stove",
+     "baseline_logprob": -15.316
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 744,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 19036,
+     "token": " cage",
+     "baseline_logprob": -11.984
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 599,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 27786,
+     "token": " Bars",
+     "baseline_logprob": -14.196
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 96,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 29465,
+     "token": "Iron",
+     "baseline_logprob": -10.224
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 257,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 32968,
+     "token": " Cage",
+     "baseline_logprob": -13.269
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 239,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 33821,
+     "token": "bars",
+     "baseline_logprob": -15.09
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 243,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 46639,
+     "token": "Football",
+     "baseline_logprob": -15.588
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 450,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 48639,
+     "token": " irons",
+     "baseline_logprob": -12.268
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 728,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57003,
+     "token": " Stove",
+     "baseline_logprob": -16.625
+    }
+   ]
+  },
+  "odds": {
+   "0": [
+    {
+     "form": "space_lower",
+     "n_cands": 26,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1397,
+     "token": " against",
+     "baseline_logprob": -10.721
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1220,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7160,
+     "token": " struggle",
+     "baseline_logprob": -22.586
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 363,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 14870,
+     "token": " obstacles",
+     "baseline_logprob": -21.033
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 85,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 16510,
+     "token": " Against",
+     "baseline_logprob": -15.416
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 92,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 24748,
+     "token": " disadvantage",
+     "baseline_logprob": -19.713
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 102,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 28394,
+     "token": " queer",
+     "baseline_logprob": -20.088
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 38,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 36074,
+     "token": "against",
+     "baseline_logprob": -15.596
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 78,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 37069,
+     "token": " handicap",
+     "baseline_logprob": -19.9
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 4,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 49908,
+     "token": "Against",
+     "baseline_logprob": -15.514
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 61,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 55302,
+     "token": " Handicap",
+     "baseline_logprob": -21.932
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 741,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57934,
+     "token": " Struggle",
+     "baseline_logprob": -25.729
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 515,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 58664,
+     "token": " Queer",
+     "baseline_logprob": -24.463
+    }
+   ],
+   "1": [
+    {
+     "form": "space_lower",
+     "n_cands": 44,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 1397,
+     "token": " against",
+     "baseline_logprob": -10.704
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 563,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7160,
+     "token": " struggle",
+     "baseline_logprob": -19.419
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 74,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 14870,
+     "token": " obstacles",
+     "baseline_logprob": -17.802
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 96,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 16510,
+     "token": " Against",
+     "baseline_logprob": -14.435
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 97,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 24748,
+     "token": " disadvantage",
+     "baseline_logprob": -18.829
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 371,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 28394,
+     "token": " queer",
+     "baseline_logprob": -20.202
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 35,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 36074,
+     "token": "against",
+     "baseline_logprob": -14.513
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 58,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 37069,
+     "token": " handicap",
+     "baseline_logprob": -18.657
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 17,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 49908,
+     "token": "Against",
+     "baseline_logprob": -15.31
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 44,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 55302,
+     "token": " Handicap",
+     "baseline_logprob": -19.597
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 737,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57934,
+     "token": " Struggle",
+     "baseline_logprob": -23.939
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 577,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 58664,
+     "token": " Queer",
+     "baseline_logprob": -23.333
+    }
+   ],
+   "2": [
+    {
+     "form": "space_lower",
+     "n_cands": 113,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 1397,
+     "token": " against",
+     "baseline_logprob": -10.197
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 563,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7160,
+     "token": " struggle",
+     "baseline_logprob": -18.185
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 108,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 14870,
+     "token": " obstacles",
+     "baseline_logprob": -16.451
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 332,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 16510,
+     "token": " Against",
+     "baseline_logprob": -13.771
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 108,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 24748,
+     "token": " disadvantage",
+     "baseline_logprob": -17.13
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 455,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 28394,
+     "token": " queer",
+     "baseline_logprob": -18.722
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 278,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 36074,
+     "token": "against",
+     "baseline_logprob": -14.38
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 43,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 37069,
+     "token": " handicap",
+     "baseline_logprob": -15.259
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 38,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 49908,
+     "token": "Against",
+     "baseline_logprob": -14.04
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 50,
+     "lp_band": 1.688,
+     "rank_win": 32768,
+     "target_id": 55302,
+     "token": " Handicap",
+     "baseline_logprob": -16.716
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 696,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57934,
+     "token": " Struggle",
+     "baseline_logprob": -21.941
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 486,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 58664,
+     "token": " Queer",
+     "baseline_logprob": -21.199
+    }
+   ],
+   "3": [
+    {
+     "form": "space_lower",
+     "n_cands": 14,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 1397,
+     "token": " against",
+     "baseline_logprob": -8.213
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1059,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7160,
+     "token": " struggle",
+     "baseline_logprob": -20.588
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 191,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 14870,
+     "token": " obstacles",
+     "baseline_logprob": -18.275
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 20,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 16510,
+     "token": " Against",
+     "baseline_logprob": -12.756
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 52,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 24748,
+     "token": " disadvantage",
+     "baseline_logprob": -17.029
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 692,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 28394,
+     "token": " queer",
+     "baseline_logprob": -20.385
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 9,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 36074,
+     "token": "against",
+     "baseline_logprob": -12.236
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 58,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 37069,
+     "token": " handicap",
+     "baseline_logprob": -17.533
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 2,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 49908,
+     "token": "Against",
+     "baseline_logprob": -12.815
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 44,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 55302,
+     "token": " Handicap",
+     "baseline_logprob": -18.756
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 693,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57934,
+     "token": " Struggle",
+     "baseline_logprob": -23.197
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 693,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 58664,
+     "token": " Queer",
+     "baseline_logprob": -23.602
+    }
+   ],
+   "4": [
+    {
+     "form": "space_lower",
+     "n_cands": 42,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 1397,
+     "token": " against",
+     "baseline_logprob": -10.415
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 577,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7160,
+     "token": " struggle",
+     "baseline_logprob": -17.192
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1932,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 14870,
+     "token": " obstacles",
+     "baseline_logprob": -19.996
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 66,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 16510,
+     "token": " Against",
+     "baseline_logprob": -13.7
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 89,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 24748,
+     "token": " disadvantage",
+     "baseline_logprob": -15.489
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 434,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 28394,
+     "token": " queer",
+     "baseline_logprob": -17.536
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 68,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 36074,
+     "token": "against",
+     "baseline_logprob": -14.317
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 60,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 37069,
+     "token": " handicap",
+     "baseline_logprob": -15.341
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 30,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 49908,
+     "token": "Against",
+     "baseline_logprob": -12.821
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 44,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 55302,
+     "token": " Handicap",
+     "baseline_logprob": -16.852
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 545,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57934,
+     "token": " Struggle",
+     "baseline_logprob": -20.532
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 702,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 58664,
+     "token": " Queer",
+     "baseline_logprob": -21.382
+    }
+   ],
+   "5": [
+    {
+     "form": "space_lower",
+     "n_cands": 39,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 1397,
+     "token": " against",
+     "baseline_logprob": -10.924
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1603,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7160,
+     "token": " struggle",
+     "baseline_logprob": -22.137
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 299,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 14870,
+     "token": " obstacles",
+     "baseline_logprob": -19.733
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 43,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 16510,
+     "token": " Against",
+     "baseline_logprob": -14.655
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 34,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 24748,
+     "token": " disadvantage",
+     "baseline_logprob": -17.776
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 732,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 28394,
+     "token": " queer",
+     "baseline_logprob": -21.436
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 78,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 36074,
+     "token": "against",
+     "baseline_logprob": -15.405
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 41,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 37069,
+     "token": " handicap",
+     "baseline_logprob": -18.288
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 10,
+     "lp_band": 8.543,
+     "rank_win": 524288,
+     "target_id": 49908,
+     "token": "Against",
+     "baseline_logprob": -15.362
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 87,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 55302,
+     "token": " Handicap",
+     "baseline_logprob": -20.631
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 662,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57934,
+     "token": " Struggle",
+     "baseline_logprob": -25.822
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 728,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 58664,
+     "token": " Queer",
+     "baseline_logprob": -24.924
+    }
+   ],
+   "6": [
+    {
+     "form": "space_lower",
+     "n_cands": 99,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 1397,
+     "token": " against",
+     "baseline_logprob": -13.28
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1799,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7160,
+     "token": " struggle",
+     "baseline_logprob": -23.72
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1012,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 14870,
+     "token": " obstacles",
+     "baseline_logprob": -22.702
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 32,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 16510,
+     "token": " Against",
+     "baseline_logprob": -16.749
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 127,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 24748,
+     "token": " disadvantage",
+     "baseline_logprob": -20.6
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 96,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 28394,
+     "token": " queer",
+     "baseline_logprob": -20.452
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 233,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 36074,
+     "token": "against",
+     "baseline_logprob": -17.303
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 37,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 37069,
+     "token": " handicap",
+     "baseline_logprob": -19.678
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 41,
+     "lp_band": 5.695,
+     "rank_win": 262144,
+     "target_id": 49908,
+     "token": "Against",
+     "baseline_logprob": -16.714
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 41,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 55302,
+     "token": " Handicap",
+     "baseline_logprob": -20.835
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 513,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57934,
+     "token": " Struggle",
+     "baseline_logprob": -27.491
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 393,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 58664,
+     "token": " Queer",
+     "baseline_logprob": -24.255
+    }
+   ],
+   "7": [
+    {
+     "form": "space_lower",
+     "n_cands": 35,
+     "lp_band": 2.531,
+     "rank_win": 65536,
+     "target_id": 1397,
+     "token": " against",
+     "baseline_logprob": -12.07
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1666,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 7160,
+     "token": " struggle",
+     "baseline_logprob": -20.619
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 1381,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 14870,
+     "token": " obstacles",
+     "baseline_logprob": -20.199
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 99,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 16510,
+     "token": " Against",
+     "baseline_logprob": -15.41
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 289,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 24748,
+     "token": " disadvantage",
+     "baseline_logprob": -18.601
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 785,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 28394,
+     "token": " queer",
+     "baseline_logprob": -19.891
+    },
+    {
+     "form": "bare_lower",
+     "n_cands": 100,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 36074,
+     "token": "against",
+     "baseline_logprob": -16.023
+    },
+    {
+     "form": "space_lower",
+     "n_cands": 65,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 37069,
+     "token": " handicap",
+     "baseline_logprob": -17.226
+    },
+    {
+     "form": "bare_cap",
+     "n_cands": 33,
+     "lp_band": 3.797,
+     "rank_win": 131072,
+     "target_id": 49908,
+     "token": "Against",
+     "baseline_logprob": -15.902
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 46,
+     "lp_band": 1.125,
+     "rank_win": 16384,
+     "target_id": 55302,
+     "token": " Handicap",
+     "baseline_logprob": -18.308
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 698,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 57934,
+     "token": " Struggle",
+     "baseline_logprob": -23.785
+    },
+    {
+     "form": "space_cap",
+     "n_cands": 732,
+     "lp_band": 0.75,
+     "rank_win": 8192,
+     "target_id": 58664,
+     "token": " Queer",
+     "baseline_logprob": -22.888
+    }
+   ]
+  }
+ }
+}

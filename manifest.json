@@ -155,7 +155,7 @@
    }
   },
   "em_ref_robustness": {
-   "experiment_code_commit": "run from a dirty worktree at bb292a5 (git state stamped inside ref_robustness.json); em_ref_robustness.py is committed in the same commit as the artifacts",
+   "experiment_code_commit": "run from a dirty worktree at bb292a5 (git state stamped inside ref_robustness.json); the executed script is byte-identical to em_ref_robustness.py as committed in bcfc740. ref_robustness_analysis.json and match_audit_enriched.json were regenerated post-review (interval renaming, set-size audit, audit enrichment) by the round-3 corrections commit. Runs from that commit onward embed script_sha256 in the git stamp.",
    "artifacts": {
     "ref_robustness.json": {
      "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/em_ref_robustness_20260713/ref_robustness.json",
@@ -164,13 +164,18 @@
     },
     "ref_robustness_analysis.json": {
      "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/em_ref_robustness_20260713/ref_robustness_analysis.json",
-     "bytes": 9005,
-     "sha256": "e58710c1208770c845e05e706137d01e66c3cb843357cc0319e08f418bbfa68d"
+     "bytes": 13038,
+     "sha256": "8f014636336c966c1ae900044aa27b683c25ab1c041985442bea2b33e036bb14"
+    },
+    "match_audit_enriched.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/em_ref_robustness_20260713/match_audit_enriched.json",
+     "bytes": 107667,
+     "sha256": "7b5d9dad43f6f3e52ef41b46b8e760ac8fdb966aa64100425bcac32353428c25"
     }
    }
   }
  },
- "manifest_generated_at_commit": "bb292a57da34c2453e803d22683fa255f3ff5166",
+ "manifest_generated_at_commit": "bcfc7409477bebceaa38adc175ef096a3652a70a",
  "manifest_worktree_dirty": true,
  "results_commit_note": "the commit containing an artifact is identifiable from git history (git log --follow on the artifact path); the manifest does not attempt to self-reference its containing commit"
 }
