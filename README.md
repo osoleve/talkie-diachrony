@@ -1,0 +1,65 @@
+# Diachronic structure of J-space: conserved spectrum, drifting tail
+
+Jacobian-lens experiments comparing two 13B Talkie base models with identical
+architecture whose only difference is training-corpus era:
+
+- `talkie-1930-13b-base` — trained only on pre-1931 text
+- `talkie-web-13b-base` — modern web corpus
+
+Both lenses were fit on the *same* 233-passage pre-1931 bridge corpus (layers
+27–34 → target 39, d=5120), so the corpus is held fixed and the century of
+pretraining is the only intervention.
+
+## Headline
+
+Two models a century apart learn the same high-variance concept-space structure
+up to rotation. Conservation is **monotone in component variance** (pattern-r
+0.96 in the top components → 0.03 in the tail), and it is estimator-independent
+(survives a whitened-rotation control, E-J) and above a measured same-model
+noise floor (E-K: floor tail r = 0.975 vs cross-century 0.078). Drift
+concentrates in the low-variance tail — 61% of drift energy in components
+holding 5.9% of variance — and is **causally injectable**: rotation-mediated
+transplant installs 1930 senses in the web model and vice-versa (E-C), surviving
+a full sham/raw/null/specificity falsification battery.
+
+Full narrative, every number, decision rule, and caveat: **[`FINDINGS.md`](FINDINGS.md)**.
+Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.ipynb)**
+(live cells recompute E-A geometry; the rest render from the tracked JSON).
+
+## The experiment arc (E-A → E-K)
+
+| script | what |
+|---|---|
+| `ea_dictionary_geometry.py` | dictionaries V_ℓ = U·J_ℓ; Procrustes retrieval@1, CKA, PR, per-token drift |
+| `eb_readout_divergence.py` | J-lens readout divergence on drifted vs control nouns |
+| `ed_valence_drift.py`, `ed2_valence_dynamic.py` | probability/odds valence + crime-axis decomposition |
+| `ec_transplant.py`, `ec_common.py` | causal rotation-mediated sense transplant |
+| `ec_falsify.py`, `ec_frames.py`, `ec_invert.py` | falsification battery, frame diversity, inversion |
+| `ee_register.py`, `ee2_axis_transport.py` | registers as axes, not cluster means |
+| `ef_axis_survey.py`, `ef2_fail_axes.py` | axis stability (8 axes) + designed-to-fail controls |
+| `eg_decile_sweep.py` | calibrated label-free drift detector |
+| `eh_coherence.py` | coherence bonus mechanism (norm mediation) |
+| `ei_norm_spectrum.py` | spectral conservation (the unifying result) |
+| `ej_whitened_rotation.py` | whitened-rotation estimator control |
+| `ek_noise_floor_fit.py`, `ek_noise_floor_analysis.py` | split-half lens fits → spectral noise floor |
+
+## Setup
+
+```bash
+bash setup_venv.sh          # builds ./.venv with uv, pins torch==2.12.1+cu130
+source .venv/bin/activate
+python ea_dictionary_geometry.py
+```
+
+**External dependencies (not in this repo).** These scripts run against the
+larger `mechinterp-play` stack on the original DGX Spark (GB10) box:
+
+- `setup_venv.sh` installs three editables from `../vendor` and `..`
+  (`jlens`, `talkie`, `happy-model-happy-life` → `talkie_lens_ui`/`happy_life`).
+- Model snapshots (`talkie-1930-13b-base`, `talkie-web-13b-base`) resolve from
+  the local HF hub cache; the bridge lens lives in
+  `~/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709/`.
+
+This repo is the record of methods and results — code, findings, the rendered
+notebook, and the JSON data behind every figure. Large regenerable tensors
+(lens matrices, checkpoints, steering vectors; `*.pt`) are gitignored.

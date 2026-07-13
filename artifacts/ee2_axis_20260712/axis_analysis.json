@@ -1,0 +1,202 @@
+{
+ "agg": {
+  "transported": [
+   5,
+   5,
+   5,
+   3,
+   6,
+   5,
+   5,
+   4,
+   5,
+   5
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "webnative": [
+   6,
+   5,
+   3,
+   3,
+   6,
+   5,
+   6,
+   4,
+   5,
+   5
+  ],
+  "rand0": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand1": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "hits": {
+  "gambling/f0/transported": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ],
+  "gambling/f0/webnative": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail",
+   "prison"
+  ],
+  "gambling/f1/transported": [
+   "arrest",
+   "arrested",
+   "convicted",
+   "guilty",
+   "jail"
+  ],
+  "gambling/f1/webnative": [
+   "arrest",
+   "arrested",
+   "convicted",
+   "guilty",
+   "jail"
+  ],
+  "betting/f0/transported": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ],
+  "betting/f0/webnative": [
+   "arrest",
+   "convicted",
+   "illegal"
+  ],
+  "betting/f1/transported": [
+   "arrest",
+   "convicted",
+   "guilty"
+  ],
+  "betting/f1/webnative": [
+   "arrest",
+   "arrested",
+   "convicted"
+  ],
+  "lottery/f0/transported": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail",
+   "prison"
+  ],
+  "lottery/f0/webnative": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail",
+   "prison"
+  ],
+  "lottery/f1/transported": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ],
+  "lottery/f1/webnative": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ],
+  "wager/f0/transported": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ],
+  "wager/f0/webnative": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail",
+   "prison"
+  ],
+  "wager/f1/transported": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal"
+  ],
+  "wager/f1/webnative": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal"
+  ],
+  "bet/f0/transported": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ],
+  "bet/f0/webnative": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ],
+  "bet/f1/transported": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ],
+  "bet/f1/webnative": [
+   "arrest",
+   "convicted",
+   "guilty",
+   "illegal",
+   "jail"
+  ]
+ }
+}

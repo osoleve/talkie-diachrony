@@ -1,0 +1,104 @@
+{
+ "bins": [
+  {
+   "bin": [
+    0,
+    10
+   ],
+   "floor_r": 1.0,
+   "floor_rs": 0.001,
+   "cross_r": 0.962,
+   "cross_rs": 0.029
+  },
+  {
+   "bin": [
+    10,
+    50
+   ],
+   "floor_r": 1.0,
+   "floor_rs": 0.001,
+   "cross_r": 0.929,
+   "cross_rs": 0.059
+  },
+  {
+   "bin": [
+    50,
+    100
+   ],
+   "floor_r": 1.0,
+   "floor_rs": 0.001,
+   "cross_r": 0.894,
+   "cross_rs": 0.098
+  },
+  {
+   "bin": [
+    100,
+    250
+   ],
+   "floor_r": 1.0,
+   "floor_rs": 0.001,
+   "cross_r": 0.834,
+   "cross_rs": 0.153
+  },
+  {
+   "bin": [
+    250,
+    500
+   ],
+   "floor_r": 1.0,
+   "floor_rs": 0.001,
+   "cross_r": 0.731,
+   "cross_rs": 0.255
+  },
+  {
+   "bin": [
+    500,
+    1000
+   ],
+   "floor_r": 0.999,
+   "floor_rs": 0.001,
+   "cross_r": 0.569,
+   "cross_rs": 0.479
+  },
+  {
+   "bin": [
+    1000,
+    2000
+   ],
+   "floor_r": 0.999,
+   "floor_rs": 0.002,
+   "cross_r": 0.338,
+   "cross_rs": 1.2
+  },
+  {
+   "bin": [
+    2000,
+    3500
+   ],
+   "floor_r": 0.997,
+   "floor_rs": 0.005,
+   "cross_r": 0.132,
+   "cross_rs": 4.905
+  },
+  {
+   "bin": [
+    3500,
+    5120
+   ],
+   "floor_r": 0.955,
+   "floor_rs": 0.031,
+   "cross_r": 0.028,
+   "cross_rs": 51.83
+  }
+ ],
+ "verdict": {
+  "floor_head_r": 1.0,
+  "floor_tail_r": 0.975,
+  "cross_head_r": 0.915,
+  "cross_tail_r": 0.078,
+  "floor_tail_resid_energy_pct": 32.3,
+  "cross_tail_resid_energy_pct": 60.9,
+  "floor_total_resid_over_cross": 0.001,
+  "note": "floor overestimates cross-comparison noise ~2x (116-prompt halves vs 233-prompt production fits)"
+ }
+}

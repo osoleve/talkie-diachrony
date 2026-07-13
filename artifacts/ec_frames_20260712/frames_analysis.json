@@ -1,0 +1,34 @@
+{
+ "atomic": {
+  "frames": 8,
+  "loo_mean": 3.0,
+  "loo_nonzero_frames": 7,
+  "control_nonzero_frames": 4,
+  "wins_vs_best_control": 7,
+  "ties": 1
+ },
+ "gambling": {
+  "frames": 8,
+  "loo_mean": 1.25,
+  "loo_nonzero_frames": 8,
+  "control_nonzero_frames": 0,
+  "wins_vs_best_control": 8,
+  "ties": 0
+ },
+ "grid": {
+  "frames": 8,
+  "loo_mean": 0.875,
+  "loo_nonzero_frames": 6,
+  "control_nonzero_frames": 1,
+  "wins_vs_best_control": 6,
+  "ties": 2
+ },
+ "odds": {
+  "frames": 8,
+  "loo_mean": 1.625,
+  "loo_nonzero_frames": 7,
+  "control_nonzero_frames": 2,
+  "wins_vs_best_control": 6,
+  "ties": 2
+ }
+}

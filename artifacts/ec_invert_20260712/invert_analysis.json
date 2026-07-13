@@ -1,0 +1,82 @@
+{
+ "atomic": [
+  {
+   "loo_residual": 4,
+   "sham_residual": 0,
+   "raw_residual": 0,
+   "rand_max": 1
+  },
+  {
+   "loo_residual": 1,
+   "sham_residual": 0,
+   "raw_residual": null,
+   "rand_max": null
+  },
+  {
+   "loo_residual": 4,
+   "sham_residual": 0,
+   "raw_residual": null,
+   "rand_max": null
+  }
+ ],
+ "gambling": [
+  {
+   "loo_residual": 2,
+   "sham_residual": 0,
+   "raw_residual": 0,
+   "rand_max": 0
+  },
+  {
+   "loo_residual": 2,
+   "sham_residual": 0,
+   "raw_residual": null,
+   "rand_max": null
+  },
+  {
+   "loo_residual": 2,
+   "sham_residual": 0,
+   "raw_residual": null,
+   "rand_max": null
+  }
+ ],
+ "grid": [
+  {
+   "loo_residual": 1,
+   "sham_residual": 0,
+   "raw_residual": 0,
+   "rand_max": 0
+  },
+  {
+   "loo_residual": 1,
+   "sham_residual": 0,
+   "raw_residual": null,
+   "rand_max": null
+  },
+  {
+   "loo_residual": 1,
+   "sham_residual": 0,
+   "raw_residual": null,
+   "rand_max": null
+  }
+ ],
+ "odds": [
+  {
+   "loo_residual": 1,
+   "sham_residual": 0,
+   "raw_residual": 0,
+   "rand_max": 0
+  },
+  {
+   "loo_residual": 1,
+   "sham_residual": 0,
+   "raw_residual": null,
+   "rand_max": null
+  },
+  {
+   "loo_residual": 1,
+   "sham_residual": 0,
+   "raw_residual": null,
+   "rand_max": null
+  }
+ ]
+}

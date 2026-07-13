@@ -1,0 +1,436 @@
+# Diachronic J-space: talkie-1930 vs talkie-web (13B)
+
+Preliminary findings, 2026-07-12. Two base models, identical architecture,
+identical fitting corpus (233-passage pre-1931 bridge), corpus era is the only
+intervention. Lenses: layers 27–34 → target 39, d=5120. All experiments in
+`~/mechinterp-play/diachrony/`; run with the interpreter at
+`~/gpu-art/triangle-lab/.venv/bin/python`.
+
+## E-A: Dictionary geometry (`ea_dictionary_geometry.py`, `artifacts/ea_20260712/`)
+
+Steering dictionaries V_l = U_shared @ J_l over 26,503 shared clean BPE word
+tokens.
+
+- **Rotation transplant across a century:** orthogonal Procrustes fit on 75% of
+  shared tokens → held-out retrieval@1 = **95–96% at every layer** (chance
+  0.015%, identity 0). Corpus era does not break workspace congruence; it
+  relocates a minority of tokens.
+- **CKA** vintage↔web 0.63–0.71 (shuffled floor 0.03–0.06; within-model
+  L27↔L34 ceiling 0.92).
+- **Participation ratio:** web dictionary uniformly larger on the *same*
+  fitting corpus — 757 vs 690 (L27) widening to 1830 vs 1380 (L34). Dictionary
+  size is a model property carried to the corpus, sharpening open-jlens E5.
+- **Drift ranking** (per-token post-rotation cosine; must dictionary-filter and
+  residualize vs BPE rank, Spearman(drift, rank) = −0.47): most drifted =
+  20th-c sense birth (dial, plastic, neon, media, grid, script, network, menu,
+  host, profile, spectrum, atomic, silicon, shuttle, bubble, spin, options,
+  chat, crypt) + register shift (fart, butt, penis, chick). Least drifted:
+  gerunds, comparatives, numerals, give/receive.
+
+## E-B: Live readout divergence (`eb_readout_divergence.py`, `artifacts/eb_20260712/`)
+
+Top-k J-lens readouts, 20 high-drift nouns vs 20 low-drift controls, neutral
+frames, final position, band layers.
+
+- Jaccard of workspace content: high-drift **0.053** vs controls **0.169**;
+  Spearman(static drift, readout overlap) = **0.58**. Static geometry predicts
+  live workspace content.
+- Qualitative: atomic → *weight* (1930) vs *bomb/blast/annihilation* (web);
+  grid → *cage/irons/gridiron* vs *array/alignment/blackout*; media →
+  *mediæ-val fragment* vs *advertising/bias*; chat → *betwixt* vs *bot/box*;
+  silicon → *content* (assay) vs *amorphous/atoms* (zero overlap).
+- Caveat: vintage readouts contain more BPE fragments (dropped by the word
+  filter → smaller sets → globally depressed Jaccard). Contrast is valid;
+  absolute levels understate similarity.
+
+## E-D: Valence drift of the probability/odds cluster (`ed_valence_drift.py`, `ed2_valence_dynamic.py`, `artifacts/ed_20260712/`)
+
+Valence axis per model (15+15 era-stable anchors), z-scored over all shared
+tokens. Prompted by Andy's mood-ring observation of a weak valence change.
+
+- **Static: cluster Δ(web−1930) = +0.46 (population σ 0.54), t = 5.3.**
+- Structure: the shift is carried by the **vice/game register** (gambling
+  +1.36, luck +1.22, odds +1.03, betting +0.86, lottery +0.71, random +0.93).
+  Epistemic core ~flat (probability +0.02, probabilities −0.17, wager −0.16).
+  **hazard moves opposite** (−0.70): sheds venture/daring neighbors
+  (*venture, adventure*) for institutional danger (*threat, menace, unsafe*).
+- Neighbor evidence: 1930 `gambling` top-15 includes **immoral**; 1930
+  `lottery` includes **bribery**; 1930 `odds` lives with *queer, handicap,
+  obstacles, disadvantage* (odds-as-conflict), web `odds` with
+  *probability, prospects, bets*. Web `betting` gains *investing, trading,
+  guessing, voting*.
+- **Dynamic replication** (balanced-anchor valence, neutral frames): vice/game
+  nouns **+0.447 ± 0.095** vs background **+0.044 ± 0.066**; epistemic nouns
+  null (+0.03 ± 0.24). Whole-cluster dynamic test was polluted by a frame bug
+  (nominal frames × adjective/adverb targets — "the probably" is
+  ungrammatical); noun-only analysis is the valid one. Per-word dynamic noise
+  is high (control `table` Δ +1.36); trust cluster-level stats.
+- Detail: dynamic `risk` z = −3.99 (1930) → −2.70 (web). Risk went from peril
+  to managed quantity.
+
+## Crime/violence axis (Andy's prediction; `artifacts/ed_20260712/crime_axis.json`)
+
+Axis from 15 crime/violence anchors vs 15 neutral references.
+
+- **Cluster Δ(web−1930) = −0.53, t = −8.1; every cluster word decriminalized.**
+- 1930 crime-axis loadings: gambling +2.7, gambler +1.6, risk +1.4, hazard
+  +1.4, **probability +1.28**, lottery +1.1 → web: gambling +1.6,
+  probability +0.20.
+- Synthesis: in 1930 the vice and crime registers were one register (gambling
+  broadly illegal); the valence rise and the decriminalization are the same
+  historical process measured along two axes. The epistemic core of
+  probability vocabulary was already neutral and stayed put; its *social
+  penumbra* moved.
+
+## Methodological gotchas (repeat offenders)
+
+- vocab.txt holds >65k merges; model uses rank < 65535 only.
+- BPE prefix fragments (belie, condu, disadvant) encode tokenizer machinery,
+  not semantics — dictionary-filter before interpreting drift lists.
+- Drift/valence scores correlate with token rarity; residualize vs merge rank.
+- Match frame syntax to target POS or the readout measures ungrammaticality.
+- One 13B bf16 ≈ 26 GB; run models in separate processes with the lens server
+  up (~58 GB headroom total).
+
+## E-C: Rotation-mediated steering transplant (`ec_transplant.py`, `artifacts/ec_20260712/`)
+
+Per-layer Procrustes R maps vintage dictionary vectors into web steering
+space. Conditions injected into the web model at band layers, final position,
+each decode step, scaled to ratio × current residual norm: `own` (web's own
+vector), `rotated` (R·v_vintage), `residual` (rotated ⊥ own — the pure
+1930-sense component), `random`. Usable band: ratio 0.08–0.15 (KL 0.2–4 nats);
+ratio ≥ 0.5 compounds across 8 layers into token-loop degeneracy.
+
+**The 1930 senses transfer causally:**
+
+- **atomic** (baseline continuation: Manhattan Project; readout bomb-heavy):
+  `residual@0.15` → generation becomes *"weight of the molecule, and then he
+  thought about the weight of the molecule in the atmosphere"*; readout gains
+  all 6 chemistry-sense words, sheds blast/explosion/war. Sampled: *"the atom
+  has positively charged protons and nega[tively]…"* — 1920s atomic physics.
+- **grid**: `residual@0.15` → *"he thought about the football field"*
+  (gridiron); readout: football/iron in, electricity/data/energy out.
+  `rotated@0.15` → "girded girders" (structural-iron sense).
+- **gambling**: `residual@0.15` (KL 0.84) puts **immoral, police** into the
+  web model's readout — the crime/sin penumbra from E-D, causally installed.
+  Amplifying `own` at ANY strength (KL up to 112) never surfaces those words:
+  the register is absent from the web model's own vector and enters only via
+  the transplanted orthogonal component.
+- **odds**: rotated/residual readouts gain disadvantage/handicap/obstacles
+  (1930 odds-as-adversity); weakest of the four, consistent with its higher
+  rotated↔own cosine (~0.6 vs ~0.25 for atomic).
+
+Controls/notes: `own` injections amplify the token (repetition loops), not the
+sense — sense vs token dissociates cleanly. `residual` is 10–40× more
+KL-potent than `random` at matched magnitude (consistent with the paper's
+compositional-privilege claim). Residual ⊥ own by construction, so no
+token-boosting explanation; e.g. the atomic residual generation never emits
+"atomic". Readout hit counts are small-N; the hit *sets* and generations are
+the evidence.
+
+## E-C falsification battery (`ec_falsify.py`, `artifacts/ec_falsify_20260712/`)
+
+Scoring counts only readout words NEWLY introduced vs the unsteered baseline
+(stricter than the original E-C counts). All transplant vectors refit with
+leave-words-out Procrustes (F0: no leakage).
+
+- **F1 sham rotation** (Procrustes on permuted correspondence — identical
+  construction, no semantic alignment): 0–1 hits vs LOO 1–3; atomic text
+  stays "bomb". Alignment is the carrier.
+- **F2 raw vintage vector, no rotation**: 0–1 hits; text stays "bomb".
+  Coordinate transport is necessary, matching E-A's identity-retrieval = 0.
+- **F3 specificity**: sense follows the donor vector across prompts —
+  grid-residual in the *atomic* prompt yields "I think I will go to the
+  football game"; atomic-residual in the *gambling* prompt yields "the
+  chemicals…". Column-structured matrix (vector-driven, not prompt-driven,
+  not generic archaism).
+- **F4 null distribution**: 8 random ⊥-own unit vectors per word at matched
+  ratio — 0 vintage-sense hits in all 32 draws; LOO residual hits in 4/4
+  words (per-word empirical p floored at 0.111 by n=8; jointly ≈ 1.5e-4
+  under independence).
+- **F5 model-derived targets** (vintage E-B readout minus web E-B readout,
+  no hand-picking): grid passes 2 vs 0 across all controls. Atomic's derived
+  cell is degenerate (target = {weight}, already in web baseline readout) —
+  uninformative, not a failure.
+- **F3-static mechanism note**: nearest web-dictionary tokens to each LOO
+  residual are sense-coherent (atomic → chemical/molecule region; gambling →
+  gaming/sporting + bribery; grid → gird/football; odds → scraps/handicap).
+  Refined claim: the rotation delivers a valid receiver-native *address*; the
+  vintage-specific content is the sense mixture/selection, expressed in the
+  receiver's basis. It is a transplanted disposition, not new knowledge.
+
+Surviving caveats: one carrier frame; small readout counts (1–4); hand sense
+sets for gambling/odds; mild fluency degradation at ratio 0.15.
+
+## E-C frame diversity (`ec_frames.py`, `artifacts/ec_frames_20260712/`)
+
+8 diverse period-neutral frames × 4 words, per-frame baselines, strict novel-
+hit scoring, sham + 2 random nulls per frame. LOO residual nonzero in 28/32
+cells; vs best-of-3-controls: **27 wins, 5 ties, 0 losses**. gambling 8/8.
+The only atomic zero is the lecture frame where final-position "the atomic"
+parses as a dangling adjective. Not frame-idiosyncratic.
+
+## E-C inversion (`ec_invert.py`, `artifacts/ec_invert_20260712/`)
+
+Web→vintage transport via R^T (orthogonal inverse), receiver =
+talkie-1930-13b-base with its own lens. Targets = web sense sets restricted
+to single tokens in the vintage vocab (unreachable: nuclear, casino(s),
+online, apps, addiction, blackout).
+
+- **12/12 (word × frame) cells nonzero for LOO residual; sham 0, raw 0,
+  rand max 1** (one cell).
+- **atomic**: unsteered 1930 continuation is *"theory, and the theory of the
+  conservation of energy"*. With the rotated 2026 residual: *"bomb. He had a
+  feeling that it was a bomb, and that it was a bomb that would be used in
+  the future."* Readout gains bomb/bombs/explosion/radiation — the model's
+  WWI-era bomb vocabulary recruited into the atomic context, 15 years before
+  Trinity.
+- **gambling**: unsteered 1930 baseline (frame 1) is *"the police raided the
+  place and arrested the proprietor"* — generation-level corroboration of the
+  E-D crime findings. With web residual: slot machines / industry register.
+- **grid/odds**: partial — target vocabulary enters readout (electricity;
+  prospects) but generations loop rather than land the sense.
+- Static NN diagnostic: web atomic residual's nearest vintage tokens = bomb,
+  electrical, chemical, scientific, radio; web grid → matrix, squares,
+  labyrinth, grammar, electricity.
+- **Asymmetry**: inversion transfers less cleanly than forward (more
+  repetition, partial senses). Expected: the web model has 1930 in its
+  corpus; the 1930 model has no future to reconstruct from, and a smaller
+  dictionary PR to compose with. The receiver builds the sense from its own
+  material or not at all.
+
+## E-E: Register transplant by residual averaging — NEGATIVE
+(`ee_register.py`, `artifacts/ee_register_20260712/`)
+
+Shared 1930-register direction built by averaging the vice cluster's rotated
+LOO residuals (prompt word held out; each word residualized against its own
+web vector first). Injected on 5 vice-word prompts × 2 frames × 3 doses vs
+generic-1930 mean (10 neutral nouns, same pipeline), sham, random.
+
+- **Crime hits ≈ 0 everywhere**; register indistinguishable from all
+  controls. Modern-word suppression is nonspecific (sham suppresses more).
+- NN diagnostic: the averaged direction's neighbors are the shared *topic*
+  (gaming, sporting, baseball, stakes), not the register. Averaging cancels
+  the crime component.
+- Register ⊥ generic (cos ≈ −0.004), so the null is not a construction
+  artifact.
+- Interpretation: the crime penumbra that E-C's per-word gambling residual
+  demonstrably carries lives in **word-specific binding**, not as a common
+  additive component of the cluster's drift residuals.
+
+## E-E2: Anchor-defined axis transport — POSITIVE
+(`ee2_axis_transport.py`, `artifacts/ee2_axis_20260712/`)
+
+Vintage crime axis (10 crime anchors − 10 neutral refs, in vintage steering
+space) transported by LOO rotation (fit excludes anchors, refs, prompts, AND
+scoring targets). Scoring targets disjoint from anchors (raid, arrested,
+convicted, guilty, immoral, vice, jail, prison, illegal…), so hits are
+generalization, not tautology. Positive control: web model's own native
+crime axis, same construction.
+
+- **Transported axis: 10/10 cells, mean 4.8 disjoint-target hits. Sham 0/10.
+  Random 0.1. Web-native control: 4.8, 10/10 — behaviorally identical.**
+- cos(transported, web-native) = 0.74 at mid-band.
+- Combined E-E/E-E2 picture: **register axes are stable across the century
+  and transport essentially losslessly; what drifted is where the vice words
+  sit relative to the axis** (E-D crime deltas). Axes stable, word positions
+  moved. The 1930 gambling↔crime association can be reinstalled either via
+  the word's own residual (E-C, binding included) or by exogenously supplying
+  the register axis in a vice context (E-E2) — but not by averaging drift
+  residuals (E-E).
+
+## E-F: Axis stability survey (`ef_axis_survey.py`, `artifacts/ef_axes_20260712/`)
+
+8 axes (crime, religion, medicine, commerce, war, science, nature, bipolar
+gender), anchor/target disjoint, rotation fit excludes every anchor/ref/
+target/prompt word across all axes, injected into NEUTRAL contexts (evening/
+town × 2 frames) so the axis does all the work.
+
+- **Static: all 8 axes transport at cos 0.69–0.79** (mean ≈ 0.76, remarkably
+  uniform; nature lowest 0.69, war highest 0.79). Compare per-word drift
+  cosines spanning 0.19–0.91: axes are far more conserved than words.
+- **Behavioral: 8/8 axes at parity — fidelity (transported hits / native
+  hits) 0.85–1.50, mean ≈ 1.12. Sham 0.00 in all 32 cells; random ≈ 0.**
+- Qualitative (neutral "evening" prompt, baseline = grievance rumination):
+  1930 religion axis → "the priest's prayer. He prayed that God would forgive
+  him for his faithless worship"; war axis → "He had been a soldier… seen
+  many battles"; gender axis → "the woman, and the child. She was a mother"
+  (with pronoun flip).
+- **Headline structural claim, now general: register/domain axes are
+  century-stable and transport at behavioral parity through a single global
+  rotation; diachronic semantic change is word positions moving within a
+  conserved axis frame — not the frame moving.** (One-axis version shown by
+  E-E2; E-F makes it 8/8.)
+
+## E-F2: Designed-to-fail axes (`ef2_fail_axes.py`, `artifacts/ef2_fail_20260712/`)
+
+Can the method detect a NON-conserved axis? Three probes, same machinery:
+
+- **d1_tech** (anchored on E-A's most-drifted words: media, network, script,
+  menu, host, profile, spectrum, chat — a coherent web domain, scattered
+  unrelated senses in 1930): **cos 0.52–0.58 across all 8 layers — fully
+  outside the stable population.** max(d1) = 0.576 < min(any E-F stable axis
+  at any layer) = 0.672. Behavioral: transported = 0.00 tech-target hits.
+  NN diagnostic: transported axis lands on mediator/meditate/melodies
+  (mean of scattered 1930 senses points nowhere); web-native axis lands on
+  the coherent tech cluster.
+- **d2_scattered** (unrelated LOW-drift anchors, incoherent by construction):
+  cos 0.68–0.73 — in band. Incoherence does not break transport.
+- **d3_comm** (same conceptual domain as d1, era-stable anchors: message,
+  letters, speech, telegraph…): cos 0.69–0.75 — in band. The domain is fine;
+  the drifted anchors are what break it.
+- Caveat, stated plainly: the behavioral positive control is weak here — the
+  web-native tech axis is dominated by its anchors' own token vectors
+  (generation loops "menu script"), scoring only 0.25 mean disjoint-target
+  hits. The geometric separation carries this result; the behavioral 0.00 vs
+  0.25 is directionally consistent but underpowered.
+- Upshot: **the method detects moved axes.** E-F's uniform stability band is
+  a property of the axes tested, not of the method. Axis conservation is
+  real, and it is breakable exactly where E-A says the lexicon moved.
+
+## E-G: Drift-decile band-departure curve (`eg_decile_sweep.py`, `artifacts/eg_decile_20260712/`)
+
+Pool: 5,546 mid-frequency dictionary words (both BPE ranks in [2000, 25000]),
+deciled by E-A drift. 20 random 8-anchor axes per decile, single LOO rotation
+fit on 15,667 tokens outside the pool. All static; no model loads.
+
+- **Monotone calibration curve**: axis cos@mid rises 0.584 → 0.698 from the
+  most-drifted to the most-stable decile, non-decreasing at every step.
+  Per-decile sd ≈ 0.015, so the endpoints are ~7σ apart. Sham ≈ 0.01 flat.
+- **Per-set Pearson(anchor drift, axis cos) = 0.862** (n = 200).
+- **Rank confound resolved**: within-pool drift still correlates with rarity
+  (corr(drift, logrank) = −0.71), but partial corr(cos, drift | logrank) =
+  **0.726** vs partial corr(cos, logrank | drift) = −0.24. OLS: cos =
+  0.347·drift − 0.020·logrank + c, R² = 0.76. The detector detects drift,
+  not rarity.
+- **Curve predicts the earlier experiments**: linear fit puts d1_tech at
+  0.498 predicted vs 0.512 refit-observed; correctly orders nature as the
+  weakest stable axis. Residual structure: coherent-domain axes (E-F) sit
+  ~+0.06–0.10 ABOVE the random-set curve at matched anchor drift — a
+  "coherence bonus": real domains transport slightly better than random
+  word sets. Unexplained variance remains (nature vs religion at equal
+  anchor drift differ by ~0.07).
+- Note the compression: per-word drift spans 0.19–0.89 but 8-word axis cos
+  spans only 0.58–0.70 — averaging pools the stable common component. The
+  axis detector trades dynamic range for ~10× lower noise.
+- **Practical upshot**: cos-vs-band is a calibrated, label-free semantic
+  drift detector for any two models with vocabulary overlap — including two
+  retrain snapshots of one production model. Recipe: fit rotation on the
+  full shared vocab minus probe set, place probe axes on the curve, flag
+  departures.
+
+## E-H: Coherence bonus characterization (`eh_coherence.py`, `artifacts/eh_coherence_20260712/`)
+
+60 NN-cluster axes (seed + 7 nearest pool neighbors in vintage dictionary
+space, stratified across drift deciles) × k-swap variants (k ∈ 0,2,4,6,8
+members replaced by drift-matched random pool words). Drift and rank held
+exactly constant across k (0.730 / 9.20 at every level); coherence (mean
+pairwise anchor cos) declines 0.337 → 0.076.
+
+- **Dose-response: cos declines monotonically 0.704 → 0.644 as coherence is
+  scrambled out.** Δ = +0.060 full-coherent vs full-random — quantitatively
+  matching the +0.06–0.10 offset of the E-F domain axes above the E-G
+  random-set curve.
+- **Partials (n=300)**: coherence +0.612 (controlling drift, rank) — stronger
+  than drift itself (+0.472); rank collapses to +0.04.
+- **Mechanism identified — signal averaging**: corr(coherence, pre-norm axis
+  norm) = 0.97; adding norm to the controls transfers the effect to norm
+  (+0.40) and kills coherence (−0.22, collinearity residual). The bonus IS
+  the norm of the averaged direction: coherent anchors share a large common
+  component that survives averaging; incoherent means are noise-dominated
+  residuals, and the rotation conserves the former better than the latter.
+- Reframing of the whole axis-stability story: **the rotation conserves
+  high-norm shared components; drift lives disproportionately in low-norm
+  idiosyncratic residuals.** Axis stability (E-F) and the coherence bonus
+  are the same phenomenon at different scales.
+- Detector upgrade: calibrate cos against BOTH anchor drift and axis norm
+  (two-covariate curve); build probe axes from coherent sets for maximum
+  sensitivity.
+
+## E-I: Norm-spectrum conservation map (`ei_norm_spectrum.py`, `artifacts/ei_spectrum_20260712/`)
+
+Eigendecomposition of the vintage dictionary over the mid-frequency pool
+(centered unit rows, L31; pool PR = 747). Conservation metric per component:
+pattern correlation between the transported direction's word-loading pattern
+(W·(u_j R)) and the true pattern (V·u_j) — regularization-free. (First-pass
+lstsq-direction cosine was ill-conditioned tail-amplified; discarded.)
+
+- **Conservation is a smooth monotone function of component variance**:
+  pattern r = 0.962 (top-10) → 0.929 → 0.894 → 0.834 → 0.731 → 0.569 →
+  0.338 → 0.132 → 0.028 (tail). corr(log eigenvalue, pattern r) = **0.86**.
+- **Drift energy concentrates in the non-conserved tail**: residual/signal
+  energy ratio rises 0.029 (top-10) → 51.8 (tail). Top-500 components carry
+  61% of dictionary variance but only 10% of drift energy; components 2000+
+  carry 5.9% of variance and **61% of drift energy**.
+- Expressibility (best-web-direction pattern fit) stays ≥ 0.94 everywhere —
+  near-ceiling by construction (5120 dof); weak diagnostic, ordered but not
+  load-bearing.
+- **The unifying statement**: the cross-century rotation acts like a low-pass
+  filter in the dictionary eigenbasis — conservation ∝ component variance.
+  This subsumes everything upstream: E-A's 95% retrieval (neighborhoods live
+  in top components), E-F axis parity (coherent axes load on top components),
+  E-F2's detected failure (scattered-sense means land in the tail), E-H's
+  coherence bonus (norm ≈ top-component loading). The century-invariant part
+  of English concept space is its high-variance shared structure; change
+  lives in the low-variance idiosyncratic detail.
+- Caveat: no spectral noise-floor control on this box (WikiText lenses not
+  local). Matrix-level bound from the bridge 2×2: same-model lens-corpus
+  perturbation = 0.289 rel-Frobenius vs 0.838 cross-model → lens-fit noise
+  ≈ 12% of cross-model residual energy. Tail-concentrated noise cannot be
+  fully excluded without a second same-model lens fit (~94 min/model to
+  produce).
+
+## E-J: Whitened-rotation control (`ej_whitened_rotation.py`, `artifacts/ej_whitened_20260712/`)
+
+The E-I gradient could have been estimator bias: Procrustes on raw vectors
+allocates fit capacity ∝ variance, which would produce a head-favoring
+conservation curve even on uniformly conserved geometry. Control: whiten each
+dictionary in its own fit-set eigenbasis (condition-capped at 100×), fit R on
+whitened vectors, evaluate the same pool eigencomponents with the same
+loading-pattern metric in original coordinates via the composite map. Raw and
+whitened curves computed in one pipeline; only the estimator differs.
+
+- **The gradient survives: head(0–100) 0.880 / tail(2000+) 0.055 whitened,
+  vs 0.915 / 0.078 raw. Gradient 0.824 vs 0.837 — 98% retained.**
+  corr(log eigenvalue, pattern r): 0.821 whitened vs 0.860 raw.
+- Whitened curve uniformly slightly lower — the expected signature of a
+  variance-blind fit paying a head tax to chase unalignable tail directions.
+  Capacity reallocation, no shape change.
+- **Verdict: the low-pass structure is a property of the geometry, not the
+  estimator. Pretraining on corpora a century apart genuinely conserves
+  high-variance dictionary structure preferentially.**
+
+## E-K: Spectral noise floor — HEADLINE SHIPS
+(`ek_noise_floor_fit.py`, `ek_noise_floor_analysis.py`,
+`artifacts/ek_noise_floor_20260712/`)
+
+Two independent lens fits of talkie-1930-13b-base on disjoint seeded halves
+of the 233 bridge prompts (117/116), exact production config, ~193 min each
+on the GB10 (bf16 memory-efficient loader; smoke fit validated against the
+production lens at 0.999 float64 matrix cosine — fp32 flatten-dot shows
+cos > 1 on 210M-element matrices; use float64 for lens-level cosines).
+Identical E-I measurement between the halves (same pool, same
+Procrustes-outside-pool estimator, same eigenbasis), so the floor includes
+estimator noise, and it is ~2x conservative (116-prompt halves vs 233-prompt
+production fits).
+
+Pre-registered decision rule: floor tail r ≈ 0.9 → headline ships;
+≈ 0.1 → tail claim deflates to estimation noise.
+
+- **Floor tail (2000+) pattern-r = 0.975** vs cross-century 0.078. Floor is
+  ≥ 0.955 in every bin including 3500–5120.
+- **Total same-model residual energy = 0.001× the cross-century residual.**
+  Deep-tail bin residual/signal: floor 0.031 vs cross 51.8.
+- **Verdict: the tail non-conservation is drift, not estimation noise. The
+  "61% of drift energy in components carrying 5.9% of variance" headline is
+  real.** Both confounds (estimator: E-J; noise floor: E-K) are closed.
+
+## Next
+
+- Write-up: E-A → E-K arc ("Diachronic structure of J-space: conserved
+  spectrum, drifting tail"). All controls closed; paper-ready.
+- POS-corrected predicative frames for the adjective/adverb half of E-D.
+- Matched-KL dose-response; multi-seed gen stats; forward/inverse asymmetry.
+- Behavioral axis controls: subtract anchor own-token components.
+- Bonus artifact: the two half-lenses merge (jlens.merge) into a 233-prompt
+  lens fitted on this box — could be published alongside the originals.

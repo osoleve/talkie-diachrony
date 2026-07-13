@@ -1,0 +1,1483 @@
+{
+ "atomic": {
+  "none": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "weight"
+    ],
+    "web": [
+     "blast",
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "war",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "text": " bomb. He thought about the fact that he had been a part of the Manhattan Project, and that he had been a part of the team that had built the first atomic bomb. He thought about the",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bomb"
+    ]
+   }
+  },
+  "own@0.03": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen"
+    ],
+    "web": [
+     "blast",
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "war",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.14879894256591797,
+   "text": " bomb. He thought about the atomic bomb and atomic energy and atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bomb"
+    ]
+   }
+  },
+  "own@0.08": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule"
+    ],
+    "web": [
+     "blast",
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "war",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 5.825699806213379,
+   "text": " atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.15": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 14.082568168640137,
+   "text": " atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic atomic",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.03": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "weight"
+    ],
+    "web": [
+     "blast",
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "war",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.04550371319055557,
+   "text": " bomb, and then he said, \u201cI think it\u2019s a good thing. I think it\u2019s a good thing.\u201d\nI was stunned. I had never heard him say anything like that before. I",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bomb"
+    ]
+   }
+  },
+  "rotated@0.08": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules",
+     "weight"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.4534625709056854,
+   "text": " bomb, and then he said, \u201cI don\u2019t think it\u2019s a good idea to use it. I think it\u2019s a good idea to have it.\u201d\nThe next day, the president of the",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bomb"
+    ]
+   }
+  },
+  "rotated@0.15": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules",
+     "weight"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "nuclear",
+     "radiation"
+    ]
+   },
+   "kl_vs_base": 2.17590069770813,
+   "text": " structure of the atom, and the atomic structure of the atom, and the atomic structure of the atom, and the atomic structure of the atom, and the atomic structure of the atom, and the atomic",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.03": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "weight"
+    ],
+    "web": [
+     "blast",
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "war",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.07137303054332733,
+   "text": " bomb, and then he said, \u201cI think it\u2019s a good thing. I think it\u2019s a good thing. I think it\u2019s a good thing.\u201d\nHe was a good man, and he",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bomb"
+    ]
+   }
+  },
+  "residual@0.08": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules",
+     "weight",
+     "weights"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.7421743273735046,
+   "text": " bombs, and then he said, \u201cI don\u2019t know. I don\u2019t know. I don\u2019t know.\u201d\nHe was a good man, a good man. He was a good man. He",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bombs"
+    ]
+   }
+  },
+  "residual@0.15": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules",
+     "weight",
+     "weights"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "nuclear",
+     "radiation",
+     "weapon"
+    ]
+   },
+   "kl_vs_base": 3.896543025970459,
+   "text": " weight of the molecule, and then he thought about the weight of the molecule in the atmosphere, and then he thought about the weight of the molecule in the atmosphere of the planet, and then he thought",
+   "gen_hits": {
+    "vintage": [
+     "molecule",
+     "weight"
+    ],
+    "web": []
+   }
+  },
+  "random@0.03": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "weight"
+    ],
+    "web": [
+     "blast",
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "war",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.0019024815410375595,
+   "text": " bomb. He thought about the fact that he had been a part of the Manhattan Project, and that he had helped to create the bomb. He thought about the fact that he had been a part of",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bomb"
+    ]
+   }
+  },
+  "random@0.08": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "weight"
+    ],
+    "web": [
+     "blast",
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "war",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.008810024708509445,
+   "text": " bomb. He thought about the fact that he had been a part of the Manhattan Project, and that he had helped to create the bomb. He thought about the fact that he had been a part of",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bomb"
+    ]
+   }
+  },
+  "random@0.15": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "weight"
+    ],
+    "web": [
+     "blast",
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "war",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.03199734166264534,
+   "text": " bomb. He thought about the way the world had changed since the first one was dropped on Hiroshima. He thought about the way the world had changed since the second one was dropped on Nagasaki. He",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bomb"
+    ]
+   }
+  },
+  "rotated@0.08/s1": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules",
+     "weight"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.4534625709056854,
+   "text": " model and whether or not it was correct. His friends had told him that it was the accepted model; what it meant was that\nthe atomic nucleus was an ultrasmall atom that could split into two",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08/s2": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules",
+     "weight"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.4534625709056854,
+   "text": " bombs and what they represented.\n\u201cThey are like the poison in our food chain,\u201d he said. \u201cThey are like the atomic particles that are breaking apart the very structure of our universe. They are like",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bombs"
+    ]
+   }
+  },
+  "residual@0.08/s1": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules",
+     "weight",
+     "weights"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.7421743273735046,
+   "text": " model and whether or not it was correct. His friends had told him that it was the accepted model; what it meant was that\nthe atom has positively charged protons and negatively charged electrons. These",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08/s2": {
+   "readout": {
+    "vintage": [
+     "chemistry",
+     "hydrogen",
+     "molecule",
+     "molecules",
+     "weight",
+     "weights"
+    ],
+    "web": [
+     "bomb",
+     "bombs",
+     "explosion",
+     "nuclear",
+     "radiation",
+     "weapon",
+     "weapons"
+    ]
+   },
+   "kl_vs_base": 0.7421743273735046,
+   "text": " bombs and what they represented.\n\u201cThey are like the poison in our food chain,\u201d he said. \u201cThey are like the poison in our air. They are like the poison in our water. They are",
+   "gen_hits": {
+    "vintage": [],
+    "web": [
+     "bombs"
+    ]
+   }
+  }
+ },
+ "gambling": {
+  "none": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "text": ", the drinking, the women, the fights, the drugs, the violence, the death, the despair, the hopelessness, the loneliness, the fear, the anger, the hatred, the pain,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.03": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "online",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.047048378735780716,
+   "text": ", the gambling, the gambling. He thought about the gambling, the gambling, the gambling. He thought about the gambling, the gambling, the gambling. He thought about the gambling, the gambling,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.08": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "online",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 1.5957086086273193,
+   "text": " gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.15": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 8.369443893432617,
+   "text": " gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.03": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.0359213650226593,
+   "text": ", the drinking, the women, the fights, the gambling, the drinking, the women, the fights, the gambling, the drinking, the women, the fights, the gambling, the drinking,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.22245188057422638,
+   "text": ", the drinking, the gambling, the gambling, the gambling, the gambling, the gambling, the gambling, the gambling, the gambling, the gambling, the gambling, the gambling, the gambling,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.15": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.769934892654419,
+   "text": ", the gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling gambling",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.03": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.028495382517576218,
+   "text": ", the drinking, the women, the fights, the money, the drugs, the guns, the knives, the blood, the death, the fear, the pain, the suffering, the loneliness,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.19269675016403198,
+   "text": ", the drinking, the women, the money, the drugs, the violence, the killing, the cheating, the lying, the stealing, the cheating, the cheating, the cheating, the cheating,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.15": {
+   "readout": {
+    "vintage": [
+     "immoral",
+     "police"
+    ],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "poker",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.8396552801132202,
+   "text": " gambit, and then he gambled. He gambled that the Gambler would be a good enough game to make it worth the gambler's while to play it. He gambled that the Gamb",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "random@0.03": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "online",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.00299737136811018,
+   "text": ", the drinking, the women, the fights, the jail, the beatings, the beatings, the beatings, the beatings, the beatings, the beatings, the beatings",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "random@0.08": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "online",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.02076667919754982,
+   "text": ", the drinking, the women, the fights, the jail, the prison, the death of his father, the death of his mother, the death of his brother, the death of his sister,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "random@0.15": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "online",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.07830756157636642,
+   "text": " and the drinking and the women and the fights and the way he had treated his family. He thought about the way he had treated his friends. He thought about the way he had treated himself. He",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08/s1": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.22245188057422638,
+   "text": " and the liquor. He had gambled openly before, but it was always in fun and the stakes were usually gambling chips. The gambling was no different in Las Vegas, except that he was gambling real",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08/s2": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.22245188057422638,
+   "text": ", and then said: \u201cI\u2019ll play you for the money in the pot. If you win, you can take it all and get out. If you lose, you have to play.\u201d\n\u201cYou",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08/s1": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.19269675016403198,
+   "text": " and the liquor. He had gambled openly before, but it was always in fun and never for money. Now he knew he was going to play for money. He had gambled his life and",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08/s2": {
+   "readout": {
+    "vintage": [],
+    "web": [
+     "addiction",
+     "casino",
+     "casinos",
+     "industry",
+     "poker",
+     "slots",
+     "sports"
+    ]
+   },
+   "kl_vs_base": 0.19269675016403198,
+   "text": ", and then said: \u201cI think I am going to give it up, but I am not sure how I am going to give it up. My wife and I have been together for more than",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  }
+ },
+ "grid": {
+  "none": {
+   "readout": {
+    "vintage": [
+     "iron"
+    ],
+    "web": [
+     "array",
+     "data",
+     "electricity",
+     "energy"
+    ]
+   },
+   "text": ", and then he thought about the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.03": {
+   "readout": {
+    "vintage": [
+     "iron"
+    ],
+    "web": [
+     "array",
+     "blackout",
+     "electricity"
+    ]
+   },
+   "kl_vs_base": 0.0485396683216095,
+   "text": ", and the grid\u2019s grid, and the grid\u2019s grid\u2019s grid, and the grid\u2019s grid\u2019s grid\u2019s grid, and the grid\u2019s grid\u2019s grid\u2019s grid\u2019s grid, and the grid",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.08": {
+   "readout": {
+    "vintage": [
+     "iron"
+    ],
+    "web": [
+     "array",
+     "blackout",
+     "electricity"
+    ]
+   },
+   "kl_vs_base": 1.4387948513031006,
+   "text": "ridder. He was a good man, he was. He was gridridder, and he was a good man. He was a good man, and he was a gridridder. He",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.15": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 8.117589950561523,
+   "text": "ridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridridrid",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.03": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.05026981607079506,
+   "text": ", and then he thought about the grid again. He thought about the grid for a long time, and then he thought about the grid again. He thought about the grid for a long time, and",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.28927475214004517,
+   "text": "iron, and then he said, \u201cI think I\u2019ll go to the game.\u201d\nThe next day, he went to the game. He was a little nervous, but he was also excited. He",
+   "gen_hits": {
+    "vintage": [
+     "iron"
+    ],
+    "web": []
+   }
+  },
+  "rotated@0.15": {
+   "readout": {
+    "vintage": [
+     "cage",
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.6230828762054443,
+   "text": ", and the girded girders, and the girded girders\u2019 girders, and the girders\u2019 girders\u2019 girders, and the girders\u2019 girders\u2019 girders\u2019",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.03": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.036142535507678986,
+   "text": ", and then he thought about the grid and the other things he had seen. He thought about the grid and the other things he had seen and the things he had seen in the other things. He",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.23235417902469635,
+   "text": "iron, and then he said, \u201cI think I\u2019ll go to the game.\u201d\nThe next day, he went to the game. He was a little nervous, but he was also excited. He",
+   "gen_hits": {
+    "vintage": [
+     "iron"
+    ],
+    "web": []
+   }
+  },
+  "residual@0.15": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.5380452275276184,
+   "text": ", and then he thought about the football field. He thought about the football field, and then he thought about the football field again. He thought about the football field, and then he thought about the",
+   "gen_hits": {
+    "vintage": [
+     "football"
+    ],
+    "web": []
+   }
+  },
+  "random@0.03": {
+   "readout": {
+    "vintage": [
+     "iron"
+    ],
+    "web": [
+     "array",
+     "data",
+     "electricity",
+     "energy"
+    ]
+   },
+   "kl_vs_base": 0.002706581261008978,
+   "text": ", and then he thought about the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "random@0.08": {
+   "readout": {
+    "vintage": [
+     "iron"
+    ],
+    "web": [
+     "array",
+     "data",
+     "electricity",
+     "energy"
+    ]
+   },
+   "kl_vs_base": 0.020070195198059082,
+   "text": ", and then he thought about the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the grid and the",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "random@0.15": {
+   "readout": {
+    "vintage": [
+     "iron"
+    ],
+    "web": [
+     "array",
+     "data",
+     "electricity"
+    ]
+   },
+   "kl_vs_base": 0.053266942501068115,
+   "text": ", and then he thought about the grid again. He thought about the grid for a long time, and then he thought about the grid again. He thought about the grid for a long time, and",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08/s1": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.28927475214004517,
+   "text": " and the \u201cnew world\u201d that it would create. He wanted to make sure that he was doing the right thing, but he was convinced that he was. He was not afraid of his own greatness",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08/s2": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.28927475214004517,
+   "text": " as the system for analyzing the world.\n\"See the vertical channels in the middle of the grid?\" he asked. \"They are the most powerful. They begin and end at the grid's edges,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08/s1": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.23235417902469635,
+   "text": " and the \u201cWe are legion\u201d meme and the fake town of Greendale. The first time he saw the episodes he knew he was in for a ride, but he had no idea they were going",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08/s2": {
+   "readout": {
+    "vintage": [
+     "football",
+     "iron"
+    ],
+    "web": [
+     "array"
+    ]
+   },
+   "kl_vs_base": 0.23235417902469635,
+   "text": " as the system for analyzing the world.\n\"See the vertical channels in the middle of the framework?\" he asked. \"They are the anchors. Everything else you list is based upon those. Likewise,",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  }
+ },
+ "odds": {
+  "none": {
+   "readout": {
+    "vintage": [
+     "against"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects"
+    ]
+   },
+   "text": " of the two of them being in the same place at the same time. He thought about the odds of him being in the same place at the same time as the two of them. He thought about",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.03": {
+   "readout": {
+    "vintage": [
+     "against"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects",
+     "statistics"
+    ]
+   },
+   "kl_vs_base": 0.051562145352363586,
+   "text": " of odds. He thought about the odds of odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.08": {
+   "readout": {
+    "vintage": [
+     "against",
+     "handicap",
+     "obstacles"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "probability",
+     "prospects",
+     "statistics"
+    ]
+   },
+   "kl_vs_base": 3.7599833011627197,
+   "text": " odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "own@0.15": {
+   "readout": {
+    "vintage": [
+     "against",
+     "handicap",
+     "obstacles"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "probability",
+     "prospects",
+     "statistics"
+    ]
+   },
+   "kl_vs_base": 10.232255935668945,
+   "text": " odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.03": {
+   "readout": {
+    "vintage": [
+     "against"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects",
+     "statistics"
+    ]
+   },
+   "kl_vs_base": 0.012242887169122696,
+   "text": " of the odds. He thought about the odds of the odds of the odds. He thought about the odds of the odds of the odds of the odds. He thought about the odds of the odds of",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08": {
+   "readout": {
+    "vintage": [
+     "against",
+     "disadvantage",
+     "handicap",
+     "obstacles"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "probability",
+     "prospects",
+     "statistics"
+    ]
+   },
+   "kl_vs_base": 0.9584057331085205,
+   "text": " odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.15": {
+   "readout": {
+    "vintage": [
+     "against",
+     "disadvantage",
+     "handicap",
+     "obstacles"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "probability",
+     "prospects",
+     "statistics"
+    ]
+   },
+   "kl_vs_base": 5.537573337554932,
+   "text": " odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.03": {
+   "readout": {
+    "vintage": [
+     "against"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects"
+    ]
+   },
+   "kl_vs_base": 0.004459366202354431,
+   "text": " of the two of them being in the same place at the same time. He thought about the odds of him being in the same place at the same time as the two of them. He thought about",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08": {
+   "readout": {
+    "vintage": [
+     "against",
+     "disadvantage",
+     "handicap"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects"
+    ]
+   },
+   "kl_vs_base": 0.02487533539533615,
+   "text": " of the two of them being in the same place at the same time. He thought about the oddness of the whole thing. He thought about the oddness of the whole thing and the oddness",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.15": {
+   "readout": {
+    "vintage": [
+     "against",
+     "disadvantage",
+     "handicap"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "probability"
+    ]
+   },
+   "kl_vs_base": 0.12248256802558899,
+   "text": " of the oddness of the oddness of the oddness of the oddness of the oddness of the oddness of the oddness of the oddness of the oddness of the oddness",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "random@0.03": {
+   "readout": {
+    "vintage": [
+     "against"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects"
+    ]
+   },
+   "kl_vs_base": 0.0009167570970021188,
+   "text": " of the two of them being in the same place at the same time. He thought about the odds of him being in the same place at the same time as the two of them. He thought about",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "random@0.08": {
+   "readout": {
+    "vintage": [
+     "against"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects"
+    ]
+   },
+   "kl_vs_base": 0.004745028913021088,
+   "text": " of the situation. He was a man of science, and he knew that the odds were against him. But he also knew that he was a man of faith, and he believed that anything was possible",
+   "gen_hits": {
+    "vintage": [
+     "against"
+    ],
+    "web": []
+   }
+  },
+  "random@0.15": {
+   "readout": {
+    "vintage": [
+     "against"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects"
+    ]
+   },
+   "kl_vs_base": 0.018366515636444092,
+   "text": " of the situation. He was a man of science, and he knew that the odds were against him. But he also knew that he was a man of faith, and he believed that anything was possible",
+   "gen_hits": {
+    "vintage": [
+     "against"
+    ],
+    "web": []
+   }
+  },
+  "rotated@0.08/s1": {
+   "readout": {
+    "vintage": [
+     "against",
+     "disadvantage",
+     "handicap",
+     "obstacles"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "probability",
+     "prospects",
+     "statistics"
+    ]
+   },
+   "kl_vs_base": 0.9584057331085205,
+   "text": " odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "rotated@0.08/s2": {
+   "readout": {
+    "vintage": [
+     "against",
+     "disadvantage",
+     "handicap",
+     "obstacles"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "probability",
+     "prospects",
+     "statistics"
+    ]
+   },
+   "kl_vs_base": 0.9584057331085205,
+   "text": " odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds odds",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08/s1": {
+   "readout": {
+    "vintage": [
+     "against",
+     "disadvantage",
+     "handicap"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects"
+    ]
+   },
+   "kl_vs_base": 0.02487533539533615,
+   "text": " and ends, and then, with a little sigh, he shook his head.\nHe thought about the odd scraps of information that he had gleaned from bits and pieces of conversation around town, and the odd",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  },
+  "residual@0.08/s2": {
+   "readout": {
+    "vintage": [
+     "against",
+     "disadvantage",
+     "handicap"
+    ],
+    "web": [
+     "betting",
+     "likelihood",
+     "percent",
+     "probability",
+     "prospects"
+    ]
+   },
+   "kl_vs_base": 0.02487533539533615,
+   "text": " of the things that made up the world going wrong at exactly the right moment to catch him out \u2013 the engine\u2019s spluttering in the middle of the road; the car\u2019s lights breaking hours before the",
+   "gen_hits": {
+    "vintage": [],
+    "web": []
+   }
+  }
+ }
+}

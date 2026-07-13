@@ -1,0 +1,14 @@
+# venv (rebuild via setup_venv.sh)
+.venv/
+__pycache__/
+*.pyc
+
+# Large regenerable tensors — lens matrices, checkpoints, steering/axis vectors.
+# The half-lens fits are ~193 min/half; steering vectors are fast to rebuild
+# from the scripts. JSON results (the data behind every figure) ARE tracked.
+*.pt
+artifacts/**/*.log
+
+# ruff/pytest caches
+.ruff_cache/
+.pytest_cache/

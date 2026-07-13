@@ -1,0 +1,189 @@
+{
+ "rows": [
+  {
+   "decile": 1,
+   "drift_range": [
+    0.192,
+    0.606
+   ],
+   "mean_anchor_drift": 0.537,
+   "mean_rank": 14188,
+   "cos_mid_mean": 0.584,
+   "cos_mid_sd": 0.015,
+   "cos_layermean": 0.595,
+   "sham_mean": 0.011
+  },
+  {
+   "decile": 2,
+   "drift_range": [
+    0.606,
+    0.658
+   ],
+   "mean_anchor_drift": 0.635,
+   "mean_rank": 13588,
+   "cos_mid_mean": 0.601,
+   "cos_mid_sd": 0.02,
+   "cos_layermean": 0.612,
+   "sham_mean": 0.01
+  },
+  {
+   "decile": 3,
+   "drift_range": [
+    0.658,
+    0.688
+   ],
+   "mean_anchor_drift": 0.674,
+   "mean_rank": 13578,
+   "cos_mid_mean": 0.612,
+   "cos_mid_sd": 0.018,
+   "cos_layermean": 0.623,
+   "sham_mean": 0.013
+  },
+  {
+   "decile": 4,
+   "drift_range": [
+    0.688,
+    0.713
+   ],
+   "mean_anchor_drift": 0.701,
+   "mean_rank": 13327,
+   "cos_mid_mean": 0.612,
+   "cos_mid_sd": 0.017,
+   "cos_layermean": 0.622,
+   "sham_mean": 0.014
+  },
+  {
+   "decile": 5,
+   "drift_range": [
+    0.713,
+    0.734
+   ],
+   "mean_anchor_drift": 0.724,
+   "mean_rank": 12573,
+   "cos_mid_mean": 0.635,
+   "cos_mid_sd": 0.016,
+   "cos_layermean": 0.646,
+   "sham_mean": 0.012
+  },
+  {
+   "decile": 6,
+   "drift_range": [
+    0.734,
+    0.752
+   ],
+   "mean_anchor_drift": 0.742,
+   "mean_rank": 12295,
+   "cos_mid_mean": 0.646,
+   "cos_mid_sd": 0.016,
+   "cos_layermean": 0.657,
+   "sham_mean": 0.014
+  },
+  {
+   "decile": 7,
+   "drift_range": [
+    0.752,
+    0.769
+   ],
+   "mean_anchor_drift": 0.76,
+   "mean_rank": 10852,
+   "cos_mid_mean": 0.652,
+   "cos_mid_sd": 0.013,
+   "cos_layermean": 0.663,
+   "sham_mean": 0.011
+  },
+  {
+   "decile": 8,
+   "drift_range": [
+    0.769,
+    0.789
+   ],
+   "mean_anchor_drift": 0.779,
+   "mean_rank": 9872,
+   "cos_mid_mean": 0.663,
+   "cos_mid_sd": 0.018,
+   "cos_layermean": 0.673,
+   "sham_mean": 0.014
+  },
+  {
+   "decile": 9,
+   "drift_range": [
+    0.79,
+    0.813
+   ],
+   "mean_anchor_drift": 0.801,
+   "mean_rank": 8355,
+   "cos_mid_mean": 0.679,
+   "cos_mid_sd": 0.015,
+   "cos_layermean": 0.689,
+   "sham_mean": 0.013
+  },
+  {
+   "decile": 10,
+   "drift_range": [
+    0.813,
+    0.889
+   ],
+   "mean_anchor_drift": 0.832,
+   "mean_rank": 6192,
+   "cos_mid_mean": 0.698,
+   "cos_mid_sd": 0.013,
+   "cos_layermean": 0.707,
+   "sham_mean": 0.006
+  }
+ ],
+ "pearson_mid": 0.861727774143219,
+ "linfit": [
+  0.4038929343223572,
+  0.3478182852268219
+ ],
+ "ef_validation": {
+  "crime": {
+   "anchor_drift": 0.716,
+   "predicted": 0.637,
+   "observed_ef": 0.743,
+   "observed_refit": 0.709
+  },
+  "religion": {
+   "anchor_drift": 0.724,
+   "predicted": 0.64,
+   "observed_ef": 0.764,
+   "observed_refit": 0.734
+  },
+  "medicine": {
+   "anchor_drift": 0.752,
+   "predicted": 0.652,
+   "observed_ef": 0.784,
+   "observed_refit": 0.756
+  },
+  "war": {
+   "anchor_drift": 0.803,
+   "predicted": 0.672,
+   "observed_ef": 0.788,
+   "observed_refit": 0.759
+  },
+  "science": {
+   "anchor_drift": 0.741,
+   "predicted": 0.647,
+   "observed_ef": 0.776,
+   "observed_refit": 0.76
+  },
+  "nature": {
+   "anchor_drift": 0.726,
+   "predicted": 0.641,
+   "observed_ef": 0.694,
+   "observed_refit": 0.663
+  },
+  "d1_tech": {
+   "anchor_drift": 0.373,
+   "predicted": 0.498,
+   "observed_ef": 0.543,
+   "observed_refit": 0.512
+  },
+  "d3_comm": {
+   "anchor_drift": 0.726,
+   "predicted": 0.641,
+   "observed_ef": 0.716,
+   "observed_refit": 0.69
+  }
+ }
+}

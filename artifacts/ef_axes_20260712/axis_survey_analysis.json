@@ -1,0 +1,234 @@
+{
+ "crime": {
+  "cos_mid": 0.743,
+  "cos_mean": 0.753,
+  "transported": [
+   3,
+   5,
+   5,
+   4
+  ],
+  "webnative": [
+   3,
+   7,
+   5,
+   5
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand_max": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fidelity": 0.85
+ },
+ "religion": {
+  "cos_mid": 0.764,
+  "cos_mean": 0.775,
+  "transported": [
+   9,
+   8,
+   10,
+   10
+  ],
+  "webnative": [
+   8,
+   7,
+   10,
+   8
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand_max": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "fidelity": 1.121
+ },
+ "medicine": {
+  "cos_mid": 0.784,
+  "cos_mean": 0.789,
+  "transported": [
+   7,
+   8,
+   6,
+   7
+  ],
+  "webnative": [
+   6,
+   7,
+   5,
+   7
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand_max": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fidelity": 1.12
+ },
+ "commerce": {
+  "cos_mid": 0.763,
+  "cos_mean": 0.775,
+  "transported": [
+   4,
+   3,
+   5,
+   3
+  ],
+  "webnative": [
+   3,
+   3,
+   3,
+   1
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand_max": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fidelity": 1.5
+ },
+ "war": {
+  "cos_mid": 0.788,
+  "cos_mean": 0.8,
+  "transported": [
+   6,
+   7,
+   7,
+   6
+  ],
+  "webnative": [
+   6,
+   6,
+   7,
+   7
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand_max": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fidelity": 1.0
+ },
+ "science": {
+  "cos_mid": 0.776,
+  "cos_mean": 0.786,
+  "transported": [
+   3,
+   3,
+   3,
+   2
+  ],
+  "webnative": [
+   3,
+   2,
+   3,
+   2
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand_max": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fidelity": 1.1
+ },
+ "nature": {
+  "cos_mid": 0.694,
+  "cos_mean": 0.707,
+  "transported": [
+   5,
+   5,
+   4,
+   3
+  ],
+  "webnative": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand_max": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fidelity": 1.417
+ },
+ "gender_fem": {
+  "cos_mid": 0.76,
+  "cos_mean": 0.772,
+  "transported": [
+   4,
+   3,
+   4,
+   3
+  ],
+  "webnative": [
+   4,
+   5,
+   3,
+   4
+  ],
+  "sham": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rand_max": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "fidelity": 0.875
+ }
+}

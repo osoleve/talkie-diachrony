@@ -1,0 +1,536 @@
+{
+  "cluster_mean_delta": -0.0528,
+  "noncluster_mean_delta": 0.0441,
+  "cluster_vs_rest_t": -0.73,
+  "spearman_static_vs_dynamic_delta_within_cluster": 0.311,
+  "rows": [
+    {
+      "word": "likely",
+      "group": "cluster",
+      "z_vintage": -0.034,
+      "z_web": -1.614,
+      "delta": -1.579,
+      "static_delta": 0.379
+    },
+    {
+      "word": "speculation",
+      "group": "cluster",
+      "z_vintage": 0.822,
+      "z_web": -0.393,
+      "delta": -1.215,
+      "static_delta": 0.055
+    },
+    {
+      "word": "probable",
+      "group": "cluster",
+      "z_vintage": -0.74,
+      "z_web": -1.921,
+      "delta": -1.182,
+      "static_delta": 0.451
+    },
+    {
+      "word": "hazard",
+      "group": "cluster",
+      "z_vintage": -2.961,
+      "z_web": -3.942,
+      "delta": -0.981,
+      "static_delta": -0.698
+    },
+    {
+      "word": "probably",
+      "group": "cluster",
+      "z_vintage": -0.478,
+      "z_web": -1.417,
+      "delta": -0.939,
+      "static_delta": 0.472
+    },
+    {
+      "word": "risky",
+      "group": "cluster",
+      "z_vintage": -0.556,
+      "z_web": -1.454,
+      "delta": -0.897,
+      "static_delta": null
+    },
+    {
+      "word": "meeting",
+      "group": "background",
+      "z_vintage": 0.591,
+      "z_web": -0.259,
+      "delta": -0.849,
+      "static_delta": null
+    },
+    {
+      "word": "uncertain",
+      "group": "cluster",
+      "z_vintage": 0.269,
+      "z_web": -0.479,
+      "delta": -0.748,
+      "static_delta": 0.595
+    },
+    {
+      "word": "chances",
+      "group": "cluster",
+      "z_vintage": 0.813,
+      "z_web": 0.232,
+      "delta": -0.581,
+      "static_delta": 0.438
+    },
+    {
+      "word": "winter",
+      "group": "background",
+      "z_vintage": 0.516,
+      "z_web": -0.042,
+      "delta": -0.558,
+      "static_delta": null
+    },
+    {
+      "word": "lucky",
+      "group": "cluster",
+      "z_vintage": 2.005,
+      "z_web": 1.499,
+      "delta": -0.506,
+      "static_delta": 0.527
+    },
+    {
+      "word": "speech",
+      "group": "background",
+      "z_vintage": 0.702,
+      "z_web": 0.223,
+      "delta": -0.479,
+      "static_delta": null
+    },
+    {
+      "word": "return",
+      "group": "background",
+      "z_vintage": 1.17,
+      "z_web": 0.782,
+      "delta": -0.388,
+      "static_delta": null
+    },
+    {
+      "word": "river",
+      "group": "background",
+      "z_vintage": 0.598,
+      "z_web": 0.222,
+      "delta": -0.376,
+      "static_delta": null
+    },
+    {
+      "word": "wood",
+      "group": "background",
+      "z_vintage": 0.594,
+      "z_web": 0.258,
+      "delta": -0.336,
+      "static_delta": null
+    },
+    {
+      "word": "bridge",
+      "group": "background",
+      "z_vintage": 0.204,
+      "z_web": -0.099,
+      "delta": -0.303,
+      "static_delta": null
+    },
+    {
+      "word": "harvest",
+      "group": "background",
+      "z_vintage": 1.219,
+      "z_web": 0.949,
+      "delta": -0.27,
+      "static_delta": null
+    },
+    {
+      "word": "probabilities",
+      "group": "cluster",
+      "z_vintage": 0.253,
+      "z_web": 0.001,
+      "delta": -0.252,
+      "static_delta": -0.171
+    },
+    {
+      "word": "random",
+      "group": "cluster",
+      "z_vintage": 0.528,
+      "z_web": 0.293,
+      "delta": -0.235,
+      "static_delta": 0.929
+    },
+    {
+      "word": "statistics",
+      "group": "cluster",
+      "z_vintage": 0.357,
+      "z_web": 0.144,
+      "delta": -0.213,
+      "static_delta": 0.26
+    },
+    {
+      "word": "gamble",
+      "group": "cluster",
+      "z_vintage": -0.053,
+      "z_web": -0.22,
+      "delta": -0.167,
+      "static_delta": null
+    },
+    {
+      "word": "sunshine",
+      "group": "control",
+      "z_vintage": 1.897,
+      "z_web": 1.764,
+      "delta": -0.133,
+      "static_delta": null
+    },
+    {
+      "word": "street",
+      "group": "control",
+      "z_vintage": 0.006,
+      "z_web": -0.12,
+      "delta": -0.125,
+      "static_delta": null
+    },
+    {
+      "word": "iron",
+      "group": "background",
+      "z_vintage": 0.694,
+      "z_web": 0.575,
+      "delta": -0.119,
+      "static_delta": null
+    },
+    {
+      "word": "morning",
+      "group": "background",
+      "z_vintage": 0.923,
+      "z_web": 0.84,
+      "delta": -0.083,
+      "static_delta": null
+    },
+    {
+      "word": "murder",
+      "group": "control",
+      "z_vintage": -0.522,
+      "z_web": -0.603,
+      "delta": -0.082,
+      "static_delta": null
+    },
+    {
+      "word": "unlucky",
+      "group": "cluster",
+      "z_vintage": -0.007,
+      "z_web": -0.016,
+      "delta": -0.01,
+      "static_delta": 0.036
+    },
+    {
+      "word": "harbor",
+      "group": "background",
+      "z_vintage": 0.838,
+      "z_web": 0.835,
+      "delta": -0.003,
+      "static_delta": null
+    },
+    {
+      "word": "theft",
+      "group": "control",
+      "z_vintage": -0.903,
+      "z_web": -0.905,
+      "delta": -0.002,
+      "static_delta": null
+    },
+    {
+      "word": "voyage",
+      "group": "background",
+      "z_vintage": 0.607,
+      "z_web": 0.628,
+      "delta": 0.021,
+      "static_delta": null
+    },
+    {
+      "word": "doctor",
+      "group": "background",
+      "z_vintage": 0.284,
+      "z_web": 0.312,
+      "delta": 0.028,
+      "static_delta": null
+    },
+    {
+      "word": "garden",
+      "group": "control",
+      "z_vintage": 0.791,
+      "z_web": 0.837,
+      "delta": 0.046,
+      "static_delta": null
+    },
+    {
+      "word": "letter",
+      "group": "background",
+      "z_vintage": -0.075,
+      "z_web": -0.028,
+      "delta": 0.047,
+      "static_delta": null
+    },
+    {
+      "word": "odds",
+      "group": "cluster",
+      "z_vintage": -0.318,
+      "z_web": -0.253,
+      "delta": 0.064,
+      "static_delta": 1.032
+    },
+    {
+      "word": "friendship",
+      "group": "control",
+      "z_vintage": 1.076,
+      "z_web": 1.16,
+      "delta": 0.084,
+      "static_delta": null
+    },
+    {
+      "word": "risks",
+      "group": "cluster",
+      "z_vintage": -3.076,
+      "z_web": -2.989,
+      "delta": 0.086,
+      "static_delta": 0.435
+    },
+    {
+      "word": "dinner",
+      "group": "background",
+      "z_vintage": 0.403,
+      "z_web": 0.49,
+      "delta": 0.087,
+      "static_delta": null
+    },
+    {
+      "word": "journey",
+      "group": "background",
+      "z_vintage": 0.553,
+      "z_web": 0.65,
+      "delta": 0.097,
+      "static_delta": null
+    },
+    {
+      "word": "famine",
+      "group": "control",
+      "z_vintage": -0.724,
+      "z_web": -0.616,
+      "delta": 0.108,
+      "static_delta": null
+    },
+    {
+      "word": "paper",
+      "group": "control",
+      "z_vintage": -0.141,
+      "z_web": -0.021,
+      "delta": 0.12,
+      "static_delta": null
+    },
+    {
+      "word": "bet",
+      "group": "cluster",
+      "z_vintage": -0.046,
+      "z_web": 0.077,
+      "delta": 0.122,
+      "static_delta": 0.276
+    },
+    {
+      "word": "mountain",
+      "group": "background",
+      "z_vintage": 0.398,
+      "z_web": 0.522,
+      "delta": 0.124,
+      "static_delta": null
+    },
+    {
+      "word": "window",
+      "group": "control",
+      "z_vintage": 0.2,
+      "z_web": 0.338,
+      "delta": 0.138,
+      "static_delta": null
+    },
+    {
+      "word": "village",
+      "group": "background",
+      "z_vintage": 0.279,
+      "z_web": 0.467,
+      "delta": 0.188,
+      "static_delta": null
+    },
+    {
+      "word": "chance",
+      "group": "cluster",
+      "z_vintage": 0.149,
+      "z_web": 0.347,
+      "delta": 0.198,
+      "static_delta": 0.676
+    },
+    {
+      "word": "reason",
+      "group": "background",
+      "z_vintage": -0.202,
+      "z_web": 0.016,
+      "delta": 0.217,
+      "static_delta": null
+    },
+    {
+      "word": "increase",
+      "group": "background",
+      "z_vintage": -0.051,
+      "z_web": 0.178,
+      "delta": 0.229,
+      "static_delta": null
+    },
+    {
+      "word": "place",
+      "group": "background",
+      "z_vintage": 0.638,
+      "z_web": 0.879,
+      "delta": 0.241,
+      "static_delta": null
+    },
+    {
+      "word": "wager",
+      "group": "cluster",
+      "z_vintage": 0.135,
+      "z_web": 0.38,
+      "delta": 0.245,
+      "static_delta": -0.158
+    },
+    {
+      "word": "unlikely",
+      "group": "cluster",
+      "z_vintage": 0.334,
+      "z_web": 0.611,
+      "delta": 0.277,
+      "static_delta": 0.729
+    },
+    {
+      "word": "question",
+      "group": "background",
+      "z_vintage": -0.36,
+      "z_web": 0.007,
+      "delta": 0.367,
+      "static_delta": null
+    },
+    {
+      "word": "cloth",
+      "group": "background",
+      "z_vintage": -0.258,
+      "z_web": 0.112,
+      "delta": 0.371,
+      "static_delta": null
+    },
+    {
+      "word": "uncertainty",
+      "group": "cluster",
+      "z_vintage": -0.707,
+      "z_web": -0.327,
+      "delta": 0.381,
+      "static_delta": 0.642
+    },
+    {
+      "word": "poison",
+      "group": "control",
+      "z_vintage": -1.239,
+      "z_web": -0.846,
+      "delta": 0.393,
+      "static_delta": null
+    },
+    {
+      "word": "luck",
+      "group": "cluster",
+      "z_vintage": 0.225,
+      "z_web": 0.645,
+      "delta": 0.42,
+      "static_delta": 1.216
+    },
+    {
+      "word": "fortune",
+      "group": "cluster",
+      "z_vintage": 0.47,
+      "z_web": 0.897,
+      "delta": 0.427,
+      "static_delta": 0.077
+    },
+    {
+      "word": "lottery",
+      "group": "cluster",
+      "z_vintage": 0.173,
+      "z_web": 0.681,
+      "delta": 0.507,
+      "static_delta": 0.711
+    },
+    {
+      "word": "betting",
+      "group": "cluster",
+      "z_vintage": -0.365,
+      "z_web": 0.148,
+      "delta": 0.514,
+      "static_delta": 0.861
+    },
+    {
+      "word": "probability",
+      "group": "cluster",
+      "z_vintage": -1.034,
+      "z_web": -0.495,
+      "delta": 0.539,
+      "static_delta": 0.019
+    },
+    {
+      "word": "market",
+      "group": "background",
+      "z_vintage": -0.306,
+      "z_web": 0.268,
+      "delta": 0.574,
+      "static_delta": null
+    },
+    {
+      "word": "gambling",
+      "group": "cluster",
+      "z_vintage": -0.631,
+      "z_web": 0.213,
+      "delta": 0.844,
+      "static_delta": 1.359
+    },
+    {
+      "word": "music",
+      "group": "control",
+      "z_vintage": 0.836,
+      "z_web": 1.692,
+      "delta": 0.856,
+      "static_delta": null
+    },
+    {
+      "word": "gambler",
+      "group": "cluster",
+      "z_vintage": -0.377,
+      "z_web": 0.504,
+      "delta": 0.881,
+      "static_delta": 0.05
+    },
+    {
+      "word": "likelihood",
+      "group": "cluster",
+      "z_vintage": -1.561,
+      "z_web": -0.433,
+      "delta": 1.128,
+      "static_delta": 1.03
+    },
+    {
+      "word": "risk",
+      "group": "cluster",
+      "z_vintage": -3.988,
+      "z_web": -2.701,
+      "delta": 1.287,
+      "static_delta": 0.573
+    },
+    {
+      "word": "table",
+      "group": "control",
+      "z_vintage": -0.838,
+      "z_web": 0.518,
+      "delta": 1.357,
+      "static_delta": null
+    }
+  ]
+}

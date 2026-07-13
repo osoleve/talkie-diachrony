@@ -1,0 +1,100 @@
+{
+ "cond_cap": 0.0001,
+ "bins": [
+  {
+   "bin": [
+    0,
+    10
+   ],
+   "var_share": 0.0605,
+   "raw": 0.963,
+   "whitened": 0.942
+  },
+  {
+   "bin": [
+    10,
+    50
+   ],
+   "var_share": 0.1199,
+   "raw": 0.929,
+   "whitened": 0.9
+  },
+  {
+   "bin": [
+    50,
+    100
+   ],
+   "var_share": 0.0895,
+   "raw": 0.894,
+   "whitened": 0.851
+  },
+  {
+   "bin": [
+    100,
+    250
+   ],
+   "var_share": 0.1722,
+   "raw": 0.834,
+   "whitened": 0.765
+  },
+  {
+   "bin": [
+    250,
+    500
+   ],
+   "var_share": 0.171,
+   "raw": 0.731,
+   "whitened": 0.626
+  },
+  {
+   "bin": [
+    500,
+    1000
+   ],
+   "var_share": 0.1824,
+   "raw": 0.569,
+   "whitened": 0.444
+  },
+  {
+   "bin": [
+    1000,
+    2000
+   ],
+   "var_share": 0.1457,
+   "raw": 0.338,
+   "whitened": 0.242
+  },
+  {
+   "bin": [
+    2000,
+    3500
+   ],
+   "var_share": 0.0534,
+   "raw": 0.132,
+   "whitened": 0.092
+  },
+  {
+   "bin": [
+    3500,
+    5120
+   ],
+   "var_share": 0.0055,
+   "raw": 0.028,
+   "whitened": 0.021
+  }
+ ],
+ "corr_logvar": {
+  "raw_fit": 0.86,
+  "whitened_fit": 0.821
+ },
+ "head_tail": {
+  "raw_fit": [
+   0.915,
+   0.078
+  ],
+  "whitened_fit": [
+   0.88,
+   0.055
+  ]
+ }
+}

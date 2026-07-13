@@ -1,0 +1,21 @@
+{
+  "model_name": "talkie-1930-13b-base",
+  "half": "smoke",
+  "n_prompts": 2,
+  "source_layers": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "target_layer": 39,
+  "dim_batch": 64,
+  "max_seq_len": 128,
+  "elapsed_seconds": 206.7,
+  "dtype_note": "model bf16 via memory-efficient loader (GB10); original bridge fit hardware/dtype differ \u2014 floor is conservative (>= original fit noise)",
+  "torch": "2.12.1+cu130"
+}

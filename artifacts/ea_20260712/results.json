@@ -1,0 +1,724 @@
+{
+  "n_shared": 26503,
+  "n_fit": 19877,
+  "n_test": 6626,
+  "layers": {
+    "27": {
+      "pr_vintage": 689.668701171875,
+      "pr_web": 756.919189453125,
+      "cka": 0.7056854367256165,
+      "cka_shuffled": 0.02720819041132927,
+      "retrieval_at_1": 0.963779091835022,
+      "retrieval_chance": 0.00015092061575611228,
+      "mean_test_cosine": 0.5259571671485901,
+      "retrieval_at_1_identity": 0.0001509206194896251
+    },
+    "28": {
+      "pr_vintage": 758.5961303710938,
+      "pr_web": 864.2229614257812,
+      "cka": 0.7044330835342407,
+      "cka_shuffled": 0.030499976128339767,
+      "retrieval_at_1": 0.9636281728744507,
+      "retrieval_chance": 0.00015092061575611228,
+      "mean_test_cosine": 0.5184552669525146,
+      "retrieval_at_1_identity": 0.0
+    },
+    "29": {
+      "pr_vintage": 830.2132568359375,
+      "pr_web": 1067.505859375,
+      "cka": 0.6901669502258301,
+      "cka_shuffled": 0.03548521548509598,
+      "retrieval_at_1": 0.9586477875709534,
+      "retrieval_chance": 0.00015092061575611228,
+      "mean_test_cosine": 0.5116367340087891,
+      "retrieval_at_1_identity": 0.0
+    },
+    "30": {
+      "pr_vintage": 917.9461059570312,
+      "pr_web": 1232.0740966796875,
+      "cka": 0.6735106706619263,
+      "cka_shuffled": 0.04008980467915535,
+      "retrieval_at_1": 0.9545729160308838,
+      "retrieval_chance": 0.00015092061575611228,
+      "mean_test_cosine": 0.4995425343513489,
+      "retrieval_at_1_identity": 0.0
+    },
+    "31": {
+      "pr_vintage": 1048.4012451171875,
+      "pr_web": 1561.403076171875,
+      "cka": 0.6435235738754272,
+      "cka_shuffled": 0.04825543239712715,
+      "retrieval_at_1": 0.9479324221611023,
+      "retrieval_chance": 0.00015092061575611228,
+      "mean_test_cosine": 0.48396027088165283,
+      "retrieval_at_1_identity": 0.0
+    },
+    "32": {
+      "pr_vintage": 1181.8182373046875,
+      "pr_web": 1615.2523193359375,
+      "cka": 0.6427301168441772,
+      "cka_shuffled": 0.05212121084332466,
+      "retrieval_at_1": 0.9489888548851013,
+      "retrieval_chance": 0.00015092061575611228,
+      "mean_test_cosine": 0.47869521379470825,
+      "retrieval_at_1_identity": 0.0001509206194896251
+    },
+    "33": {
+      "pr_vintage": 1244.9698486328125,
+      "pr_web": 1646.4610595703125,
+      "cka": 0.6444416642189026,
+      "cka_shuffled": 0.05401124805212021,
+      "retrieval_at_1": 0.9523091316223145,
+      "retrieval_chance": 0.00015092061575611228,
+      "mean_test_cosine": 0.4717324674129486,
+      "retrieval_at_1_identity": 0.0001509206194896251
+    },
+    "34": {
+      "pr_vintage": 1379.7210693359375,
+      "pr_web": 1830.1361083984375,
+      "cka": 0.6301742196083069,
+      "cka_shuffled": 0.0599496103823185,
+      "retrieval_at_1": 0.952610969543457,
+      "retrieval_chance": 0.00015092061575611228,
+      "mean_test_cosine": 0.45746004581451416,
+      "retrieval_at_1_identity": 0.0001509206194896251
+    }
+  },
+  "cka_within_vintage_L27_L34": 0.9190645813941956,
+  "most_drifted": [
+    {
+      "word": "htt",
+      "mean_cosine": 0.1037,
+      "vintage_bpe_rank": 55537,
+      "web_bpe_rank": 2505,
+      "in_fit_split": false
+    },
+    {
+      "word": "Google",
+      "mean_cosine": 0.104,
+      "vintage_bpe_rank": 10965,
+      "web_bpe_rank": 3182,
+      "in_fit_split": false
+    },
+    {
+      "word": "hij",
+      "mean_cosine": 0.1087,
+      "vintage_bpe_rank": 62309,
+      "web_bpe_rank": 23887,
+      "in_fit_split": false
+    },
+    {
+      "word": "mex",
+      "mean_cosine": 0.1112,
+      "vintage_bpe_rank": 49961,
+      "web_bpe_rank": 38792,
+      "in_fit_split": false
+    },
+    {
+      "word": "Aad",
+      "mean_cosine": 0.1445,
+      "vintage_bpe_rank": 52387,
+      "web_bpe_rank": 53885,
+      "in_fit_split": false
+    },
+    {
+      "word": "ios",
+      "mean_cosine": 0.1455,
+      "vintage_bpe_rank": 48597,
+      "web_bpe_rank": 62447,
+      "in_fit_split": false
+    },
+    {
+      "word": "Getty",
+      "mean_cosine": 0.1479,
+      "vintage_bpe_rank": 32954,
+      "web_bpe_rank": 32809,
+      "in_fit_split": false
+    },
+    {
+      "word": "CTS",
+      "mean_cosine": 0.1514,
+      "vintage_bpe_rank": 44072,
+      "web_bpe_rank": 62730,
+      "in_fit_split": false
+    },
+    {
+      "word": "Ian",
+      "mean_cosine": 0.1569,
+      "vintage_bpe_rank": 25823,
+      "web_bpe_rank": 14450,
+      "in_fit_split": false
+    },
+    {
+      "word": "AAA",
+      "mean_cosine": 0.1597,
+      "vintage_bpe_rank": 50678,
+      "web_bpe_rank": 23144,
+      "in_fit_split": false
+    },
+    {
+      "word": "Jin",
+      "mean_cosine": 0.1607,
+      "vintage_bpe_rank": 61406,
+      "web_bpe_rank": 24611,
+      "in_fit_split": false
+    },
+    {
+      "word": "Kinn",
+      "mean_cosine": 0.1754,
+      "vintage_bpe_rank": 53779,
+      "web_bpe_rank": 61232,
+      "in_fit_split": false
+    },
+    {
+      "word": "Elo",
+      "mean_cosine": 0.1799,
+      "vintage_bpe_rank": 48668,
+      "web_bpe_rank": 49642,
+      "in_fit_split": false
+    },
+    {
+      "word": "Ike",
+      "mean_cosine": 0.1806,
+      "vintage_bpe_rank": 22406,
+      "web_bpe_rank": 30834,
+      "in_fit_split": false
+    },
+    {
+      "word": "Dud",
+      "mean_cosine": 0.1823,
+      "vintage_bpe_rank": 16475,
+      "web_bpe_rank": 33856,
+      "in_fit_split": false
+    },
+    {
+      "word": "Twe",
+      "mean_cosine": 0.1826,
+      "vintage_bpe_rank": 58091,
+      "web_bpe_rank": 30740,
+      "in_fit_split": false
+    },
+    {
+      "word": "uter",
+      "mean_cosine": 0.1829,
+      "vintage_bpe_rank": 10594,
+      "web_bpe_rank": 25848,
+      "in_fit_split": false
+    },
+    {
+      "word": "Jad",
+      "mean_cosine": 0.1841,
+      "vintage_bpe_rank": 51222,
+      "web_bpe_rank": 57495,
+      "in_fit_split": false
+    },
+    {
+      "word": "hott",
+      "mean_cosine": 0.1846,
+      "vintage_bpe_rank": 39104,
+      "web_bpe_rank": 16725,
+      "in_fit_split": false
+    },
+    {
+      "word": "disadvant",
+      "mean_cosine": 0.186,
+      "vintage_bpe_rank": 17234,
+      "web_bpe_rank": 13575,
+      "in_fit_split": false
+    },
+    {
+      "word": "underm",
+      "mean_cosine": 0.1876,
+      "vintage_bpe_rank": 44393,
+      "web_bpe_rank": 16086,
+      "in_fit_split": false
+    },
+    {
+      "word": "IIS",
+      "mean_cosine": 0.1882,
+      "vintage_bpe_rank": 61461,
+      "web_bpe_rank": 60420,
+      "in_fit_split": false
+    },
+    {
+      "word": "Wend",
+      "mean_cosine": 0.1885,
+      "vintage_bpe_rank": 21902,
+      "web_bpe_rank": 19015,
+      "in_fit_split": false
+    },
+    {
+      "word": "Sunder",
+      "mean_cosine": 0.1901,
+      "vintage_bpe_rank": 37529,
+      "web_bpe_rank": 37126,
+      "in_fit_split": false
+    },
+    {
+      "word": "Sne",
+      "mean_cosine": 0.1905,
+      "vintage_bpe_rank": 41329,
+      "web_bpe_rank": 29519,
+      "in_fit_split": false
+    },
+    {
+      "word": "fart",
+      "mean_cosine": 0.1919,
+      "vintage_bpe_rank": 7322,
+      "web_bpe_rank": 17868,
+      "in_fit_split": false
+    },
+    {
+      "word": "Ains",
+      "mean_cosine": 0.1972,
+      "vintage_bpe_rank": 40184,
+      "web_bpe_rank": 64239,
+      "in_fit_split": false
+    },
+    {
+      "word": "Aft",
+      "mean_cosine": 0.1975,
+      "vintage_bpe_rank": 31090,
+      "web_bpe_rank": 60802,
+      "in_fit_split": false
+    },
+    {
+      "word": "Carney",
+      "mean_cosine": 0.1986,
+      "vintage_bpe_rank": 60399,
+      "web_bpe_rank": 49475,
+      "in_fit_split": false
+    },
+    {
+      "word": "Eun",
+      "mean_cosine": 0.1986,
+      "vintage_bpe_rank": 33937,
+      "web_bpe_rank": 52064,
+      "in_fit_split": false
+    },
+    {
+      "word": "Schen",
+      "mean_cosine": 0.1989,
+      "vintage_bpe_rank": 41217,
+      "web_bpe_rank": 48936,
+      "in_fit_split": false
+    },
+    {
+      "word": "Eps",
+      "mean_cosine": 0.1996,
+      "vintage_bpe_rank": 48139,
+      "web_bpe_rank": 47741,
+      "in_fit_split": false
+    },
+    {
+      "word": "Leip",
+      "mean_cosine": 0.1997,
+      "vintage_bpe_rank": 25849,
+      "web_bpe_rank": 49343,
+      "in_fit_split": false
+    },
+    {
+      "word": "teal",
+      "mean_cosine": 0.2003,
+      "vintage_bpe_rank": 52702,
+      "web_bpe_rank": 52211,
+      "in_fit_split": false
+    },
+    {
+      "word": "Nin",
+      "mean_cosine": 0.2005,
+      "vintage_bpe_rank": 17531,
+      "web_bpe_rank": 46176,
+      "in_fit_split": false
+    },
+    {
+      "word": "Wen",
+      "mean_cosine": 0.2013,
+      "vintage_bpe_rank": 21877,
+      "web_bpe_rank": 32584,
+      "in_fit_split": false
+    },
+    {
+      "word": "Kie",
+      "mean_cosine": 0.2017,
+      "vintage_bpe_rank": 64544,
+      "web_bpe_rank": 50700,
+      "in_fit_split": false
+    },
+    {
+      "word": "Ira",
+      "mean_cosine": 0.2022,
+      "vintage_bpe_rank": 21368,
+      "web_bpe_rank": 50117,
+      "in_fit_split": false
+    },
+    {
+      "word": "Nis",
+      "mean_cosine": 0.2023,
+      "vintage_bpe_rank": 42847,
+      "web_bpe_rank": 61817,
+      "in_fit_split": false
+    },
+    {
+      "word": "Prit",
+      "mean_cosine": 0.2024,
+      "vintage_bpe_rank": 34228,
+      "web_bpe_rank": 52087,
+      "in_fit_split": false
+    },
+    {
+      "word": "Ith",
+      "mean_cosine": 0.2025,
+      "vintage_bpe_rank": 29219,
+      "web_bpe_rank": 46382,
+      "in_fit_split": false
+    },
+    {
+      "word": "Jae",
+      "mean_cosine": 0.2028,
+      "vintage_bpe_rank": 51114,
+      "web_bpe_rank": 42106,
+      "in_fit_split": false
+    },
+    {
+      "word": "Dunbar",
+      "mean_cosine": 0.2043,
+      "vintage_bpe_rank": 32663,
+      "web_bpe_rank": 61370,
+      "in_fit_split": false
+    },
+    {
+      "word": "Wei",
+      "mean_cosine": 0.2046,
+      "vintage_bpe_rank": 46667,
+      "web_bpe_rank": 34512,
+      "in_fit_split": false
+    },
+    {
+      "word": "Hutch",
+      "mean_cosine": 0.2052,
+      "vintage_bpe_rank": 15006,
+      "web_bpe_rank": 28143,
+      "in_fit_split": false
+    },
+    {
+      "word": "Rho",
+      "mean_cosine": 0.2052,
+      "vintage_bpe_rank": 52193,
+      "web_bpe_rank": 59265,
+      "in_fit_split": false
+    },
+    {
+      "word": "Bland",
+      "mean_cosine": 0.2058,
+      "vintage_bpe_rank": 30097,
+      "web_bpe_rank": 54937,
+      "in_fit_split": false
+    },
+    {
+      "word": "Sidd",
+      "mean_cosine": 0.2059,
+      "vintage_bpe_rank": 57116,
+      "web_bpe_rank": 40090,
+      "in_fit_split": false
+    },
+    {
+      "word": "Ryder",
+      "mean_cosine": 0.2065,
+      "vintage_bpe_rank": 53409,
+      "web_bpe_rank": 36737,
+      "in_fit_split": false
+    },
+    {
+      "word": "neur",
+      "mean_cosine": 0.2071,
+      "vintage_bpe_rank": 30210,
+      "web_bpe_rank": 15235,
+      "in_fit_split": false
+    },
+    {
+      "word": "neon",
+      "mean_cosine": 0.2077,
+      "vintage_bpe_rank": 62444,
+      "web_bpe_rank": 22515,
+      "in_fit_split": false
+    },
+    {
+      "word": "Bian",
+      "mean_cosine": 0.2077,
+      "vintage_bpe_rank": 57187,
+      "web_bpe_rank": 35067,
+      "in_fit_split": false
+    },
+    {
+      "word": "Dorsey",
+      "mean_cosine": 0.2079,
+      "vintage_bpe_rank": 45587,
+      "web_bpe_rank": 56204,
+      "in_fit_split": false
+    },
+    {
+      "word": "Neh",
+      "mean_cosine": 0.2084,
+      "vintage_bpe_rank": 58671,
+      "web_bpe_rank": 53890,
+      "in_fit_split": false
+    },
+    {
+      "word": "Kirkland",
+      "mean_cosine": 0.2096,
+      "vintage_bpe_rank": 59298,
+      "web_bpe_rank": 55840,
+      "in_fit_split": false
+    },
+    {
+      "word": "Nass",
+      "mean_cosine": 0.2098,
+      "vintage_bpe_rank": 18908,
+      "web_bpe_rank": 30092,
+      "in_fit_split": false
+    },
+    {
+      "word": "Hyatt",
+      "mean_cosine": 0.2103,
+      "vintage_bpe_rank": 61902,
+      "web_bpe_rank": 37586,
+      "in_fit_split": false
+    },
+    {
+      "word": "Euph",
+      "mean_cosine": 0.2104,
+      "vintage_bpe_rank": 38083,
+      "web_bpe_rank": 59065,
+      "in_fit_split": false
+    },
+    {
+      "word": "Tanner",
+      "mean_cosine": 0.2105,
+      "vintage_bpe_rank": 36631,
+      "web_bpe_rank": 41406,
+      "in_fit_split": false
+    },
+    {
+      "word": "Steiner",
+      "mean_cosine": 0.2105,
+      "vintage_bpe_rank": 60868,
+      "web_bpe_rank": 50186,
+      "in_fit_split": false
+    }
+  ],
+  "least_drifted": [
+    {
+      "word": "place",
+      "mean_cosine": 0.8725,
+      "vintage_bpe_rank": 1032,
+      "web_bpe_rank": 1120,
+      "in_fit_split": true
+    },
+    {
+      "word": "this",
+      "mean_cosine": 0.8728,
+      "vintage_bpe_rank": 434,
+      "web_bpe_rank": 423,
+      "in_fit_split": true
+    },
+    {
+      "word": "making",
+      "mean_cosine": 0.8731,
+      "vintage_bpe_rank": 1959,
+      "web_bpe_rank": 1476,
+      "in_fit_split": true
+    },
+    {
+      "word": "these",
+      "mean_cosine": 0.8734,
+      "vintage_bpe_rank": 790,
+      "web_bpe_rank": 757,
+      "in_fit_split": true
+    },
+    {
+      "word": "with",
+      "mean_cosine": 0.8741,
+      "vintage_bpe_rank": 354,
+      "web_bpe_rank": 343,
+      "in_fit_split": true
+    },
+    {
+      "word": "each",
+      "mean_cosine": 0.8741,
+      "vintage_bpe_rank": 974,
+      "web_bpe_rank": 1033,
+      "in_fit_split": true
+    },
+    {
+      "word": "return",
+      "mean_cosine": 0.8746,
+      "vintage_bpe_rank": 1348,
+      "web_bpe_rank": 1835,
+      "in_fit_split": true
+    },
+    {
+      "word": "those",
+      "mean_cosine": 0.875,
+      "vintage_bpe_rank": 938,
+      "web_bpe_rank": 944,
+      "in_fit_split": true
+    },
+    {
+      "word": "some",
+      "mean_cosine": 0.875,
+      "vintage_bpe_rank": 699,
+      "web_bpe_rank": 598,
+      "in_fit_split": true
+    },
+    {
+      "word": "They",
+      "mean_cosine": 0.8756,
+      "vintage_bpe_rank": 1215,
+      "web_bpe_rank": 1121,
+      "in_fit_split": true
+    },
+    {
+      "word": "every",
+      "mean_cosine": 0.876,
+      "vintage_bpe_rank": 846,
+      "web_bpe_rank": 736,
+      "in_fit_split": true
+    },
+    {
+      "word": "getting",
+      "mean_cosine": 0.8764,
+      "vintage_bpe_rank": 4748,
+      "web_bpe_rank": 1759,
+      "in_fit_split": true
+    },
+    {
+      "word": "increase",
+      "mean_cosine": 0.8775,
+      "vintage_bpe_rank": 2815,
+      "web_bpe_rank": 2439,
+      "in_fit_split": true
+    },
+    {
+      "word": "seven",
+      "mean_cosine": 0.8779,
+      "vintage_bpe_rank": 3421,
+      "web_bpe_rank": 3893,
+      "in_fit_split": true
+    },
+    {
+      "word": "make",
+      "mean_cosine": 0.8786,
+      "vintage_bpe_rank": 976,
+      "web_bpe_rank": 708,
+      "in_fit_split": true
+    },
+    {
+      "word": "giving",
+      "mean_cosine": 0.8792,
+      "vintage_bpe_rank": 3078,
+      "web_bpe_rank": 3196,
+      "in_fit_split": true
+    },
+    {
+      "word": "which",
+      "mean_cosine": 0.88,
+      "vintage_bpe_rank": 415,
+      "web_bpe_rank": 553,
+      "in_fit_split": true
+    },
+    {
+      "word": "most",
+      "mean_cosine": 0.8811,
+      "vintage_bpe_rank": 847,
+      "web_bpe_rank": 726,
+      "in_fit_split": true
+    },
+    {
+      "word": "increased",
+      "mean_cosine": 0.8815,
+      "vintage_bpe_rank": 3500,
+      "web_bpe_rank": 3667,
+      "in_fit_split": true
+    },
+    {
+      "word": "its",
+      "mean_cosine": 0.8819,
+      "vintage_bpe_rank": 623,
+      "web_bpe_rank": 685,
+      "in_fit_split": true
+    },
+    {
+      "word": "they",
+      "mean_cosine": 0.882,
+      "vintage_bpe_rank": 510,
+      "web_bpe_rank": 503,
+      "in_fit_split": true
+    },
+    {
+      "word": "give",
+      "mean_cosine": 0.8828,
+      "vintage_bpe_rank": 1257,
+      "web_bpe_rank": 1375,
+      "in_fit_split": true
+    },
+    {
+      "word": "receive",
+      "mean_cosine": 0.8841,
+      "vintage_bpe_rank": 3045,
+      "web_bpe_rank": 2624,
+      "in_fit_split": true
+    },
+    {
+      "word": "six",
+      "mean_cosine": 0.8844,
+      "vintage_bpe_rank": 1587,
+      "web_bpe_rank": 2333,
+      "in_fit_split": true
+    },
+    {
+      "word": "other",
+      "mean_cosine": 0.8847,
+      "vintage_bpe_rank": 558,
+      "web_bpe_rank": 580,
+      "in_fit_split": true
+    },
+    {
+      "word": "four",
+      "mean_cosine": 0.8879,
+      "vintage_bpe_rank": 1241,
+      "web_bpe_rank": 1494,
+      "in_fit_split": true
+    },
+    {
+      "word": "Their",
+      "mean_cosine": 0.8888,
+      "vintage_bpe_rank": 4485,
+      "web_bpe_rank": 4995,
+      "in_fit_split": true
+    },
+    {
+      "word": "gives",
+      "mean_cosine": 0.889,
+      "vintage_bpe_rank": 3025,
+      "web_bpe_rank": 3110,
+      "in_fit_split": true
+    },
+    {
+      "word": "two",
+      "mean_cosine": 0.8923,
+      "vintage_bpe_rank": 705,
+      "web_bpe_rank": 763,
+      "in_fit_split": true
+    },
+    {
+      "word": "their",
+      "mean_cosine": 0.9105,
+      "vintage_bpe_rank": 503,
+      "web_bpe_rank": 506,
+      "in_fit_split": true
+    }
+  ],
+  "spearman_drift_vs_vintage_rank": -0.47154825925827026,
+  "spearman_drift_vs_web_rank": -0.47356218099594116
+}
