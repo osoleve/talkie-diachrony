@@ -1,5 +1,5 @@
 """Generate diachrony_walkthrough.ipynb — a follow-along notebook for the
-E-A → E-K diachronic J-space program. Cells load saved artifacts (fast) and
+E-A → E-M diachronic J-space program. Cells load saved artifacts (fast) and
 re-run the core geometry live (one layer) so the reader sees the actual math
 execute. Regenerate with:  python make_walkthrough.py
 """
@@ -39,6 +39,10 @@ This notebook walks the full experimental arc:
    *conservation of dictionary structure is monotone in component variance;
    61% of a century's drift energy lives in components carrying 5.9% of the
    variance — and that tail is signal, not estimation noise.*
+9. **E-L/E-M** — the transplant result stress-tested: every control re-dosed
+   to *equal output perturbation* (E-L), then the decisive specificity metric
+   re-scored against 200 matched reference draws (E-M). Atomic, gambling, and
+   grid survive; odds demotes to the weakest evidence tier.
 
 **Prerequisites.** Run from `~/mechinterp-play/diachrony/` with the interpreter
 at `~/gpu-art/triangle-lab/.venv/bin/python` (has torch + tiktoken + the
@@ -532,7 +536,112 @@ cross-century 0.078; total same-model residual = 0.001× the cross-century
 residual — and the floor is deliberately ~2× conservative (116-prompt halves
 defending 233-prompt fits).** The tail is drift, not noise.
 
-## 12. The claim, and how to reproduce everything
+## 12. E-L: Matched effective dose — is it the sense, or just the kick?
+
+External review caught the E-C battery's soft spot: controls ran at LOO's
+injection *ratio*, but equal residual-space norm is not equal effective dose
+— LOO landed next-token KL ~1.3 where randoms landed ~0.06, leaving "big
+perturbations surface era vocabulary" alive as a causal alternative. E-L
+bisects every control's ratio until its next-token KL matches that
+(word, frame)'s LOO KL within 10% — 128/128 cells matched — and scores
+everything in (KL, score) space (regenerate: `el_matched_dose.py`).
+
+A second confound surfaced in smoke and got its own fix: a large
+perturbation flattens the readout, mechanically inflating the log-mass of
+*any* small token set. The specificity contrast dspec = Δ(target mass) −
+Δ(reference mass) cancels the flattening.
+""")
+
+py("""\
+el = jload(ART / "el_matched_20260713/matched_analysis.json")
+rows = [[w, f"{s['spec_wins']}/{s['frames']}",
+         f"{s['hit_wins']}/{s['frames']} (+{s['hit_ties']} tie)",
+         f"{s['loo_dspec_mean']:+.2f}", f"{s['best_ctrl_dspec_mean']:+.2f}"]
+        for w, s in el["summary"].items()]
+table(rows, ["word", "dspec wins", "hit wins", "LOO dspec", "best-ctrl dspec"])
+
+pts = el["points"]
+ctrl = [p for p in pts if p["kind"] == "control"]
+fams = sorted({p["cond"] for p in ctrl})
+print("\\ndose economics (ratio needed to reach LOO's KL):")
+table([[c, f"{min(p['ratio'] for p in ctrl if p['cond'] == c):.2f}",
+        f"{max(p['ratio'] for p in ctrl if p['cond'] == c):.2f}"] for c in fams],
+      ["control", "min ratio", "max ratio"])
+
+print("\\ntoken-level fluency at matched KL:")
+frows = []
+for w in el["summary"]:
+    loo = [p for p in pts if p["word"] == w and p["cond"] == "loo@0.15"]
+    cc = [p for p in ctrl if p["word"] == w]
+    frows.append([w, f"{sum(p['tok_distinct2'] for p in loo)/len(loo):.2f}",
+                  f"{sum(p['tok_distinct2'] for p in cc)/len(cc):.2f}",
+                  max(p['tok_max_run'] for p in loo)])
+table(frows, ["word", "LOO tok-d2", "ctrl tok-d2", "LOO max run"])
+""")
+
+md("""\
+LOO needs ratio 0.15; sham/raw need 0.12–0.25 and random ⊥-own directions
+0.30–0.60 — 2–4× the norm — to cause the same output disturbance. At matched
+dose, atomic/gambling/grid keep 8/8 dspec wins; **odds flips negative** (its
+residual boosts generic word-space, consistent with its high rotated↔own
+cosine) and its LOO generation is the *degenerate* one (max token run 6) —
+token-level fluency reversed the word-level story there. Odds' transplant
+claim demotes to readout-hit-level only.
+
+## 13. E-M: Is dspec an artifact of the one reference set?
+
+dspec's reference was a single fixed 64-token draw — leading-space lowercase
+only (targets include bare/capitalized forms) and not dictionary-filtered.
+Since dspec decided grid, E-M re-scores the E-L episodes against **200
+matched reference draws** per (word, frame): dictionary pool, form-category
+hard match, baseline-log-prob band, BPE-rank window, stem-augmented family
+exclusion; sets shared across conditions so each draw yields a *paired*
+margin, LOO dspec − best-control dspec (regenerate: `em_ref_robustness.py`;
+ratios pinned from E-L, prefill-only, no re-bisection).
+""")
+
+py("""\
+em = jload(ART / "em_ref_robustness_20260713/ref_robustness_analysis.json")
+rows = [[w, f"{r['word_margin']['mean']:+.2f}",
+         f"[{r['word_margin']['draw_lo95']:+.2f}, {r['word_margin']['draw_hi95']:+.2f}]",
+         f"{r['frac_draws_all_frames_win']:.0%}",
+         f"{r['min_frame_wins_over_draws']}/8"]
+        for w, r in em["words"].items()]
+table(rows, ["word", "margin", "95% draw interval", "all-8 wins", "worst draw"])
+
+fig, ax = plt.subplots(figsize=(6.5, 3.5))
+names = list(em["words"])
+means = [em["words"][w]["word_margin"]["mean"] for w in names]
+los = [means[i] - em["words"][w]["word_margin"]["draw_lo95"] for i, w in enumerate(names)]
+his = [em["words"][w]["word_margin"]["draw_hi95"] - means[i] for i, w in enumerate(names)]
+ax.errorbar(means, range(len(names)), xerr=[los, his], fmt="o", capsize=4, color="grey")
+ax.axvline(0, color="red", lw=1)
+ax.set_yticks(range(len(names))); ax.set_yticklabels(names)
+ax.invert_yaxis()
+ax.set_xlabel("LOO − best-control dspec margin")
+ax.set_title("E-M: margins across 200 matched reference draws")
+plt.tight_layout(); plt.show()
+
+aud = jload(ART / "em_ref_robustness_20260713/match_audit_enriched.json")
+worst = []
+for w, frames in aud["words"].items():
+    a = min((a for fa in frames.values() for a in fa), key=lambda a: a["n_cands"])
+    worst.append([w, repr(a["token"]), a["form"], a["n_cands"], a["baseline_logprob"]])
+table(worst, ["word", "worst-matched token", "form", "n_cands", "baseline lp"])
+""")
+
+md("""\
+The margins — not the binary sweeps — are the reference-robust statistic:
+atomic +1.70, gambling +1.37, grid +1.20, draw intervals excluding zero;
+odds spans zero. Grid's E-L "8/8" was partly a draw artifact (41% of draws
+reproduce it) but its *magnitude* survives. These intervals are sensitivity
+to reference choice, not sampling CIs. The audit table shows the honest
+wart: bare `iron` (grid) carries baseline log-prob −3.0 in-frame, so its
+same-form matching pool bottoms out at 2 candidates — residual matching
+uncertainty, disclosed rather than hidden, and the direct motivation for
+the E-N panel's preregistered matching floor.
+
+## 14. The claim, and how to reproduce everything
 
 > Two language models trained on corpora a century apart learn the same
 > high-variance structure of English concept space, up to a rotation.
@@ -540,8 +649,10 @@ defending 233-prompt fits).** The tail is drift, not noise.
 > (estimator-independent, E-J); 61% of a century's semantic-drift energy lives
 > in components carrying 5.9% of the variance, above a measured same-model
 > noise floor of 0.1% (E-K). The drift is not just measurable: its components
-> are causally injectable in both temporal directions (E-C), and its axes are
-> conserved while word positions move within them (E-F, E-G).
+> are causally injectable in both temporal directions (E-C) — an effect that
+> survives matched effective dose and 200 matched reference draws for three
+> of four pilot words (E-L, E-M) — and its axes are conserved while word
+> positions move within them (E-F, E-G).
 
 | section | script | artifact dir |
 |---|---|---|
@@ -555,10 +666,16 @@ defending 233-prompt fits).** The tail is drift, not noise.
 | E-H | `eh_coherence.py` | `eh_coherence_20260712/` |
 | E-I/E-J | `ei_norm_spectrum.py`, `ej_whitened_rotation.py` | `ei/ej_*_20260712/` |
 | E-K | `ek_noise_floor_fit.py` (~6.5 h GPU), `ek_noise_floor_analysis.py` | `ek_noise_floor_20260712/` |
+| E-L | `el_matched_dose.py`, `el_invert_controls.py` | `el_matched_20260713/` |
+| E-M | `em_ref_robustness.py` | `em_ref_robustness_20260713/` |
 
 **Standing caveats.** Behavioral experiments use one to eight carrier frames
-and small readout counts (the falsification battery and frame sweep are the
-defense); E-D's adjective/adverb dynamic measurements need POS-matched frames
+and small readout counts (the falsification battery, frame sweep, and
+matched-dose/matched-reference controls are the defense); odds' transplant
+claim is readout-hit-level only after E-L/E-M; a few bare/capitalized target
+forms match loosely against any reference pool (E-M audit) — the E-N panel's
+preregistered floor addresses this; E-D's adjective/adverb dynamic
+measurements need POS-matched frames
 (bug documented, noun analyses unaffected); the E-K floor is bf16-on-GB10
 while the production lenses were fit elsewhere (conservative direction);
 vintage/web sense-target reachability differs by tokenizer (checked and

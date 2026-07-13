@@ -214,4 +214,40 @@ Recorded for transparency; pre-freeze edits do not require amendments.
 
 ## Amendments
 
-(none)
+### Amendment 1 — 2026-07-13 (post-collection, pre-analysis; external review, `PRE_ANALYSIS_CHECKLIST.md`)
+
+Adopted after both collection runs exited and before any margin, pass
+count, or endpoint was computed. No change to collected data, panel
+membership, target/sense sets, reference draws, injection vectors/ratios,
+hypotheses, alpha, the margin definition, or the minimum-panel rule.
+`en_panel.py` remains byte-identical to the freeze (sha256 `70b551ac…`);
+its `analyze()` is superseded, before first execution, by
+`en_analysis.py`:
+
+1. **Median correction (H2).** The frozen code used the upper-middle order
+   statistic; the amended analysis uses the conventional median (even n:
+   mean of the two middle values), identically for the observed statistic
+   and every bootstrap resample.
+2. **tol_miss handling (previously undefined).** Control cells with
+   `match_status = tol_miss` are excluded from matched-dose margins
+   (alongside `saturated`), counted and reported per word and family, and
+   trigger the same word-level flag (>2 affected frames in any control
+   family ⇒ excluded from H1 denominators, reported separately). (In the
+   collected data: zero tol_miss and zero saturated cells, 576/576
+   matched.)
+3. **Completeness guard.** The analysis refuses to run unless the
+   outcome-blind structural validator (`en_validate.py`) passes complete:
+   all 18 frozen words, frames 0–7, all conditions, 200 draws per frame,
+   frozen script sha and freeze-lineage commit stamps, matching-floor and
+   KL-tolerance checks, finite numerics.
+4. **Multi-seed secondary reporting completed as promised:** per-sample
+   token distinct-1/2/3, repetition rate, max run, generated length, EOS
+   rate, and sense-word hit fraction, for LOO@0.15 and every control.
+
+Tests: `en_stats_tests.py` (29 checks). Two-node merge: `en_merge.py`
+(no-clobber, hash-verified; `merge_inventory.json`).
+
+- `en_analysis.py` sha256:
+  `e7489456cf1a6fd4183941bfab22c8a9d507033d28d692924ff68140ece6bc5f`
+- `en_validate.py` sha256:
+  `f01c5435c791ceb85e0068bb3e74c53d3ac0ad9e3c7156c9c5942a480a5f5b75`
