@@ -1,0 +1,126 @@
+{
+ "purpose": "audit trail for the diachrony (E-A..E-L) experiments",
+ "models": {
+  "vintage": {
+   "hf_repo": "talkie-lm/talkie-1930-13b-base",
+   "snapshot": "b7c97680791f7fca4262c3c80b36ff7d666faab0",
+   "checkpoint": {
+    "path": "/home/osoleve/.cache/huggingface/hub/models--talkie-lm--talkie-1930-13b-base/snapshots/b7c97680791f7fca4262c3c80b36ff7d666faab0/final.ckpt",
+    "bytes": 53121272560
+   },
+   "vocab": {
+    "path": "/home/osoleve/.cache/huggingface/hub/models--talkie-lm--talkie-1930-13b-base/snapshots/b7c97680791f7fca4262c3c80b36ff7d666faab0/vocab.txt",
+    "bytes": 4591846,
+    "sha256": "a70621b8624e2c71e5a618ef301141d510519198e664429d5bb49e13578c6c67"
+   },
+   "note": "checkpoint identified by HF snapshot hash + size; not re-hashed (26 GB)"
+  },
+  "web": {
+   "hf_repo": "talkie-lm/talkie-web-13b-base",
+   "snapshot": "1e5b771c9d38d44f54d35e722c5c0d73da418dd8",
+   "checkpoint": {
+    "path": "/home/osoleve/.cache/huggingface/hub/models--talkie-lm--talkie-web-13b-base/snapshots/1e5b771c9d38d44f54d35e722c5c0d73da418dd8/base.ckpt",
+    "bytes": 53121275318
+   },
+   "vocab": {
+    "path": "/home/osoleve/.cache/huggingface/hub/models--talkie-lm--talkie-web-13b-base/snapshots/1e5b771c9d38d44f54d35e722c5c0d73da418dd8/vocab.txt",
+    "bytes": 4798290,
+    "sha256": "2f86a0bf76a48bd269993c04f45f9fe99fde54837dce42b60cbb4d72056aa4a4"
+   },
+   "note": "checkpoint identified by HF snapshot hash + size; not re-hashed (26 GB)"
+  }
+ },
+ "corpus_era_caveat": "Upstream talkie-lm model cards describe the two models as same-architecture 13B runs differing in training corpus era; training configs and exact dataset manifests are not published with the checkpoints, so 'corpus era is the only intervention' is inherited from upstream documentation, not independently verified here.",
+ "lenses": {
+  "dir": "/home/osoleve/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709",
+  "bridge_corpus": {
+   "sha256": "a270a07027e7ee6875ac2392a7a689116f9398deca5f85b3a11926bd67db8693",
+   "count": 233,
+   "seed": 1930,
+   "year_range": [
+    1880,
+    1930
+   ],
+   "dataset_revisions": {
+    "xlr8harder/talkie-yarn-32k-gutenberg-pre1931-265m": "aee5a43e2c32b81b9f0f42fc5fe8fe4b9fa51fcd",
+    "common-pile/pre_1929_books_filtered": "23f9d96dbb1db3324bbc9fbfe1f8299cc799c4d1",
+    "common-pile/library_of_congress_filtered": "56725c7aa1bb320703e22eb5f42903173d5bac3d",
+    "dell-research-harvard/AmericanStories": "77e27fa69c4788dfaad1c9efd8a226d5a32d3e9a",
+    "common-pile/uspto_filtered": "13894c5462467c843163693269d9266ec2c772b4",
+    "common-pile/caselaw_access_project_filtered": "50e1961a5ed8fdddcee64c9e66e1338de8953b63"
+   }
+  },
+  "vintage": {
+   "file": {
+    "path": "/home/osoleve/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709/talkie-1930-13b-base/jacobian_lens.pt",
+    "bytes": 419433889,
+    "sha256": "ab81abad5a7e4b44cb05f8f28eb682ff421c8ae31a81fdfa01de66bb56b21eb9"
+   },
+   "fit_metadata": {
+    "model_name": "talkie-1930-13b-base",
+    "source_layers": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "target_layer": 39,
+    "dim_batch": 64,
+    "max_seq_len": 128,
+    "n_prompts": 233,
+    "prompt_sha256": "a270a07027e7ee6875ac2392a7a689116f9398deca5f85b3a11926bd67db8693",
+    "elapsed_seconds": 5640.318829059601,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch_version": "2.11.0+cu128",
+    "lens_path": "outputs/bridge-talkie-1930/jacobian_lens.pt",
+    "checkpoint_path": "outputs/bridge-talkie-1930/checkpoint.pt"
+   }
+  },
+  "web": {
+   "file": {
+    "path": "/home/osoleve/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709/talkie-web-13b-base/jacobian_lens.pt",
+    "bytes": 419433889,
+    "sha256": "a9afd8ed4110a4eed6a4f5a1c26f881fe34792cfba3dd40fffe743fdacbe894b"
+   },
+   "fit_metadata": {
+    "model_name": "talkie-web-13b-base",
+    "source_layers": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "target_layer": 39,
+    "dim_batch": 64,
+    "max_seq_len": 128,
+    "n_prompts": 233,
+    "prompt_sha256": "a270a07027e7ee6875ac2392a7a689116f9398deca5f85b3a11926bd67db8693",
+    "elapsed_seconds": 5635.7150247097015,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch_version": "2.11.0+cu128",
+    "lens_path": "outputs/bridge-talkie-web/jacobian_lens.pt",
+    "checkpoint_path": "outputs/bridge-talkie-web/checkpoint.pt"
+   }
+  },
+  "published": [
+   "osoleve/talkie-1930-13b-base-jlens-pre1931-bridge",
+   "osoleve/talkie-web-13b-base-jlens-pre1931-bridge"
+  ]
+ },
+ "environment": {
+  "python": "3.13.11",
+  "torch": "2.12.1+cu130",
+  "platform": "Linux-6.17.0-1021-nvidia-aarch64-with-glibc2.39",
+  "device": "NVIDIA DGX Spark (GB10, 128 GB unified)",
+  "venv": "diachrony/.venv via setup_venv.sh"
+ },
+ "git_commit": "c0b3c64d3b9f3d7cd776b3ff110168780a2af855"
+}

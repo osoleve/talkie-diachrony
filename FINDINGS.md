@@ -97,8 +97,11 @@ Axis from 15 crime/violence anchors vs 15 neutral references.
 Per-layer Procrustes R maps vintage dictionary vectors into web steering
 space. Conditions injected into the web model at band layers, final position,
 each decode step, scaled to ratio × current residual norm: `own` (web's own
-vector), `rotated` (R·v_vintage), `residual` (rotated ⊥ own — the pure
-1930-sense component), `random`. Usable band: ratio 0.08–0.15 (KL 0.2–4 nats);
+vector), `rotated` (R·v_vintage), `residual` (rotated ⊥ own — the **orthogonal
+transported residual**, i.e. the donor-specific difference direction; "sense
+component" is the behavioral interpretation earned by F3/F5, not a
+mathematical identity — the vector can also carry transport error and
+model-specific structure), `random`. Usable band: ratio 0.08–0.15 (KL 0.2–4 nats);
 ratio ≥ 0.5 compounds across 8 layers into token-loop degeneracy.
 
 **The 1930 senses transfer causally:**
@@ -145,9 +148,11 @@ leave-words-out Procrustes (F0: no leakage).
   chemicals…". Column-structured matrix (vector-driven, not prompt-driven,
   not generic archaism).
 - **F4 null distribution**: 8 random ⊥-own unit vectors per word at matched
-  ratio — 0 vintage-sense hits in all 32 draws; LOO residual hits in 4/4
-  words (per-word empirical p floored at 0.111 by n=8; jointly ≈ 1.5e-4
-  under independence).
+  *ratio* (not matched effective dose — see E-L) — 0 vintage-sense hits in
+  all 32 draws; LOO residual hits in 4/4 words. Per-word empirical p is
+  floored at 1/9 = 0.111 by n=8; the joint ≈ 1.5e-4 assumes independence
+  across words (shared rotation fit, same frame) and is descriptive, not a
+  confirmatory global p.
 - **F5 model-derived targets** (vintage E-B readout minus web E-B readout,
   no hand-picking): grid passes 2 vs 0 across all controls. Atomic's derived
   cell is degenerate (target = {weight}, already in web baseline readout) —
@@ -177,8 +182,10 @@ talkie-1930-13b-base with its own lens. Targets = web sense sets restricted
 to single tokens in the vintage vocab (unreachable: nuclear, casino(s),
 online, apps, addiction, blackout).
 
-- **12/12 (word × frame) cells nonzero for LOO residual; sham 0, raw 0,
-  rand max 1** (one cell).
+- **12/12 (word × frame) cells nonzero for LOO residual; sham 0 in all 12.**
+  Raw and random controls ran only at frame 0 (raw 0, rand max 1 across
+  those 4 cells) — the full 12-cell comparison is LOO vs sham; raw/random
+  coverage completed in E-L follow-ups.
 - **atomic**: unsteered 1930 continuation is *"theory, and the theory of the
   conservation of energy"*. With the rotated 2026 residual: *"bomb. He had a
   feeling that it was a bomb, and that it was a bomb that would be used in
@@ -198,6 +205,14 @@ online, apps, addiction, blackout).
   corpus; the 1930 model has no future to reconstruct from, and a smaller
   dictionary PR to compose with. The receiver builds the sense from its own
   material or not at all.
+
+**Claim scoping (post-review).** Two evidence tiers, and the write-up keeps
+them distinct: (1) *readout transfer* — the transported residual moves the
+J-lens readout toward the donor-era sense family — holds in all 4 words, both
+directions, across frames; (2) *coherent generation transfer* is strongest
+for forward atomic/grid and reverse atomic, partial-or-repetitive elsewhere
+(gambling/odds readouts move but greedy continuations loop). External review
+of this battery: `EC_TRANSPLANT_REVIEW.md`; matched-dose follow-up: E-L.
 
 ## E-E: Register transplant by residual averaging — NEGATIVE
 (`ee_register.py`, `artifacts/ee_register_20260712/`)
