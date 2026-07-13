@@ -20,13 +20,14 @@ noise floor (E-K: floor tail r = 0.975 vs cross-century 0.078). Drift
 concentrates in the low-variance tail — 61% of drift energy in components
 holding 5.9% of variance — and is **causally injectable**: rotation-mediated
 transplant installs 1930 senses in the web model and vice-versa (E-C), surviving
-a full sham/raw/null/specificity falsification battery.
+a full sham/raw/null/specificity falsification battery plus matched-effective-
+dose (E-L) and matched-reference-set robustness (E-M) controls.
 
 Full narrative, every number, decision rule, and caveat: **[`FINDINGS.md`](FINDINGS.md)**.
 Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.ipynb)**
 (live cells recompute E-A geometry; the rest render from the tracked JSON).
 
-## The experiment arc (E-A → E-K)
+## The experiment arc (E-A → E-M)
 
 | script | what |
 |---|---|
@@ -42,6 +43,8 @@ Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.i
 | `ei_norm_spectrum.py` | spectral conservation (the unifying result) |
 | `ej_whitened_rotation.py` | whitened-rotation estimator control |
 | `ek_noise_floor_fit.py`, `ek_noise_floor_analysis.py` | split-half lens fits → spectral noise floor |
+| `el_matched_dose.py`, `el_invert_controls.py` | matched-effective-dose transplant controls |
+| `em_ref_robustness.py` | matched reference-set robustness for the specificity contrast |
 
 ## Setup
 

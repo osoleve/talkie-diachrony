@@ -14,7 +14,7 @@ run), then score everything in (KL, score) space:
   - scores: novel hand-target readout hits (comparable to E-C) PLUS continuous
     target log-mass (logsumexp of target-token log-probs in the band-layer
     J-lens readout distributions and the next-token distribution), baseline-
-    subtracted in analyze; fluency diagnostics (distinct-2, max token run).
+    subtracted in analyze; token/char-level fluency diagnostics.
 
 Dose matching uses prefill-only forwards (~1 forward per probe); only the
 final matched point gets a full readout+generation episode.
@@ -240,16 +240,36 @@ def run(words, frames) -> None:
     print("wrote matched_results.json")
 
 
-def _fluency(text: str) -> dict:
-    toks = text.split()
-    bigrams = list(zip(toks, toks[1:]))
-    run, best = 1, 1
-    for a, b in bigrams:
+def _fluency(rec: dict) -> dict:
+    """Token/char-level degeneracy diagnostics from stored gen_ids.
+
+    Whitespace-split distinct-2 misses subword loops ('ridridrid') and
+    flatters short outputs (re-review P3), so everything here is computed
+    on token ids, plus a character 4-gram check on the decoded text.
+    """
+    ids, text = rec["gen_ids"], rec["text"]
+    n = len(ids)
+
+    def distinct(k):
+        grams = list(zip(*(ids[i:] for i in range(k))))
+        return round(len(set(grams)) / len(grams), 3) if grams else None
+
+    run, max_run = 1, min(n, 1)
+    for a, b in zip(ids, ids[1:]):
         run = run + 1 if a == b else 1
-        best = max(best, run)
+        max_run = max(max_run, run)
+    char4 = [text[i:i + 4] for i in range(len(text) - 3)]
     return {
-        "distinct2": round(len(set(bigrams)) / max(1, len(bigrams)), 3),
-        "max_run": best,
+        "gen_tokens": n,
+        "hit_eos": n < GEN_TOKENS,
+        "tok_distinct1": distinct(1),
+        "tok_distinct2": distinct(2),
+        "tok_distinct3": distinct(3),
+        "tok_rep_rate": round(
+            sum(t in ids[:i] for i, t in enumerate(ids)) / n, 3) if n else None,
+        "tok_max_run": max_run,
+        "char4_rep": round(
+            1 - len(set(char4)) / len(char4), 3) if char4 else None,
     }
 
 
@@ -291,7 +311,7 @@ def analyze() -> None:
                          - base["next_target_logmass"])
                         - (rec["next_ref_logmass"]
                            - base["next_ref_logmass"]), 3),
-                    **_fluency(rec["text"]),
+                    **_fluency(rec),
                 }
                 if kind == "control":
                     pt["match_status"] = rec["match_status"]

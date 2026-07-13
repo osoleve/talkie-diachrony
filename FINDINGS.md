@@ -231,11 +231,14 @@ the edge of the degeneracy regime.
 
 **Continuous scoring + a new confound caught in smoke:** target log-mass
 (logsumexp over target-token log-probs in the band-layer readouts) rises for
-*controls* at matched dose too (+1.4–1.7) — because a large perturbation
-flattens the readout, mechanically raising the mass of any small set. Fixed
-with a specificity contrast: dspec = Δ(target mass) − Δ(reference mass) over
-a fixed 64-token random word-like reference set. Under dspec, control gains
-flip negative (they boost reference more than target); LOO stays positive.
+*controls* at matched dose too (+1.4–1.7 in the atomic smoke cells; across
+the full run control dmass is heterogeneous, −2.4 to +3.1) — because a large
+perturbation flattens the readout, mechanically raising the mass of any small
+set. Fixed with a specificity contrast: dspec = Δ(target mass) − Δ(reference
+mass) over a fixed 64-token random word-like reference set. Under dspec,
+control gains flip negative on average (they boost reference more than
+target); LOO stays positive on average for atomic/gambling/grid (one grid
+frame is negative) and goes negative for odds.
 
 Per word (LOO@0.15 vs best control at matched KL, 8 frames):
 
@@ -250,22 +253,91 @@ Per word (LOO@0.15 vs best control at matched KL, 8 frames):
   matched KL the LOO advantage is intact on both metrics.
 - **grid** shows why continuous scoring was needed: 7/8 hit-count ties
   resolve to clean 8/8 dspec wins (hits are floor-censored at small counts).
+  Caveat on what those wins mean: grid's absolute target mass barely moves at
+  the main dose (mean dmass +0.03, nonpositive in 5/8 frames; mean dref
+  −1.06), so the 8/8 says LOO *spares the target while suppressing the
+  reference* — a relative-specificity result resting on the single fixed
+  reference set, plus lower-dose target mass and next-token evidence.
 - **odds** retreats: readout hits survive at matched dose (6/8) but the mass
   shift is generic, not target-concentrated (dref +4.6–6.8 nats — the
   residual pushes toward generic word-space, consistent with its high
   rotated↔own cosine ~0.6). Dose-response confirms overdrive: dspec +0.27 at
   ratio 0.05 declining to −1.76 at 0.30 against its tiny natural coupling
-  (target KL 0.09–0.22). Odds' transplant claim is readout-hit-level only.
-- **Fluency at matched KL favors LOO**: distinct-2 0.80/0.85 (atomic/
-  gambling) vs 0.55/0.79 for controls — the transported residual perturbs
-  coherently; dose-matched controls degenerate.
+  (target KL median 0.15, 7/8 frames in 0.09–0.22, one outlier at 0.67).
+  Odds' transplant claim is readout-hit-level only.
+- **Fluency at matched KL favors LOO for atomic/gambling/grid** (token-level
+  distinct-2 0.80/0.79/0.81 vs 0.51/0.74/0.79 for controls; computed from
+  gen_ids, so subword loops count) — the transported residual perturbs
+  coherently while dose-matched controls degenerate. Odds reverses: its LOO
+  generation is the degenerate one (0.57 vs 0.83, max token run 6),
+  consistent with its overdrive story.
 
-Verdict: the dose confound is closed for atomic, gambling, grid — at equal
+Verdict: the dose confound is closed for atomic and gambling — at equal
 output perturbation the transported residual delivers target-specific
-content that no control family reproduces. odds drops to the weakest
-evidence tier. Inverse raw/random control coverage completed in
+content that no control family reproduces. Grid survives matched dose on
+relative specificity and next-token evidence; its reference-set robustness
+is established in E-M (margin +1.20, 95% CI [+0.62, +1.88] over 200 matched
+reference draws), closing the dose confound at the margin level — though the
+binary 8/8 sweep turns out to be draw-sensitive (see E-M). odds drops to
+the weakest evidence tier. Inverse raw/random control coverage completed in
 `el_invert_controls.py`: all 3 frames × 4 words, LOO strict wins 12/12
 (sham/raw 0 everywhere, rand max 1).
+
+## E-M: Reference-set robustness of the specificity contrast (`em_ref_robustness.py`, `artifacts/em_ref_robustness_20260713/`)
+
+Closes the re-review's P1: E-L's dspec used a *single* fixed 64-token
+reference set — leading-space lowercase only (while target ids include bare
+and capitalized forms) and alphabetic-but-not-dictionary-filtered (BPE
+fragments like `manag` in the pool). Since dspec was the decisive metric for
+grid, one mismatched reference could move for nonsemantic reasons.
+
+E-M re-scores the E-L episodes against **K=200 matched reference draws** per
+(word, frame). Injection ratios are pinned from `matched_results.json` (no
+re-bisection) and episodes are prefill-only; per-layer readout log-probs are
+computed once per episode and logsumexp'd over every draw. Matching, per
+target token: hard on form category (bare/space × lower/cap), banded on
+baseline readout log-prob (0.75 nats, widening ×1.5 until ≥30 candidates),
+windowed on BPE rank; pool is dictionary-filtered
+(`/usr/share/dict/american-english`) with stem-augmented family exclusion
+(catches bets~betting through the doubled consonant). A wide variant draws
+4 partners per target (~E-L's 64-token scale). Sets are drawn once per frame
+and shared across conditions, so the decision statistic is a **paired
+per-draw margin**: LOO dspec − best-control dspec at the same draw. Exact
+target and reference ids, matching audits, and the run's git state are
+stored in the artifact.
+
+Per word (LOO@0.15 vs best matched control, 8 frames × 200 draws):
+
+| word | margin mean [95% CI] | all-8-frames win | weakest frame |
+|---|---|---|---|
+| atomic | **+1.70 [+1.11, +2.24]** | 86% of draws | 0.94 |
+| gambling | **+1.37 [+0.85, +1.91]** | 61% | 0.81 |
+| grid | **+1.20 [+0.62, +1.88]** | 41% | 0.67 |
+| odds | +0.68 [−0.24, +1.64] | 2% | 0.34 |
+
+- **atomic/gambling**: the robustness check the re-review predicted — both
+  margins stay decisively positive under matched references.
+- **grid**: the *margin* is reference-robust (CI excludes zero; wide-variant
+  per-frame wins 0.86–1.00), but the E-L "8/8 sweep" was partly a draw
+  artifact — only 41% of matched draws reproduce it, with frame 4 winning in
+  just 67%. The right claim is magnitude, not sweep.
+- **odds**: confirmed weakest tier — CI spans zero, all-8 in 2% of draws.
+- **New nuance**: gambling's *next-token* specificity is not
+  reference-robust (per-frame next-token win fractions 0.17–0.70); its case
+  rests on readout dspec and hits, not dnext_spec. Atomic and grid keep
+  strong next-token wins (0.71–1.00).
+
+Matching-audit caveat, disclosed in the artifact: the in-prompt target token
+(e.g. ` grid` inside its own frame) has extreme baseline log-prob, so its
+slot bottoms out at 2–9 candidates even at the widest band (8.5 nats) for
+grid and some odds frames. Pairing means this inflates margin variance
+rather than biasing it, but grid's per-slot matching is loose for that
+token.
+
+Verdict: the reference-set confound is closed. Grid's dose-confound closure
+upgrades from provisional to margin-level; odds stays down. The
+preregistered held-out word panel remains the main confirmatory step and
+should inherit E-M's matched-reference scoring rather than a fixed set.
 
 ## E-E: Register transplant by residual averaging — NEGATIVE
 (`ee_register.py`, `artifacts/ee_register_20260712/`)

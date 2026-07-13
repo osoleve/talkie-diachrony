@@ -122,5 +122,55 @@
   "device": "NVIDIA DGX Spark (GB10, 128 GB unified)",
   "venv": "diachrony/.venv via setup_venv.sh"
  },
- "git_commit": "c0b3c64d3b9f3d7cd776b3ff110168780a2af855"
+ "experiments": {
+  "el_matched_dose": {
+   "experiment_code_commit": "adb544f4886643a9c76d8ac5bed56efb1f39c5a0",
+   "code_commit_basis": "el_matched_dose.py and el_invert_controls.py were introduced in adb544f and unchanged through the results commit 36453b5 (empty diff), so the run used adb544f-identical code",
+   "worktree_dirty_at_run": "not recorded at run time; unrecoverable. Runs from em_ref_robustness.py onward stamp git state into their artifacts.",
+   "artifacts": {
+    "matched_results.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/el_matched_20260713/matched_results.json",
+     "bytes": 1388565,
+     "sha256": "fbdd36928909f5ab14fe80b8d835138206f76b546c4ee9a13d1f41ddff28cfd0",
+     "code_commit": "adb544f"
+    },
+    "invert_controls_fill.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/el_matched_20260713/invert_controls_fill.json",
+     "bytes": 95738,
+     "sha256": "927f099190c682f4cb2ba4966029ebfedf2ec54945bbd6fff031dd500f5d9d8e",
+     "code_commit": "adb544f"
+    },
+    "invert_controls_analysis.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/el_matched_20260713/invert_controls_analysis.json",
+     "bytes": 1380,
+     "sha256": "01349d2dd5bcc9ef2c4d8e92653bf66807773f8cc8d6f4cbaeaa57981574708a",
+     "code_commit": "adb544f"
+    },
+    "matched_analysis.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/el_matched_20260713/matched_analysis.json",
+     "bytes": 131979,
+     "sha256": "06e0cb3547fec5a2c508316f9b4bee0041419c1ae877757fa1091e88f8680433",
+     "code_commit": "post-adb544f (fluency-upgrade commit)"
+    }
+   }
+  },
+  "em_ref_robustness": {
+   "experiment_code_commit": "run from a dirty worktree at bb292a5 (git state stamped inside ref_robustness.json); em_ref_robustness.py is committed in the same commit as the artifacts",
+   "artifacts": {
+    "ref_robustness.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/em_ref_robustness_20260713/ref_robustness.json",
+     "bytes": 12040325,
+     "sha256": "1866bd1ef9202917cc26cfadd89676406347e98f9d6d7e637550ff69c58f13c8"
+    },
+    "ref_robustness_analysis.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/em_ref_robustness_20260713/ref_robustness_analysis.json",
+     "bytes": 9005,
+     "sha256": "e58710c1208770c845e05e706137d01e66c3cb843357cc0319e08f418bbfa68d"
+    }
+   }
+  }
+ },
+ "manifest_generated_at_commit": "bb292a57da34c2453e803d22683fa255f3ff5166",
+ "manifest_worktree_dirty": true,
+ "results_commit_note": "the commit containing an artifact is identifiable from git history (git log --follow on the artifact path); the manifest does not attempt to self-reference its containing commit"
 }

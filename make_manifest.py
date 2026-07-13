@@ -3,7 +3,8 @@
 Records everything needed to audit "corpus era is the only intervention":
 model repos + HF snapshot hashes, checkpoint file identities, lens artifact
 sha256s + fit metadata, bridge-corpus hash + dataset revisions, environment
-versions, and the git commit. Writes manifest.json (tracked).
+versions, per-experiment code commits + artifact sha256s (re-review P2), and
+the manifest-generation commit. Writes manifest.json (tracked).
 
 Model checkpoints (26 GB) are identified by HF snapshot hash + file size
 rather than re-hashed; lens .pt files (400 MB) get full sha256.
@@ -24,6 +25,22 @@ sys.path.insert(0, str(BASE))
 from ea_dictionary_geometry import LENS_DIR, VINTAGE_SNAP, WEB_SNAP  # noqa: E402
 
 OUT = BASE / "diachrony/manifest.json"
+
+# Experiment run provenance (re-review P2). code_commit is the commit whose
+# code produced the artifact — established from git history (code files
+# unchanged between commit and run) — NOT the commit containing the artifact.
+# Dirty-worktree state was not recorded at the original E-L run; runs from
+# em_ref_robustness.py onward stamp git state into their own artifacts.
+EL_DIR = BASE / "diachrony/artifacts/el_matched_20260713"
+EL_RUNS = {
+    "matched_results.json": "adb544f",
+    "invert_controls_fill.json": "adb544f",
+    "invert_controls_analysis.json": "adb544f",
+    # regenerated post-review by analyze() with token-level fluency metrics
+    "matched_analysis.json": "post-adb544f (fluency-upgrade commit)",
+}
+EM_DIR = BASE / "diachrony/artifacts/em_ref_robustness_20260713"
+EM_ARTIFACTS = ("ref_robustness.json", "ref_robustness_analysis.json")
 
 
 def sha256(path: Path) -> str:
@@ -60,11 +77,14 @@ def lens_entry(name: str) -> dict:
     }
 
 
+def git_out(*args: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(BASE / "diachrony"), *args],
+        capture_output=True, text=True).stdout.strip()
+
+
 def main() -> None:
     bridge_meta = json.loads((LENS_DIR / "prompts.json").read_text())
-    git = subprocess.run(
-        ["git", "-C", str(BASE / "diachrony"), "rev-parse", "HEAD"],
-        capture_output=True, text=True).stdout.strip()
     manifest = {
         "purpose": "audit trail for the diachrony (E-A..E-L) experiments",
         "models": {
@@ -103,7 +123,44 @@ def main() -> None:
             "device": "NVIDIA DGX Spark (GB10, 128 GB unified)",
             "venv": "diachrony/.venv via setup_venv.sh",
         },
-        "git_commit": git,
+        "experiments": {
+            "el_matched_dose": {
+                "experiment_code_commit": git_out(
+                    "rev-parse", "adb544f"),
+                "code_commit_basis": (
+                    "el_matched_dose.py and el_invert_controls.py were "
+                    "introduced in adb544f and unchanged through the results "
+                    "commit 36453b5 (empty diff), so the run used "
+                    "adb544f-identical code"),
+                "worktree_dirty_at_run": (
+                    "not recorded at run time; unrecoverable. Runs from "
+                    "em_ref_robustness.py onward stamp git state into their "
+                    "artifacts."),
+                "artifacts": {
+                    name: {**file_id(EL_DIR / name),
+                           "sha256": sha256(EL_DIR / name),
+                           "code_commit": commit}
+                    for name, commit in EL_RUNS.items()
+                },
+            },
+            "em_ref_robustness": {
+                "experiment_code_commit": (
+                    "run from a dirty worktree at bb292a5 (git state stamped "
+                    "inside ref_robustness.json); em_ref_robustness.py is "
+                    "committed in the same commit as the artifacts"),
+                "artifacts": {
+                    name: {**file_id(EM_DIR / name),
+                           "sha256": sha256(EM_DIR / name)}
+                    for name in EM_ARTIFACTS
+                },
+            },
+        },
+        "manifest_generated_at_commit": git_out("rev-parse", "HEAD"),
+        "manifest_worktree_dirty": bool(git_out("status", "--porcelain")),
+        "results_commit_note": (
+            "the commit containing an artifact is identifiable from git "
+            "history (git log --follow on the artifact path); the manifest "
+            "does not attempt to self-reference its containing commit"),
     }
     OUT.write_text(json.dumps(manifest, indent=1))
     print(f"wrote {OUT}")
