@@ -1,0 +1,1932 @@
+{
+  "experiment": "E-R complementary corpus mixtures",
+  "split_seed": 1930,
+  "sources": {
+    "bridge": {
+      "path": "artifacts/talkie_jlens_pre1931_bridge_20260709/prompts.json",
+      "file_sha256": "d21ed188ae0290ba40443eeba77cd7e2c236685d52c4770d3147a5eaaffa68a9",
+      "declared_sha256": "a270a07027e7ee6875ac2392a7a689116f9398deca5f85b3a11926bd67db8693",
+      "count": 233,
+      "ordered_text_sha256": "a270a07027e7ee6875ac2392a7a689116f9398deca5f85b3a11926bd67db8693"
+    },
+    "wikitext_foil": {
+      "path": "artifacts/talkie_jlens_20260709/prompts.json",
+      "file_sha256": "b191f2560fe2e05c94a3e49f9049fae53f10a8edc7712082dc0045aef5b8600a",
+      "declared_sha256": "5fcf2951bb5613e41a1a758f884cd0eb3d273d8e55a4fcf370e89ca5a22fd9ba",
+      "count": 233,
+      "ordered_text_sha256": "5fcf2951bb5613e41a1a758f884cd0eb3d273d8e55a4fcf370e89ca5a22fd9ba"
+    }
+  },
+  "mixtures": {
+    "mix_a": {
+      "count": 233,
+      "source_counts": {
+        "bridge": 116,
+        "wikitext_foil": 117
+      },
+      "ordered_text_sha256": "b489abc295ea680117f576478c7ee94741b4d5b9b68fa9736738a792837870f0",
+      "entries": [
+        {
+          "source": "bridge",
+          "index": 117
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 197
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 199
+        },
+        {
+          "source": "bridge",
+          "index": 6
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 36
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 52
+        },
+        {
+          "source": "bridge",
+          "index": 123
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 191
+        },
+        {
+          "source": "bridge",
+          "index": 141
+        },
+        {
+          "source": "bridge",
+          "index": 219
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 11
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 150
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 121
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 103
+        },
+        {
+          "source": "bridge",
+          "index": 28
+        },
+        {
+          "source": "bridge",
+          "index": 101
+        },
+        {
+          "source": "bridge",
+          "index": 23
+        },
+        {
+          "source": "bridge",
+          "index": 20
+        },
+        {
+          "source": "bridge",
+          "index": 89
+        },
+        {
+          "source": "bridge",
+          "index": 169
+        },
+        {
+          "source": "bridge",
+          "index": 17
+        },
+        {
+          "source": "bridge",
+          "index": 97
+        },
+        {
+          "source": "bridge",
+          "index": 131
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 58
+        },
+        {
+          "source": "bridge",
+          "index": 121
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 158
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 168
+        },
+        {
+          "source": "bridge",
+          "index": 56
+        },
+        {
+          "source": "bridge",
+          "index": 160
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 21
+        },
+        {
+          "source": "bridge",
+          "index": 223
+        },
+        {
+          "source": "bridge",
+          "index": 134
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 69
+        },
+        {
+          "source": "bridge",
+          "index": 184
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 84
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 122
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 108
+        },
+        {
+          "source": "bridge",
+          "index": 152
+        },
+        {
+          "source": "bridge",
+          "index": 225
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 232
+        },
+        {
+          "source": "bridge",
+          "index": 178
+        },
+        {
+          "source": "bridge",
+          "index": 62
+        },
+        {
+          "source": "bridge",
+          "index": 232
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 86
+        },
+        {
+          "source": "bridge",
+          "index": 69
+        },
+        {
+          "source": "bridge",
+          "index": 16
+        },
+        {
+          "source": "bridge",
+          "index": 211
+        },
+        {
+          "source": "bridge",
+          "index": 215
+        },
+        {
+          "source": "bridge",
+          "index": 189
+        },
+        {
+          "source": "bridge",
+          "index": 22
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 160
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 173
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 184
+        },
+        {
+          "source": "bridge",
+          "index": 8
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 165
+        },
+        {
+          "source": "bridge",
+          "index": 201
+        },
+        {
+          "source": "bridge",
+          "index": 143
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 208
+        },
+        {
+          "source": "bridge",
+          "index": 15
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 104
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 22
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 136
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 92
+        },
+        {
+          "source": "bridge",
+          "index": 192
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 59
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 129
+        },
+        {
+          "source": "bridge",
+          "index": 68
+        },
+        {
+          "source": "bridge",
+          "index": 153
+        },
+        {
+          "source": "bridge",
+          "index": 212
+        },
+        {
+          "source": "bridge",
+          "index": 185
+        },
+        {
+          "source": "bridge",
+          "index": 116
+        },
+        {
+          "source": "bridge",
+          "index": 138
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 172
+        },
+        {
+          "source": "bridge",
+          "index": 61
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 91
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 102
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 74
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 30
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 114
+        },
+        {
+          "source": "bridge",
+          "index": 224
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 178
+        },
+        {
+          "source": "bridge",
+          "index": 78
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 13
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 166
+        },
+        {
+          "source": "bridge",
+          "index": 187
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 70
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 15
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 73
+        },
+        {
+          "source": "bridge",
+          "index": 173
+        },
+        {
+          "source": "bridge",
+          "index": 106
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 57
+        },
+        {
+          "source": "bridge",
+          "index": 82
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 209
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 100
+        },
+        {
+          "source": "bridge",
+          "index": 90
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 113
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 0
+        },
+        {
+          "source": "bridge",
+          "index": 177
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 54
+        },
+        {
+          "source": "bridge",
+          "index": 148
+        },
+        {
+          "source": "bridge",
+          "index": 37
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 107
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 5
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 66
+        },
+        {
+          "source": "bridge",
+          "index": 13
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 7
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 123
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 167
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 16
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 161
+        },
+        {
+          "source": "bridge",
+          "index": 51
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 227
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 51
+        },
+        {
+          "source": "bridge",
+          "index": 149
+        },
+        {
+          "source": "bridge",
+          "index": 88
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 157
+        },
+        {
+          "source": "bridge",
+          "index": 45
+        },
+        {
+          "source": "bridge",
+          "index": 104
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 85
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 63
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 151
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 126
+        },
+        {
+          "source": "bridge",
+          "index": 113
+        },
+        {
+          "source": "bridge",
+          "index": 18
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 62
+        },
+        {
+          "source": "bridge",
+          "index": 140
+        },
+        {
+          "source": "bridge",
+          "index": 203
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 1
+        },
+        {
+          "source": "bridge",
+          "index": 41
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 19
+        },
+        {
+          "source": "bridge",
+          "index": 230
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 8
+        },
+        {
+          "source": "bridge",
+          "index": 207
+        },
+        {
+          "source": "bridge",
+          "index": 19
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 35
+        },
+        {
+          "source": "bridge",
+          "index": 144
+        },
+        {
+          "source": "bridge",
+          "index": 14
+        },
+        {
+          "source": "bridge",
+          "index": 65
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 56
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 50
+        },
+        {
+          "source": "bridge",
+          "index": 127
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 218
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 211
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 116
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 31
+        },
+        {
+          "source": "bridge",
+          "index": 142
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 229
+        },
+        {
+          "source": "bridge",
+          "index": 130
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 156
+        },
+        {
+          "source": "bridge",
+          "index": 85
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 40
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 138
+        },
+        {
+          "source": "bridge",
+          "index": 31
+        },
+        {
+          "source": "bridge",
+          "index": 179
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 133
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 29
+        },
+        {
+          "source": "bridge",
+          "index": 165
+        },
+        {
+          "source": "bridge",
+          "index": 103
+        },
+        {
+          "source": "bridge",
+          "index": 86
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 219
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 194
+        },
+        {
+          "source": "bridge",
+          "index": 190
+        },
+        {
+          "source": "bridge",
+          "index": 193
+        },
+        {
+          "source": "bridge",
+          "index": 57
+        },
+        {
+          "source": "bridge",
+          "index": 11
+        },
+        {
+          "source": "bridge",
+          "index": 147
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 175
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 169
+        },
+        {
+          "source": "bridge",
+          "index": 210
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 65
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 210
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 226
+        },
+        {
+          "source": "bridge",
+          "index": 208
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 55
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 61
+        },
+        {
+          "source": "bridge",
+          "index": 151
+        },
+        {
+          "source": "bridge",
+          "index": 102
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 25
+        },
+        {
+          "source": "bridge",
+          "index": 209
+        },
+        {
+          "source": "bridge",
+          "index": 70
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 20
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 119
+        },
+        {
+          "source": "bridge",
+          "index": 164
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 101
+        },
+        {
+          "source": "bridge",
+          "index": 217
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 131
+        },
+        {
+          "source": "bridge",
+          "index": 176
+        },
+        {
+          "source": "bridge",
+          "index": 32
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 115
+        },
+        {
+          "source": "bridge",
+          "index": 33
+        },
+        {
+          "source": "bridge",
+          "index": 9
+        },
+        {
+          "source": "bridge",
+          "index": 96
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 214
+        },
+        {
+          "source": "bridge",
+          "index": 66
+        },
+        {
+          "source": "bridge",
+          "index": 214
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 72
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 143
+        },
+        {
+          "source": "bridge",
+          "index": 115
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 162
+        },
+        {
+          "source": "bridge",
+          "index": 183
+        },
+        {
+          "source": "bridge",
+          "index": 29
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 81
+        },
+        {
+          "source": "bridge",
+          "index": 50
+        },
+        {
+          "source": "bridge",
+          "index": 55
+        },
+        {
+          "source": "bridge",
+          "index": 49
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 222
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 181
+        },
+        {
+          "source": "bridge",
+          "index": 108
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 190
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 42
+        },
+        {
+          "source": "bridge",
+          "index": 5
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 144
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 135
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 46
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 64
+        },
+        {
+          "source": "bridge",
+          "index": 200
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 71
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 189
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 212
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 60
+        },
+        {
+          "source": "bridge",
+          "index": 54
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 192
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 89
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 43
+        },
+        {
+          "source": "bridge",
+          "index": 79
+        },
+        {
+          "source": "bridge",
+          "index": 12
+        },
+        {
+          "source": "bridge",
+          "index": 77
+        },
+        {
+          "source": "bridge",
+          "index": 204
+        },
+        {
+          "source": "bridge",
+          "index": 197
+        },
+        {
+          "source": "bridge",
+          "index": 109
+        },
+        {
+          "source": "bridge",
+          "index": 80
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 88
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 37
+        }
+      ]
+    },
+    "mix_b": {
+      "count": 233,
+      "source_counts": {
+        "bridge": 117,
+        "wikitext_foil": 116
+      },
+      "ordered_text_sha256": "e07b3d5be67115ac062d6a65c03cdc4a160288f7d92bcf13d753db622a5dd43f",
+      "entries": [
+        {
+          "source": "bridge",
+          "index": 46
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 33
+        },
+        {
+          "source": "bridge",
+          "index": 156
+        },
+        {
+          "source": "bridge",
+          "index": 26
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 207
+        },
+        {
+          "source": "bridge",
+          "index": 36
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 53
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 99
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 41
+        },
+        {
+          "source": "bridge",
+          "index": 181
+        },
+        {
+          "source": "bridge",
+          "index": 122
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 187
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 141
+        },
+        {
+          "source": "bridge",
+          "index": 73
+        },
+        {
+          "source": "bridge",
+          "index": 114
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 124
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 134
+        },
+        {
+          "source": "bridge",
+          "index": 21
+        },
+        {
+          "source": "bridge",
+          "index": 128
+        },
+        {
+          "source": "bridge",
+          "index": 64
+        },
+        {
+          "source": "bridge",
+          "index": 159
+        },
+        {
+          "source": "bridge",
+          "index": 24
+        },
+        {
+          "source": "bridge",
+          "index": 162
+        },
+        {
+          "source": "bridge",
+          "index": 222
+        },
+        {
+          "source": "bridge",
+          "index": 59
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 148
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 28
+        },
+        {
+          "source": "bridge",
+          "index": 4
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 127
+        },
+        {
+          "source": "bridge",
+          "index": 105
+        },
+        {
+          "source": "bridge",
+          "index": 30
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 17
+        },
+        {
+          "source": "bridge",
+          "index": 226
+        },
+        {
+          "source": "bridge",
+          "index": 146
+        },
+        {
+          "source": "bridge",
+          "index": 47
+        },
+        {
+          "source": "bridge",
+          "index": 227
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 87
+        },
+        {
+          "source": "bridge",
+          "index": 229
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 79
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 183
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 94
+        },
+        {
+          "source": "bridge",
+          "index": 133
+        },
+        {
+          "source": "bridge",
+          "index": 216
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 96
+        },
+        {
+          "source": "bridge",
+          "index": 2
+        },
+        {
+          "source": "bridge",
+          "index": 84
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 132
+        },
+        {
+          "source": "bridge",
+          "index": 112
+        },
+        {
+          "source": "bridge",
+          "index": 120
+        },
+        {
+          "source": "bridge",
+          "index": 180
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 179
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 140
+        },
+        {
+          "source": "bridge",
+          "index": 25
+        },
+        {
+          "source": "bridge",
+          "index": 52
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 32
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 82
+        },
+        {
+          "source": "bridge",
+          "index": 186
+        },
+        {
+          "source": "bridge",
+          "index": 48
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 228
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 75
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 95
+        },
+        {
+          "source": "bridge",
+          "index": 35
+        },
+        {
+          "source": "bridge",
+          "index": 0
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 186
+        },
+        {
+          "source": "bridge",
+          "index": 155
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 137
+        },
+        {
+          "source": "bridge",
+          "index": 166
+        },
+        {
+          "source": "bridge",
+          "index": 40
+        },
+        {
+          "source": "bridge",
+          "index": 135
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 2
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 118
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 68
+        },
+        {
+          "source": "bridge",
+          "index": 91
+        },
+        {
+          "source": "bridge",
+          "index": 174
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 205
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 213
+        },
+        {
+          "source": "bridge",
+          "index": 107
+        },
+        {
+          "source": "bridge",
+          "index": 221
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 3
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 4
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 215
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 185
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 188
+        },
+        {
+          "source": "bridge",
+          "index": 220
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 34
+        },
+        {
+          "source": "bridge",
+          "index": 139
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 44
+        },
+        {
+          "source": "bridge",
+          "index": 58
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 90
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 149
+        },
+        {
+          "source": "bridge",
+          "index": 170
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 125
+        },
+        {
+          "source": "bridge",
+          "index": 182
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 159
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 176
+        },
+        {
+          "source": "bridge",
+          "index": 93
+        },
+        {
+          "source": "bridge",
+          "index": 191
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 225
+        },
+        {
+          "source": "bridge",
+          "index": 125
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 39
+        },
+        {
+          "source": "bridge",
+          "index": 126
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 45
+        },
+        {
+          "source": "bridge",
+          "index": 161
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 216
+        },
+        {
+          "source": "bridge",
+          "index": 43
+        },
+        {
+          "source": "bridge",
+          "index": 94
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 145
+        },
+        {
+          "source": "bridge",
+          "index": 44
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 38
+        },
+        {
+          "source": "bridge",
+          "index": 154
+        },
+        {
+          "source": "bridge",
+          "index": 137
+        },
+        {
+          "source": "bridge",
+          "index": 98
+        },
+        {
+          "source": "bridge",
+          "index": 87
+        },
+        {
+          "source": "bridge",
+          "index": 132
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 202
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 193
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 27
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 142
+        },
+        {
+          "source": "bridge",
+          "index": 119
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 223
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 23
+        },
+        {
+          "source": "bridge",
+          "index": 167
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 109
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 106
+        },
+        {
+          "source": "bridge",
+          "index": 1
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 198
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 120
+        },
+        {
+          "source": "bridge",
+          "index": 74
+        },
+        {
+          "source": "bridge",
+          "index": 196
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 128
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 97
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 200
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 153
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 78
+        },
+        {
+          "source": "bridge",
+          "index": 145
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 83
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 196
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 47
+        },
+        {
+          "source": "bridge",
+          "index": 63
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 182
+        },
+        {
+          "source": "bridge",
+          "index": 172
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 170
+        },
+        {
+          "source": "bridge",
+          "index": 95
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 230
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 117
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 18
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 203
+        },
+        {
+          "source": "bridge",
+          "index": 228
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 9
+        },
+        {
+          "source": "bridge",
+          "index": 218
+        },
+        {
+          "source": "bridge",
+          "index": 110
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 139
+        },
+        {
+          "source": "bridge",
+          "index": 198
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 217
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 163
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 146
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 49
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 105
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 77
+        },
+        {
+          "source": "bridge",
+          "index": 7
+        },
+        {
+          "source": "bridge",
+          "index": 195
+        },
+        {
+          "source": "bridge",
+          "index": 157
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 112
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 154
+        },
+        {
+          "source": "bridge",
+          "index": 71
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 180
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 12
+        },
+        {
+          "source": "bridge",
+          "index": 99
+        },
+        {
+          "source": "bridge",
+          "index": 163
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 206
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 177
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 231
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 221
+        },
+        {
+          "source": "bridge",
+          "index": 34
+        },
+        {
+          "source": "bridge",
+          "index": 27
+        },
+        {
+          "source": "bridge",
+          "index": 53
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 130
+        },
+        {
+          "source": "bridge",
+          "index": 42
+        },
+        {
+          "source": "bridge",
+          "index": 75
+        },
+        {
+          "source": "bridge",
+          "index": 168
+        },
+        {
+          "source": "bridge",
+          "index": 136
+        },
+        {
+          "source": "bridge",
+          "index": 188
+        },
+        {
+          "source": "bridge",
+          "index": 202
+        },
+        {
+          "source": "bridge",
+          "index": 199
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 98
+        },
+        {
+          "source": "bridge",
+          "index": 171
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 80
+        },
+        {
+          "source": "bridge",
+          "index": 39
+        },
+        {
+          "source": "bridge",
+          "index": 83
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 204
+        },
+        {
+          "source": "bridge",
+          "index": 124
+        },
+        {
+          "source": "bridge",
+          "index": 150
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 24
+        },
+        {
+          "source": "bridge",
+          "index": 205
+        },
+        {
+          "source": "bridge",
+          "index": 92
+        },
+        {
+          "source": "bridge",
+          "index": 158
+        },
+        {
+          "source": "bridge",
+          "index": 38
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 6
+        },
+        {
+          "source": "bridge",
+          "index": 67
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 220
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 152
+        },
+        {
+          "source": "bridge",
+          "index": 118
+        },
+        {
+          "source": "bridge",
+          "index": 129
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 164
+        },
+        {
+          "source": "bridge",
+          "index": 81
+        },
+        {
+          "source": "bridge",
+          "index": 111
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 93
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 174
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 26
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 201
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 171
+        },
+        {
+          "source": "bridge",
+          "index": 231
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 14
+        },
+        {
+          "source": "bridge",
+          "index": 72
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 48
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 111
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 110
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 195
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 10
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 67
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 147
+        },
+        {
+          "source": "bridge",
+          "index": 194
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 76
+        },
+        {
+          "source": "bridge",
+          "index": 206
+        },
+        {
+          "source": "bridge",
+          "index": 60
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 224
+        },
+        {
+          "source": "bridge",
+          "index": 76
+        },
+        {
+          "source": "bridge",
+          "index": 213
+        },
+        {
+          "source": "bridge",
+          "index": 10
+        },
+        {
+          "source": "bridge",
+          "index": 100
+        },
+        {
+          "source": "bridge",
+          "index": 175
+        },
+        {
+          "source": "bridge",
+          "index": 3
+        },
+        {
+          "source": "wikitext_foil",
+          "index": 155
+        }
+      ]
+    }
+  },
+  "checks": {
+    "mix_counts": {
+      "mix_a": 233,
+      "mix_b": 233
+    },
+    "mixture_overlap_count": 0,
+    "mixture_union_count": 466,
+    "endpoint_exact_text_overlap_count": 0,
+    "all_source_indices_used_once": true
+  },
+  "fit_config": {
+    "source_layers": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "target_layer": 39,
+    "dim_batch": 64,
+    "max_seq_len": 128,
+    "checkpoint_every": 8
+  }
+}

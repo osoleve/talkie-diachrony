@@ -1,5 +1,6 @@
 # venv (rebuild via setup_venv.sh)
 .venv/
+.venv-cloud/
 __pycache__/
 *.pyc
 
