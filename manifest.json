@@ -1,5 +1,5 @@
 {
- "purpose": "audit trail for the diachrony (E-A..E-L) experiments",
+ "purpose": "audit trail for the diachrony (E-A..E-Q) experiments",
  "models": {
   "vintage": {
    "hf_repo": "talkie-lm/talkie-1930-13b-base",
@@ -470,9 +470,20 @@
      "sha256": "a2a0fbdf19b60918169df01ca5117d2b125942ae26959d5b916e09c214e886b3"
     }
    }
+  },
+  "eq_transform_foil": {
+   "status": "EXPLORATORY transform-family comparison: clean bridge vs known-contaminated WikiText foil; corpus-robust, approximately rotational with replicated contraction and anisotropic remainder",
+   "note": "artifact embeds clean run commit, dirty flag, script sha256, all four lens sha256s, shared split, held-out family metrics, transfer, and stability controls",
+   "artifacts": {
+    "transform_foil.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/eq_transform_foil_20260715/transform_foil.json",
+     "bytes": 36017,
+     "sha256": "22e3d07993a811748713854fe77b9cad2bbb182e4d8ab967e069ae4f5ef825de"
+    }
+   }
   }
  },
- "manifest_generated_at_commit": "b5680512a30c851ab337d9abd06a112a84ffeebd",
- "manifest_worktree_dirty": true,
+ "manifest_generated_at_commit": "69ce8b007eb424b5f5dd2f0e7a2ad3f548512d5c",
+ "manifest_worktree_dirty": false,
  "results_commit_note": "the commit containing an artifact is identifiable from git history (git log --follow on the artifact path); the manifest does not attempt to self-reference its containing commit"
 }
