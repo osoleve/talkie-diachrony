@@ -1,0 +1,13 @@
+[Unit]
+Description=Diachrony shared lab notebook
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/osoleve/mechinterp-play/diachrony/lab
+ExecStart=/usr/bin/python3 -m http.server 8791 --bind 0.0.0.0 --directory /home/osoleve/mechinterp-play/diachrony/lab
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

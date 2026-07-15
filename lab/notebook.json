@@ -1,0 +1,37 @@
+{
+  "status": "Materials ready",
+  "updated": "2026-07-15 15:30 ET",
+  "question": "Does the vintage-to-web transform belong to the models, or to the corpus used to observe them?",
+  "current": "The shared notebook is live. The recovered foil is moving beside the clean pair so both views can enter one outcome-blind comparison.",
+  "entries": [
+    {
+      "time": "15:28 ET",
+      "kind": "decision",
+      "title": "Treat the contaminated lenses as a foil",
+      "body": "The clean bridge and modern WikiText fits give us two views of the same model pair. If they imply the same map, the rotation looks model-level; if they disagree, the fitting corpus is part of the finding."
+    },
+    {
+      "time": "15:20 ET",
+      "kind": "observation",
+      "title": "Both lens pairs survived",
+      "body": "The complete 1930 and web lenses exist for both corpora, and their recorded identities match. We can make the comparison without refitting anything.",
+      "metrics": [
+        "2 model versions",
+        "2 fitting corpora",
+        "8 late layers"
+      ]
+    },
+    {
+      "time": "15:15 ET",
+      "kind": "question",
+      "title": "Rotation, stretch, or something less tidy?",
+      "body": "We will let held-out words decide whether an orthogonal map is enough, whether a global scale helps, or whether meaningful anisotropic deformation remains."
+    },
+    {
+      "time": "15:10 ET",
+      "kind": "caveat",
+      "title": "A matrix norm can overstate disagreement",
+      "body": "The low-variance tail does not constrain a rotation very strongly. The primary comparison will therefore ask how differently the maps act on held-out word geometry, with raw transform distance kept as a secondary view."
+    }
+  ]
+}
