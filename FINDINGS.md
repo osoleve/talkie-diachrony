@@ -851,6 +851,45 @@ map is high-capacity and this is an exploratory family screen. The natural
 next test is to localize the non-rotational gain in the E-I eigen-spectrum:
 conserved head, drifting tail, or both.
 
+## E-R: Exact corpus midpoint path (`er_midpoint_path.py`, `artifacts/er_midpoint_path_20260715/`) — EXPLORATORY
+
+Does a 50/50 bridge/WikiText lens induce a version transform halfway between
+the endpoint transforms? This question has an exact first stage: `jlens.fit`
+is a per-prompt arithmetic mean, and both endpoint lenses use 233 prompts with
+matching settings, so `J_mid = (J_bridge + J_foil)/2` is exactly the lens over
+all 466 prompts. Raw `U·J` dictionaries inherit that midpoint algebraically.
+E-R then applies the nonlinear steps—row normalization and a fresh Procrustes
+fit on the E-Q split—and locates the resulting transform between the endpoint
+maps by its action on fixed held-out probe dictionaries. Coordinate `t=0` is
+bridge, `t=1` is foil; off-path residual is reported separately.
+
+- **The transform lands halfway at every layer.** The pooled held-out action
+  coordinate is **0.515, 0.514, 0.513, 0.509, 0.509, 0.508, 0.506, 0.508**
+  from L27→L34. The full band lies in **[0.506, 0.515]** without any fitted
+  interpolation parameter.
+- **The nonlinear bend is small and decreases monotonically with depth.**
+  Off-path action residual falls **13.8% → 12.9% → 12.4% → 10.8% → 9.9%
+  → 9.3% → 8.6% → 7.9%** of the bridge-to-foil endpoint gap. This mirrors
+  E-Q's monotone convergence between independently estimated corpus maps.
+- **The rotation-manifold midpoint is closer still.** The fitted midpoint map
+  and the polar factor of `(R_bridge + R_foil)` have held-out action cosine
+  **0.99885–0.99993** across all probe corpora/layers; relative action
+  disagreement ranges **1.2–4.8%** and tightens with depth.
+- **Normalization contributes only mild curvature before the transform fit.**
+  The normalized vintage dictionary has `t=0.530→0.510`, the web dictionary
+  `t=0.498→0.500`, with off-path residual 2.5–4.8%. Raw midpoint error is
+  ~1.7e−6 relative (floating accumulation only). The midpoint map's own
+  held-out paired cosine also interpolates the endpoint scores at every layer.
+
+**Interpretation:** corpus interpolation in lens space induces an almost
+geodesic interpolation of the model-to-model transform. The result is
+deterministic conditional on the two fitted endpoints; it does not yet say
+whether the 8–14% bend exceeds prompt-sampling noise. E-R therefore freezes
+two complementary 233-prompt mixtures (116/117 and 117/116 bridge/foil,
+disjoint and exhaustive) for four matched cloud fits. Their separation will
+measure finite-prompt variation, while their average-vs-endpoint-midpoint gap
+will expose cloud hardware/numerical displacement.
+
 ## Next
 
 - Write-up: spectral arc ("conserved spectrum, drifting tail") is

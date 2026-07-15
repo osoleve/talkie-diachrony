@@ -24,7 +24,9 @@ model-to-model transform is corpus-robust but only approximately rotational:
 clean↔foil transfer costs 0.025–0.030 paired cosine, while a validated linear
 predictor outperforms rotation through a replicable direction-dependent
 correction. Its fitted shrinkage is predictive attenuation on unit-normalized
-rows, not evidence of literal geometric contraction.
+rows, not evidence of literal geometric contraction. An exact 50/50 corpus
+midpoint (E-R) induces a transform at action coordinate 0.506–0.515 across all
+late layers; its off-path bend contracts monotonically from 13.8% to 7.9%.
 Rotation-mediated transplant installs 1930-specific
 content in the web model and vice-versa (E-C), surviving a full
 sham/raw/null/specificity falsification battery plus matched-effective-dose
@@ -46,7 +48,7 @@ Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.i
 The lightweight shared lab notebook is served from Elsie-1 at
 **[192.168.1.110:8791](http://192.168.1.110:8791/)** when the host is online.
 
-## The experiment arc (E-A → E-Q)
+## The experiment arc (E-A → E-R)
 
 | script | what |
 |---|---|
@@ -68,6 +70,7 @@ The lightweight shared lab notebook is served from Elsie-1 at
 | `en_validate.py`, `en_analysis.py`, `en_stats_tests.py`, `en_merge.py` | E-N outcome-blind validator, amended analysis (Amendments 1–2), tests, two-node merge |
 | `eo_register_strip.py` | exploratory channel decomposition of the E-N margins — neighborhood + topical penumbra, register refuted |
 | `eq_transform_foil.py` | clean-vs-WikiText transform families, held-out transfer, and map-norm stability control |
+| `er_midpoint_path.py`, `er_mixture_lens_fit.py` | exact corpus midpoint path + complementary-mixture sampling control |
 
 ## Setup
 

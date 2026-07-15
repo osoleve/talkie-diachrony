@@ -1,9 +1,79 @@
 {
-  "status": "First pass interpreted",
-  "updated": "2026-07-15 15:58 ET",
+  "status": "Exact midpoint confirmed; sampling control pending",
+  "updated": "2026-07-15 17:12 ET",
   "question": "Does the vintage-to-web transform belong to the models, or to the corpus used to observe them?",
-  "current": "The clean and contaminated lenses imply the same transform family: a shared rotation-like address change plus a regularized direction-dependent correction. Corpus transfer costs little; large full-matrix differences mostly occupy weakly supported directions.",
+  "current": "The exact mixed lens induces a transform almost exactly halfway between the endpoint transforms at every layer. The small nonlinear bend shrinks steadily with depth. Complementary cloud fits are prepared to measure whether that bend exceeds finite-prompt and hardware variation.",
   "entries": [
+    {
+      "time": "17:12 ET",
+      "kind": "observation",
+      "title": "The transform really does land halfway",
+      "body": "After row normalization and a fresh transform fit, the mixed lens remains almost perfectly centered between clean and foil at every late layer. The midpoint coordinate is stable to within about one percentage point across the band.",
+      "metrics": [
+        "action coordinate 0.506–0.515",
+        "eight of eight layers near 0.50"
+      ]
+    },
+    {
+      "time": "17:11 ET",
+      "kind": "observation",
+      "title": "The path bends less as depth increases",
+      "body": "The mixed transform is not forced onto a straight chord: normalization and fitting introduce a small off-path component. That curvature falls smoothly from early to late layers, echoing the earlier finding that corpus-conditioned transforms converge with depth.",
+      "metrics": [
+        "off-path 13.8% → 7.9%",
+        "monotone through L27–L34"
+      ]
+    },
+    {
+      "time": "17:10 ET",
+      "kind": "observation",
+      "title": "On the rotation manifold, the midpoint is nearly exact",
+      "body": "The transform obtained from the mixed lens acts almost identically to the polar midpoint of the two endpoint rotations. The remaining discrepancy is small on held-out word geometry and tightens with depth.",
+      "metrics": [
+        "action cosine 0.9989–0.9999",
+        "relative discrepancy 4.8% → 1.2%"
+      ]
+    },
+    {
+      "time": "16:59 ET",
+      "kind": "decision",
+      "title": "Make the cloud change falsifiable too",
+      "body": "Both complementary mixtures will be fit on the same cloud hardware. Their average should recover the endpoint midpoint; any systematic failure of that identity measures numerical or hardware displacement rather than corpus geometry. The mixture separation and the hardware displacement will be reported separately."
+    },
+    {
+      "time": "16:56 ET",
+      "kind": "observation",
+      "title": "The complementary split is exact",
+      "body": "The two mixtures are disjoint, each contains 233 passages, and together they exhaust all 466 endpoint passages exactly once. There is no exact text overlap between the source corpora.",
+      "metrics": [
+        "mix A: 116 clean + 117 foil",
+        "mix B: 117 clean + 116 foil",
+        "union 466 / overlap 0"
+      ]
+    },
+    {
+      "time": "16:42 ET",
+      "kind": "decision",
+      "title": "Spend new lens fits on uncertainty, not the known midpoint",
+      "body": "The full 50/50 mixture can be made exactly by merging the existing endpoints. If we train more lenses, the informative design is two complementary balanced mixtures: each contains half of each source corpus, and together they use every passage once. Their separation measures sampling uncertainty around the midpoint."
+    },
+    {
+      "time": "16:40 ET",
+      "kind": "observation",
+      "title": "Halfway is guaranteed in raw lens space",
+      "body": "Each fitted lens is the arithmetic mean of its per-prompt Jacobians. Because the clean and contaminated endpoints have equal prompt counts and matching fit settings, merging them produces the exact lens that all 466 passages would produce together. This is algebra, not a hypothesis.",
+      "metrics": [
+        "233 clean prompts",
+        "233 foil prompts",
+        "exact 50/50 lens midpoint"
+      ]
+    },
+    {
+      "time": "16:38 ET",
+      "kind": "question",
+      "title": "Does the nonlinear transform stay halfway?",
+      "body": "Raw dictionary vectors inherit the exact midpoint, but row normalization bends straight lines and Procrustes fitting bends them again. The sharp test is whether the mixed lens's action on held-out word geometry lies halfway between the endpoint actions, with distance off that path reported separately."
+    },
     {
       "time": "15:58 ET",
       "kind": "question",

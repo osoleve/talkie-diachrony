@@ -53,6 +53,8 @@ EO_ARTIFACTS = ("fillers.json", "eo_senses_vintage.json",
                 *(f"results_eo/{w}.json" for w in EO_WORDS))
 EQ_DIR = BASE / "diachrony/artifacts/eq_transform_foil_20260715"
 EQ_ARTIFACTS = ("transform_foil.json",)
+ER_MIDPOINT_DIR = BASE / "diachrony/artifacts/er_midpoint_path_20260715"
+ER_MIDPOINT_ARTIFACTS = ("midpoint_path.json",)
 EN_DIR = BASE / "diachrony/artifacts/en_panel_20260713"
 EN_ARTIFACTS = ("candidates.json", "fragcheck_vintage.json",
                 "fragcheck_web.json", "panel.json", "senses_vintage.json",
@@ -111,7 +113,7 @@ def git_out(*args: str) -> str:
 def main() -> None:
     bridge_meta = json.loads((LENS_DIR / "prompts.json").read_text())
     manifest = {
-        "purpose": "audit trail for the diachrony (E-A..E-Q) experiments",
+        "purpose": "audit trail for the diachrony (E-A..E-R) experiments",
         "models": {
             "vintage": model_entry("talkie-lm/talkie-1930-13b-base",
                                    VINTAGE_SNAP, "final.ckpt"),
@@ -228,6 +230,21 @@ def main() -> None:
                     name: {**file_id(EQ_DIR / name),
                            "sha256": sha256(EQ_DIR / name)}
                     for name in EQ_ARTIFACTS
+                },
+            },
+            "er_midpoint_path": {
+                "status": "EXPLORATORY exact 50/50 corpus midpoint: induced "
+                          "rotation-action coordinate 0.506-0.515 across "
+                          "L27-L34; off-path residual falls 13.8% to 7.9%",
+                "note": "endpoint lens arithmetic makes raw J midpoint "
+                        "exact; artifact measures nonlinear row-normalization "
+                        "and Procrustes path, embeds clean run commit, lens "
+                        "hashes, split, dirty flag, and script sha256; "
+                        "complementary cloud-fit sampling control pending",
+                "artifacts": {
+                    name: {**file_id(ER_MIDPOINT_DIR / name),
+                           "sha256": sha256(ER_MIDPOINT_DIR / name)}
+                    for name in ER_MIDPOINT_ARTIFACTS
                 },
             },
         },

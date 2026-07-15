@@ -1,0 +1,817 @@
+{
+  "experiment": "E-R exact midpoint path",
+  "question": "Does the algebraic 50/50 lens midpoint induce a midpoint vintage-to-web transform after normalization and Procrustes?",
+  "inputs": {
+    "n_shared": 26503,
+    "lens_sha256": {
+      "bridge": {
+        "vintage": "ab81abad5a7e4b44cb05f8f28eb682ff421c8ae31a81fdfa01de66bb56b21eb9",
+        "web": "a9afd8ed4110a4eed6a4f5a1c26f881fe34792cfba3dd40fffe743fdacbe894b"
+      },
+      "wikitext_foil": {
+        "vintage": "33e87e7b087afc3bce27b6fcf9fc938bd2ecc1cc5a3da6cfce619c40772d367c",
+        "web": "1833e6895c29fce67a792b7b3606540ba3edf787ef9806971b6b7b5cfed0b1de"
+      }
+    }
+  },
+  "midpoint_definition": "J_mid = (J_bridge + J_wikitext_foil) / 2",
+  "split": {
+    "seed": 1930,
+    "fit": 19876,
+    "test": 6627,
+    "action_probe_count_per_corpus": 1024
+  },
+  "git": {
+    "commit": "e55f45eb18bc4cb1d5dd08aff7ee1581642e45a8",
+    "dirty": false,
+    "status": [],
+    "script_sha256": "33cd2afb5e7b43e4eb7d8562b571bdd68a36694c16ba7b4456df73a0f6cc5b20"
+  },
+  "layers": {
+    "27": {
+      "raw_dictionary_midpoint_relative_error": {
+        "vintage": 1.7230647699761903e-06,
+        "web": 1.7648478660703404e-06
+      },
+      "normalized_dictionary_path": {
+        "vintage": {
+          "coordinate_t": 0.529900446718894,
+          "off_path_over_endpoint": 0.04426813124433123,
+          "midpoint_error_over_endpoint": 0.053420072611844595,
+          "left_distance_over_endpoint": 0.5317463219212227,
+          "right_distance_over_endpoint": 0.4721792640902929
+        },
+        "web": {
+          "coordinate_t": 0.4979874869990484,
+          "off_path_over_endpoint": 0.048078005179363004,
+          "midpoint_error_over_endpoint": 0.04812010796544263,
+          "left_distance_over_endpoint": 0.5003029400170003,
+          "right_distance_over_endpoint": 0.5043094861169337
+        }
+      },
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.5259454846382141,
+          "relative_error": 0.9739446640014648,
+          "centered_r2": 0.05143177509307861,
+          "predicted_norm_mean": 1.0004737377166748,
+          "target_norm_mean": 1.0
+        },
+        "midpoint": {
+          "paired_cosine": 0.5284890532493591,
+          "relative_error": 0.971319854259491,
+          "centered_r2": 0.05653786659240723,
+          "predicted_norm_mean": 1.000458836555481,
+          "target_norm_mean": 1.0
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.5286595225334167,
+          "relative_error": 0.9711538553237915,
+          "centered_r2": 0.056860148906707764,
+          "predicted_norm_mean": 1.0004762411117554,
+          "target_norm_mean": 1.0
+        }
+      },
+      "rotation_action_path": {
+        "pooled": {
+          "coordinate_t": 0.5149031046230507,
+          "off_path_over_endpoint": 0.1382039273008848,
+          "midpoint_error_over_endpoint": 0.1390051367712497,
+          "left_distance_over_endpoint": 0.5331280640445074,
+          "right_distance_over_endpoint": 0.5043999637447878
+        },
+        "by_probe": {
+          "bridge": {
+            "coordinate_t": 0.5019937000057078,
+            "off_path_over_endpoint": 0.13174235692692798,
+            "midpoint_error_over_endpoint": 0.13175744171914863,
+            "left_distance_over_endpoint": 0.5189929897928127,
+            "right_distance_over_endpoint": 0.5151371889532604
+          },
+          "midpoint": {
+            "coordinate_t": 0.5135274494344465,
+            "off_path_over_endpoint": 0.13447289745010513,
+            "midpoint_error_over_endpoint": 0.13515158910211894,
+            "left_distance_over_endpoint": 0.5308421624845511,
+            "right_distance_over_endpoint": 0.5047162594987223
+          },
+          "wikitext_foil": {
+            "coordinate_t": 0.5287016102384847,
+            "off_path_over_endpoint": 0.14629190636814585,
+            "midpoint_error_over_endpoint": 0.14908086496632705,
+            "left_distance_over_endpoint": 0.548567875962121,
+            "right_distance_over_endpoint": 0.49348099665602474
+          }
+        }
+      },
+      "rotation_matrix_path_secondary": {
+        "coordinate_t": 0.5054810847473432,
+        "off_path_over_endpoint": 0.14615878497453705,
+        "midpoint_error_over_endpoint": 0.1462615216495457,
+        "left_distance_over_endpoint": 0.5261877207447773,
+        "right_distance_over_endpoint": 0.5156659267024739
+      },
+      "midpoint_vs_endpoint_polar_midpoint": {
+        "bridge": {
+          "relative_disagreement": 0.040125735104084015,
+          "mean_action_cosine": 0.9991954565048218
+        },
+        "midpoint": {
+          "relative_disagreement": 0.040679119527339935,
+          "mean_action_cosine": 0.9991731643676758
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.047919195145368576,
+          "mean_action_cosine": 0.998852550983429
+        }
+      }
+    },
+    "28": {
+      "raw_dictionary_midpoint_relative_error": {
+        "vintage": 1.7138487464762875e-06,
+        "web": 1.7485774606029736e-06
+      },
+      "normalized_dictionary_path": {
+        "vintage": {
+          "coordinate_t": 0.526850989543955,
+          "off_path_over_endpoint": 0.041329338627352,
+          "midpoint_error_over_endpoint": 0.04928579786169553,
+          "left_distance_over_endpoint": 0.5284695633759989,
+          "right_distance_over_endpoint": 0.4749506293502162
+        },
+        "web": {
+          "coordinate_t": 0.49822033938033705,
+          "off_path_over_endpoint": 0.044711284828599256,
+          "midpoint_error_over_endpoint": 0.04474668907243652,
+          "left_distance_over_endpoint": 0.5002225560320949,
+          "right_distance_over_endpoint": 0.5037677310032957
+        }
+      },
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.5184531807899475,
+          "relative_error": 0.9816054105758667,
+          "centered_r2": 0.03645080327987671,
+          "predicted_norm_mean": 1.0004652738571167,
+          "target_norm_mean": 1.0
+        },
+        "midpoint": {
+          "paired_cosine": 0.5209091901779175,
+          "relative_error": 0.9791001081466675,
+          "centered_r2": 0.04136312007904053,
+          "predicted_norm_mean": 1.0004668235778809,
+          "target_norm_mean": 1.0
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.5213298201560974,
+          "relative_error": 0.9786546230316162,
+          "centered_r2": 0.04223501682281494,
+          "predicted_norm_mean": 1.0004340410232544,
+          "target_norm_mean": 1.0
+        }
+      },
+      "rotation_action_path": {
+        "pooled": {
+          "coordinate_t": 0.513751672036038,
+          "off_path_over_endpoint": 0.12952168632292665,
+          "midpoint_error_over_endpoint": 0.1302496668391952,
+          "left_distance_over_endpoint": 0.5298269979415539,
+          "right_distance_over_endpoint": 0.503203044183641
+        },
+        "by_probe": {
+          "bridge": {
+            "coordinate_t": 0.5026865053124114,
+            "off_path_over_endpoint": 0.12151724422609891,
+            "midpoint_error_over_endpoint": 0.12154693725100187,
+            "left_distance_over_endpoint": 0.5171655085826108,
+            "right_distance_over_endpoint": 0.5119444819926157
+          },
+          "midpoint": {
+            "coordinate_t": 0.5122049327268764,
+            "off_path_over_endpoint": 0.12589676978254974,
+            "midpoint_error_over_endpoint": 0.12648698361708172,
+            "left_distance_over_endpoint": 0.5274503670976297,
+            "right_distance_over_endpoint": 0.5037797378792358
+          },
+          "wikitext_foil": {
+            "coordinate_t": 0.5259298843940113,
+            "off_path_over_endpoint": 0.13904474799521882,
+            "midpoint_error_over_endpoint": 0.14144186385133894,
+            "left_distance_over_endpoint": 0.5439997107019011,
+            "right_distance_over_endpoint": 0.4940403996190285
+          }
+        }
+      },
+      "rotation_matrix_path_secondary": {
+        "coordinate_t": 0.504669787553103,
+        "off_path_over_endpoint": 0.1333494671934424,
+        "midpoint_error_over_endpoint": 0.13343120818071794,
+        "left_distance_over_endpoint": 0.5219901099347276,
+        "right_distance_over_endpoint": 0.5129659830374077
+      },
+      "midpoint_vs_endpoint_polar_midpoint": {
+        "bridge": {
+          "relative_disagreement": 0.03413352742791176,
+          "mean_action_cosine": 0.9994178414344788
+        },
+        "midpoint": {
+          "relative_disagreement": 0.03547341749072075,
+          "mean_action_cosine": 0.9993712306022644
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.042374055832624435,
+          "mean_action_cosine": 0.999102771282196
+        }
+      }
+    },
+    "29": {
+      "raw_dictionary_midpoint_relative_error": {
+        "vintage": 1.6991426718959701e-06,
+        "web": 1.7281140571867581e-06
+      },
+      "normalized_dictionary_path": {
+        "vintage": {
+          "coordinate_t": 0.5254101707162552,
+          "off_path_over_endpoint": 0.03907234060134571,
+          "midpoint_error_over_endpoint": 0.04660820288207643,
+          "left_distance_over_endpoint": 0.526860982890318,
+          "right_distance_over_endpoint": 0.4761954996195827
+        },
+        "web": {
+          "coordinate_t": 0.49699269575928195,
+          "off_path_over_endpoint": 0.041132894036209164,
+          "midpoint_error_over_endpoint": 0.041242682388397726,
+          "left_distance_over_endpoint": 0.49869194359832225,
+          "right_distance_over_endpoint": 0.504686301679809
+        }
+      },
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.5116435885429382,
+          "relative_error": 0.9885327219963074,
+          "centered_r2": 0.022803187370300293,
+          "predicted_norm_mean": 1.0004879236221313,
+          "target_norm_mean": 1.0
+        },
+        "midpoint": {
+          "paired_cosine": 0.5133589506149292,
+          "relative_error": 0.9867731332778931,
+          "centered_r2": 0.026278793811798096,
+          "predicted_norm_mean": 1.000440001487732,
+          "target_norm_mean": 1.0
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.5130876898765564,
+          "relative_error": 0.9870502352714539,
+          "centered_r2": 0.02573174238204956,
+          "predicted_norm_mean": 1.0004452466964722,
+          "target_norm_mean": 1.0
+        }
+      },
+      "rotation_action_path": {
+        "pooled": {
+          "coordinate_t": 0.5130437669050137,
+          "off_path_over_endpoint": 0.12426334309602727,
+          "midpoint_error_over_endpoint": 0.12494606153246014,
+          "left_distance_over_endpoint": 0.5278780969101552,
+          "right_distance_over_endpoint": 0.5025611916846142
+        },
+        "by_probe": {
+          "bridge": {
+            "coordinate_t": 0.5024992583356311,
+            "off_path_over_endpoint": 0.11490908043310057,
+            "midpoint_error_over_endpoint": 0.11493625649989214,
+            "left_distance_over_endpoint": 0.5154702720757426,
+            "right_distance_over_endpoint": 0.5105987511956701
+          },
+          "midpoint": {
+            "coordinate_t": 0.5113368585017312,
+            "off_path_over_endpoint": 0.12053925300858148,
+            "midpoint_error_over_endpoint": 0.12107120168130442,
+            "left_distance_over_endpoint": 0.5253523525961278,
+            "right_distance_over_endpoint": 0.5033104185041516
+          },
+          "wikitext_foil": {
+            "coordinate_t": 0.5248411166474442,
+            "off_path_over_endpoint": 0.13497664456668665,
+            "midpoint_error_over_endpoint": 0.13724349039125167,
+            "left_distance_over_endpoint": 0.5419196363873685,
+            "right_distance_over_endpoint": 0.4939581551177482
+          }
+        }
+      },
+      "rotation_matrix_path_secondary": {
+        "coordinate_t": 0.5099645299555535,
+        "off_path_over_endpoint": 0.13943618197527213,
+        "midpoint_error_over_endpoint": 0.1397917762283473,
+        "left_distance_over_endpoint": 0.5286835259932258,
+        "right_distance_over_endpoint": 0.5094872037026132
+      },
+      "midpoint_vs_endpoint_polar_midpoint": {
+        "bridge": {
+          "relative_disagreement": 0.03009854629635811,
+          "mean_action_cosine": 0.9995473623275757
+        },
+        "midpoint": {
+          "relative_disagreement": 0.03130165487527847,
+          "mean_action_cosine": 0.9995104670524597
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.03852616250514984,
+          "mean_action_cosine": 0.9992583990097046
+        }
+      }
+    },
+    "30": {
+      "raw_dictionary_midpoint_relative_error": {
+        "vintage": 1.6843885077832965e-06,
+        "web": 1.7242190324395779e-06
+      },
+      "normalized_dictionary_path": {
+        "vintage": {
+          "coordinate_t": 0.5236180202032927,
+          "off_path_over_endpoint": 0.035758216970992664,
+          "midpoint_error_over_endpoint": 0.04285394916769894,
+          "left_distance_over_endpoint": 0.5248375759819035,
+          "right_distance_over_endpoint": 0.477722137603507
+        },
+        "web": {
+          "coordinate_t": 0.49669714561345385,
+          "off_path_over_endpoint": 0.03862380578107851,
+          "midpoint_error_over_endpoint": 0.038764767768080355,
+          "left_distance_over_endpoint": 0.49819660058411375,
+          "right_distance_over_endpoint": 0.5047826875134905
+        }
+      },
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.49953708052635193,
+          "relative_error": 1.0007189512252808,
+          "centered_r2": -0.0014382600784301758,
+          "predicted_norm_mean": 1.0005035400390625,
+          "target_norm_mean": 1.0
+        },
+        "midpoint": {
+          "paired_cosine": 0.500943660736084,
+          "relative_error": 0.9992839694023132,
+          "centered_r2": 0.001431584358215332,
+          "predicted_norm_mean": 1.0004479885101318,
+          "target_norm_mean": 1.0
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.500745415687561,
+          "relative_error": 0.9994938969612122,
+          "centered_r2": 0.0010119080543518066,
+          "predicted_norm_mean": 1.0004721879959106,
+          "target_norm_mean": 1.0
+        }
+      },
+      "rotation_action_path": {
+        "pooled": {
+          "coordinate_t": 0.5088715018816574,
+          "off_path_over_endpoint": 0.1084351812291763,
+          "midpoint_error_over_endpoint": 0.10879748192784866,
+          "left_distance_over_endpoint": 0.5202964481480706,
+          "right_distance_over_endpoint": 0.50295664842229
+        },
+        "by_probe": {
+          "bridge": {
+            "coordinate_t": 0.5020207494778447,
+            "off_path_over_endpoint": 0.10532110148604512,
+            "midpoint_error_over_endpoint": 0.1053404853163589,
+            "left_distance_over_endpoint": 0.5129496732863086,
+            "right_distance_over_endpoint": 0.5089949590799906
+          },
+          "midpoint": {
+            "coordinate_t": 0.5083536832328484,
+            "off_path_over_endpoint": 0.10653270378352285,
+            "midpoint_error_over_endpoint": 0.10685972580435808,
+            "left_distance_over_endpoint": 0.5193964615126203,
+            "right_distance_over_endpoint": 0.503055978759953
+          },
+          "wikitext_foil": {
+            "coordinate_t": 0.5160731834441302,
+            "off_path_over_endpoint": 0.11272577236714232,
+            "midpoint_error_over_endpoint": 0.11386591668184756,
+            "left_distance_over_endpoint": 0.5282410722633443,
+            "right_distance_over_endpoint": 0.4968825450120653
+          }
+        }
+      },
+      "rotation_matrix_path_secondary": {
+        "coordinate_t": 0.5045056859779691,
+        "off_path_over_endpoint": 0.12049532425977802,
+        "midpoint_error_over_endpoint": 0.12057953547182505,
+        "left_distance_over_endpoint": 0.5186955854377114,
+        "right_distance_over_endpoint": 0.5099350334866439
+      },
+      "midpoint_vs_endpoint_polar_midpoint": {
+        "bridge": {
+          "relative_disagreement": 0.02541048265993595,
+          "mean_action_cosine": 0.9996774196624756
+        },
+        "midpoint": {
+          "relative_disagreement": 0.02554258704185486,
+          "mean_action_cosine": 0.9996740818023682
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.02841177023947239,
+          "mean_action_cosine": 0.9995967149734497
+        }
+      }
+    },
+    "31": {
+      "raw_dictionary_midpoint_relative_error": {
+        "vintage": 1.6710225736460416e-06,
+        "web": 1.7133643268607557e-06
+      },
+      "normalized_dictionary_path": {
+        "vintage": {
+          "coordinate_t": 0.5215381804429582,
+          "off_path_over_endpoint": 0.03330225442640794,
+          "midpoint_error_over_endpoint": 0.039660223986692646,
+          "left_distance_over_endpoint": 0.5226003385089152,
+          "right_distance_over_endpoint": 0.4796193833821074
+        },
+        "web": {
+          "coordinate_t": 0.4977909187874679,
+          "off_path_over_endpoint": 0.03349175653499331,
+          "midpoint_error_over_endpoint": 0.03356453180967716,
+          "left_distance_over_endpoint": 0.4989163222255519,
+          "right_distance_over_endpoint": 0.5033246060041152
+        }
+      },
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.48395636677742004,
+          "relative_error": 1.0161612033843994,
+          "centered_r2": -0.03258347511291504,
+          "predicted_norm_mean": 1.000472903251648,
+          "target_norm_mean": 1.0
+        },
+        "midpoint": {
+          "paired_cosine": 0.484948068857193,
+          "relative_error": 1.0152034759521484,
+          "centered_r2": -0.03063797950744629,
+          "predicted_norm_mean": 1.0005104541778564,
+          "target_norm_mean": 1.0
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.4849744439125061,
+          "relative_error": 1.0151594877243042,
+          "centered_r2": -0.030548691749572754,
+          "predicted_norm_mean": 1.000476598739624,
+          "target_norm_mean": 1.0
+        }
+      },
+      "rotation_action_path": {
+        "pooled": {
+          "coordinate_t": 0.5087471246689801,
+          "off_path_over_endpoint": 0.09868535113058613,
+          "midpoint_error_over_endpoint": 0.09907224998828762,
+          "left_distance_over_endpoint": 0.5182300988814929,
+          "right_distance_over_endpoint": 0.501067047458483
+        },
+        "by_probe": {
+          "bridge": {
+            "coordinate_t": 0.5024802563927284,
+            "off_path_over_endpoint": 0.09662523843615473,
+            "midpoint_error_over_endpoint": 0.09665706582871955,
+            "left_distance_over_endpoint": 0.5116862757269789,
+            "right_distance_over_endpoint": 0.5068158758187128
+          },
+          "midpoint": {
+            "coordinate_t": 0.50840896372219,
+            "off_path_over_endpoint": 0.096679998227084,
+            "midpoint_error_over_endpoint": 0.09704500362239198,
+            "left_distance_over_endpoint": 0.5175197546473566,
+            "right_distance_over_endpoint": 0.5010077534388865
+          },
+          "wikitext_foil": {
+            "coordinate_t": 0.5151956176160852,
+            "off_path_over_endpoint": 0.10213452768836531,
+            "midpoint_error_over_endpoint": 0.10325874559019077,
+            "left_distance_over_endpoint": 0.525221844706544,
+            "right_distance_over_endpoint": 0.4954460121191556
+          }
+        }
+      },
+      "rotation_matrix_path_secondary": {
+        "coordinate_t": 0.5022605290591408,
+        "off_path_over_endpoint": 0.11675871099806866,
+        "midpoint_error_over_endpoint": 0.11678059164757529,
+        "left_distance_over_endpoint": 0.5156532125806049,
+        "right_distance_over_endpoint": 0.5112506014919291
+      },
+      "midpoint_vs_endpoint_polar_midpoint": {
+        "bridge": {
+          "relative_disagreement": 0.021659748628735542,
+          "mean_action_cosine": 0.9997656345367432
+        },
+        "midpoint": {
+          "relative_disagreement": 0.020736651495099068,
+          "mean_action_cosine": 0.9997851848602295
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.02334200218319893,
+          "mean_action_cosine": 0.9997277855873108
+        }
+      }
+    },
+    "32": {
+      "raw_dictionary_midpoint_relative_error": {
+        "vintage": 1.6647569509586901e-06,
+        "web": 1.7114808770202217e-06
+      },
+      "normalized_dictionary_path": {
+        "vintage": {
+          "coordinate_t": 0.517956197995565,
+          "off_path_over_endpoint": 0.030454890754496537,
+          "midpoint_error_over_endpoint": 0.03535428428527795,
+          "left_distance_over_endpoint": 0.5188507718148728,
+          "right_distance_over_endpoint": 0.48300489380215234
+        },
+        "web": {
+          "coordinate_t": 0.49838096551332667,
+          "off_path_over_endpoint": 0.030929556122918454,
+          "midpoint_error_over_endpoint": 0.030971902018277795,
+          "left_distance_over_endpoint": 0.4993397883485316,
+          "right_distance_over_endpoint": 0.5025716796637067
+        }
+      },
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.4786943197250366,
+          "relative_error": 1.021328330039978,
+          "centered_r2": -0.04311168193817139,
+          "predicted_norm_mean": 1.0004724264144897,
+          "target_norm_mean": 1.0
+        },
+        "midpoint": {
+          "paired_cosine": 0.479923814535141,
+          "relative_error": 1.020134687423706,
+          "centered_r2": -0.040674686431884766,
+          "predicted_norm_mean": 1.0004945993423462,
+          "target_norm_mean": 1.0
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.48051828145980835,
+          "relative_error": 1.0195519924163818,
+          "centered_r2": -0.03948640823364258,
+          "predicted_norm_mean": 1.0004968643188477,
+          "target_norm_mean": 1.0
+        }
+      },
+      "rotation_action_path": {
+        "pooled": {
+          "coordinate_t": 0.5078977963520285,
+          "off_path_over_endpoint": 0.09294476722349483,
+          "midpoint_error_over_endpoint": 0.09327971345071635,
+          "left_distance_over_endpoint": 0.5163321617849078,
+          "right_distance_over_endpoint": 0.5008026643194097
+        },
+        "by_probe": {
+          "bridge": {
+            "coordinate_t": 0.5017796434318278,
+            "off_path_over_endpoint": 0.09141478726122332,
+            "midpoint_error_over_endpoint": 0.0914321084781444,
+            "left_distance_over_endpoint": 0.510038698426489,
+            "right_distance_over_endpoint": 0.5065374487922203
+          },
+          "midpoint": {
+            "coordinate_t": 0.5076232227350493,
+            "off_path_over_endpoint": 0.09081678773579988,
+            "midpoint_error_over_endpoint": 0.09113617536147488,
+            "left_distance_over_endpoint": 0.5156830666160823,
+            "right_distance_over_endpoint": 0.5006821144443532
+          },
+          "wikitext_foil": {
+            "coordinate_t": 0.5141330300156395,
+            "off_path_over_endpoint": 0.09600960630288624,
+            "midpoint_error_over_endpoint": 0.09704425299757931,
+            "left_distance_over_endpoint": 0.523020665992748,
+            "right_distance_over_endpoint": 0.4952621094170427
+          }
+        }
+      },
+      "rotation_matrix_path_secondary": {
+        "coordinate_t": 0.5019283686629213,
+        "off_path_over_endpoint": 0.11681999732458506,
+        "midpoint_error_over_endpoint": 0.11683591220432271,
+        "left_distance_over_endpoint": 0.515343573786981,
+        "right_distance_over_endpoint": 0.511587980430527
+      },
+      "midpoint_vs_endpoint_polar_midpoint": {
+        "bridge": {
+          "relative_disagreement": 0.02066800370812416,
+          "mean_action_cosine": 0.9997866153717041
+        },
+        "midpoint": {
+          "relative_disagreement": 0.01838986948132515,
+          "mean_action_cosine": 0.9998311400413513
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.01997663453221321,
+          "mean_action_cosine": 0.9998006820678711
+        }
+      }
+    },
+    "33": {
+      "raw_dictionary_midpoint_relative_error": {
+        "vintage": 1.6669436035954277e-06,
+        "web": 1.7113148942371481e-06
+      },
+      "normalized_dictionary_path": {
+        "vintage": {
+          "coordinate_t": 0.5138105124951724,
+          "off_path_over_endpoint": 0.027094809073660943,
+          "midpoint_error_over_endpoint": 0.0304114934542428,
+          "left_distance_over_endpoint": 0.5145244128603519,
+          "right_distance_over_endpoint": 0.4869438842848012
+        },
+        "web": {
+          "coordinate_t": 0.49898213515497564,
+          "off_path_over_endpoint": 0.0286244017870639,
+          "midpoint_error_over_endpoint": 0.02864249337103883,
+          "left_distance_over_endpoint": 0.4998024885707209,
+          "right_distance_over_endpoint": 0.5018348904558227
+        }
+      },
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.4717259407043457,
+          "relative_error": 1.0281542539596558,
+          "centered_r2": -0.05710124969482422,
+          "predicted_norm_mean": 1.0005161762237549,
+          "target_norm_mean": 1.0
+        },
+        "midpoint": {
+          "paired_cosine": 0.47330793738365173,
+          "relative_error": 1.026611089706421,
+          "centered_r2": -0.05393028259277344,
+          "predicted_norm_mean": 1.0005114078521729,
+          "target_norm_mean": 1.0
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.4745987057685852,
+          "relative_error": 1.025356411933899,
+          "centered_r2": -0.051355719566345215,
+          "predicted_norm_mean": 1.000519871711731,
+          "target_norm_mean": 1.0
+        }
+      },
+      "rotation_action_path": {
+        "pooled": {
+          "coordinate_t": 0.5058871218226586,
+          "off_path_over_endpoint": 0.08611704455125017,
+          "midpoint_error_over_endpoint": 0.08631803731316433,
+          "left_distance_over_endpoint": 0.5131646182154957,
+          "right_distance_over_endpoint": 0.5015612442593012
+        },
+        "by_probe": {
+          "bridge": {
+            "coordinate_t": 0.500698095747271,
+            "off_path_over_endpoint": 0.08532247646660397,
+            "midpoint_error_over_endpoint": 0.08532533227633247,
+            "left_distance_over_endpoint": 0.5079158474347277,
+            "right_distance_over_endpoint": 0.5065395508554051
+          },
+          "midpoint": {
+            "coordinate_t": 0.5057000329291427,
+            "off_path_over_endpoint": 0.08453930130953052,
+            "midpoint_error_over_endpoint": 0.08473124477603819,
+            "left_distance_over_endpoint": 0.5127176774506995,
+            "right_distance_over_endpoint": 0.5014771688842417
+          },
+          "wikitext_foil": {
+            "coordinate_t": 0.5111398698766032,
+            "off_path_over_endpoint": 0.08807529942458846,
+            "midpoint_error_over_endpoint": 0.08877699628619207,
+            "left_distance_over_endpoint": 0.5186725604330749,
+            "right_distance_over_endpoint": 0.49673079750806204
+          }
+        }
+      },
+      "rotation_matrix_path_secondary": {
+        "coordinate_t": 0.49801795787407127,
+        "off_path_over_endpoint": 0.10833222334784784,
+        "midpoint_error_over_endpoint": 0.10835035351339167,
+        "left_distance_over_endpoint": 0.5096643571808295,
+        "right_distance_over_endpoint": 0.5135385489119654
+      },
+      "midpoint_vs_endpoint_polar_midpoint": {
+        "bridge": {
+          "relative_disagreement": 0.014828457497060299,
+          "mean_action_cosine": 0.9998902082443237
+        },
+        "midpoint": {
+          "relative_disagreement": 0.014993367716670036,
+          "mean_action_cosine": 0.9998877644538879
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.016675015911459923,
+          "mean_action_cosine": 0.9998611807823181
+        }
+      }
+    },
+    "34": {
+      "raw_dictionary_midpoint_relative_error": {
+        "vintage": 1.6662438611092512e-06,
+        "web": 1.7058280263881898e-06
+      },
+      "normalized_dictionary_path": {
+        "vintage": {
+          "coordinate_t": 0.5101931896838869,
+          "off_path_over_endpoint": 0.02445471418550846,
+          "midpoint_error_over_endpoint": 0.026494040118989176,
+          "left_distance_over_endpoint": 0.5107789383341033,
+          "right_distance_over_endpoint": 0.49041690884071565
+        },
+        "web": {
+          "coordinate_t": 0.5002459823335498,
+          "off_path_over_endpoint": 0.024673303973447025,
+          "midpoint_error_over_endpoint": 0.024674530112537816,
+          "left_distance_over_endpoint": 0.5008540853081107,
+          "right_distance_over_endpoint": 0.5003627185419933
+        }
+      },
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.45746177434921265,
+          "relative_error": 1.0419533252716064,
+          "centered_r2": -0.08566653728485107,
+          "predicted_norm_mean": 1.0005383491516113,
+          "target_norm_mean": 1.0
+        },
+        "midpoint": {
+          "paired_cosine": 0.45922422409057617,
+          "relative_error": 1.0402445793151855,
+          "centered_r2": -0.08210873603820801,
+          "predicted_norm_mean": 1.0005083084106445,
+          "target_norm_mean": 1.0
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.4611892104148865,
+          "relative_error": 1.0383564233779907,
+          "centered_r2": -0.07818412780761719,
+          "predicted_norm_mean": 1.0005161762237549,
+          "target_norm_mean": 1.0
+        }
+      },
+      "rotation_action_path": {
+        "pooled": {
+          "coordinate_t": 0.5082098753970552,
+          "off_path_over_endpoint": 0.07887586944438574,
+          "midpoint_error_over_endpoint": 0.07930198506117585,
+          "left_distance_over_endpoint": 0.5142943517400304,
+          "right_distance_over_endpoint": 0.4980752246775459
+        },
+        "by_probe": {
+          "bridge": {
+            "coordinate_t": 0.5038342378548348,
+            "off_path_over_endpoint": 0.07583307052876144,
+            "midpoint_error_over_endpoint": 0.0759299411678131,
+            "left_distance_over_endpoint": 0.509509169515704,
+            "right_distance_over_endpoint": 0.5019274032277106
+          },
+          "midpoint": {
+            "coordinate_t": 0.5077817754035694,
+            "off_path_over_endpoint": 0.07754851334845,
+            "midpoint_error_over_endpoint": 0.07793797502492816,
+            "left_distance_over_endpoint": 0.5136692548270294,
+            "right_distance_over_endpoint": 0.4982896271722069
+          },
+          "wikitext_foil": {
+            "coordinate_t": 0.5128176354734725,
+            "off_path_over_endpoint": 0.08266349871804837,
+            "midpoint_error_over_endpoint": 0.08365133471403553,
+            "left_distance_over_endpoint": 0.519437369923374,
+            "right_distance_over_endpoint": 0.494145636756986
+          }
+        }
+      },
+      "rotation_matrix_path_secondary": {
+        "coordinate_t": 0.5098731349350618,
+        "off_path_over_endpoint": 0.11087019692309105,
+        "midpoint_error_over_endpoint": 0.11130893656490894,
+        "left_distance_over_endpoint": 0.5217880932852652,
+        "right_distance_over_endpoint": 0.5025102430955701
+      },
+      "midpoint_vs_endpoint_polar_midpoint": {
+        "bridge": {
+          "relative_disagreement": 0.01200941763818264,
+          "mean_action_cosine": 0.9999280571937561
+        },
+        "midpoint": {
+          "relative_disagreement": 0.013424749486148357,
+          "mean_action_cosine": 0.9999101161956787
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.017209641635417938,
+          "mean_action_cosine": 0.999852180480957
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 607.4042038917542
+}

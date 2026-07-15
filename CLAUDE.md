@@ -7,7 +7,7 @@ caveat. This file is operational knowledge.
 
 ## Conventions
 
-- **Experiment letters.** Each experiment is `e<letter>_*.py` (E-A … E-Q so
+- **Experiment letters.** Each experiment is `e<letter>_*.py` (E-A … E-R so
   far). A new experiment gets the next letter, its own
   `artifacts/e<letter>_<name>_<YYYYMMDD>/` directory, and a FINDINGS.md
   section. Follow-ups within an experiment share its letter
@@ -77,6 +77,12 @@ machinery to reuse: `en_validate.py` (structural validation),
   8791. Keep entries conceptual (questions, decisions, observations,
   caveats), not as command logs; checkpoint durable states into
   `notebook.json`.
+- **E-R cloud fits.** `er_mixture_lens_fit.py prepare` freezes two disjoint,
+  complementary 233-prompt bridge/WikiText mixtures. On a 4-GPU CUDA pod,
+  use `deploy/prime/setup_er_cloud.sh` then `run_er_parallel.sh`; four output
+  directories checkpoint independently. The two mixture lenses averaged per
+  model should recover the endpoint arithmetic midpoint, so report cloud/
+  numerical displacement separately from mixture-to-mixture variation.
 
 ## Reusable machinery (prefer these over reimplementing)
 
