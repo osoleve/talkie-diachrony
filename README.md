@@ -22,7 +22,9 @@ concentrates in the low-variance tail — 61% of drift energy in components
 holding 5.9% of variance. The foil comparison (E-Q) finds that the estimated
 model-to-model transform is corpus-robust but only approximately rotational:
 clean↔foil transfer costs 0.025–0.030 paired cosine, while a validated linear
-map outperforms rotation through shared contraction and anisotropic stretch.
+predictor outperforms rotation through a replicable direction-dependent
+correction. Its fitted shrinkage is predictive attenuation on unit-normalized
+rows, not evidence of literal geometric contraction.
 Rotation-mediated transplant installs 1930-specific
 content in the web model and vice-versa (E-C), surviving a full
 sham/raw/null/specificity falsification battery plus matched-effective-dose

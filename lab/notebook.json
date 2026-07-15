@@ -2,19 +2,19 @@
   "status": "First pass interpreted",
   "updated": "2026-07-15 15:58 ET",
   "question": "Does the vintage-to-web transform belong to the models, or to the corpus used to observe them?",
-  "current": "The clean and contaminated lenses imply the same transform family: a shared rotation-like address change, strong contraction, and a smaller direction-dependent deformation. Corpus transfer costs little; large full-matrix differences mostly occupy weakly supported directions.",
+  "current": "The clean and contaminated lenses imply the same transform family: a shared rotation-like address change plus a regularized direction-dependent correction. Corpus transfer costs little; large full-matrix differences mostly occupy weakly supported directions.",
   "entries": [
     {
       "time": "15:58 ET",
       "kind": "question",
       "title": "Where does the non-rotational remainder live?",
-      "body": "The natural next question is spectral: does the extra stretch live mainly in the low-variance tail where earlier experiments located diachronic drift, or does it also reshape the conserved head? That distinction would turn “approximately rotational” into a more precise geometric statement."
+      "body": "The natural next question is spectral: does the extra linear gain live mainly in the low-variance tail where earlier experiments located diachronic drift, or does it also reshape the conserved head? That distinction would turn “approximately rotational” into a more precise geometric statement."
     },
     {
       "time": "15:57 ET",
       "kind": "observation",
-      "title": "The stretch replicates through the foil",
-      "body": "Both corpora prefer essentially the same global contraction and the same degree of direction-dependent deformation. The flexible maps are themselves nearly as similar across corpora as the rotations are, so the non-rotational remainder does not look like a contamination artifact.",
+      "title": "The linear correction replicates through the foil",
+      "body": "Both corpora prefer essentially the same predictive attenuation and the same direction-weighting profile. The flexible maps are themselves nearly as similar across corpora as the rotations are, so the non-rotational predictive remainder does not look like a contamination artifact.",
       "metrics": [
         "global scale 0.63 / 0.62",
         "linear-map cosine 0.952"
@@ -33,8 +33,8 @@
     {
       "time": "15:55 ET",
       "kind": "observation",
-      "title": "Contraction is real; anisotropy adds more",
-      "body": "Rotation alone preserves word identity but reconstructs directions poorly. Adding one shared scale recovers meaningful variance; allowing different directions to contract differently recovers more. The gain is held out and nearly identical under both corpora.",
+      "title": "Shrinkage helps prediction; directionality adds more",
+      "body": "Rotation alone preserves word identity but reconstructs directions poorly. Attenuating that imperfect prediction recovers meaningful variance; allowing a regularized direction-dependent correction recovers more. Because the rows are unit-normalized, this shrinkage is predictive calibration—not evidence of literal geometric contraction.",
       "metrics": [
         "scaled-rotation R² about 0.16",
         "linear R² 0.25–0.27"
@@ -43,7 +43,7 @@
     {
       "time": "15:50 ET",
       "kind": "decision",
-      "title": "Bracket the stretch before naming it",
+      "title": "Bracket the shrinkage before naming it",
       "body": "The most flexible map preferred the edge of the first search range. The qualitative gain is held out, but its exact shape is not yet settled. Widen the comparison and ask each clean-derived family to predict the foil directly, and vice versa, before freezing the interpretation."
     },
     {
@@ -70,7 +70,7 @@
       "time": "15:45 ET",
       "kind": "observation",
       "title": "Roughly rotational is right, but incomplete",
-      "body": "A rotation captures a strong shared address system and almost perfectly retrieves word identity, yet it reconstructs only about half of each held-out target direction. A shared shrink helps, and allowing direction-dependent deformation helps more. The version change is therefore rotation-like without being rotation-only.",
+      "body": "A rotation captures a strong shared address system and almost perfectly retrieves word identity, yet it reconstructs only about half of each held-out target direction. Predictive attenuation helps, and a regularized direction-dependent correction helps more. The version change is therefore rotation-like without being rotation-only.",
       "metrics": [
         "rotation cosine 0.48",
         "regularized linear cosine 0.56",

@@ -827,24 +827,29 @@ validation-selected ridge-linear affine map.
   (scale **0.631/0.620**) raises paired cosine to 0.500/0.510 and R² to
   0.159/0.158. Ridge-linear maps raise these again to **0.561/0.561** and
   **R² 0.265/0.252**. The validation optimum is bracketed at the same ridge
-  multiplier (1.0) for both corpora.
+  multiplier (1.0) for both corpora. Because every target row has unit norm,
+  the fitted 0.62–0.63 scale is optimal attenuation of an imperfect predictor,
+  **not evidence that the web geometry is literally contracted.**
 - **The non-rotational remainder also replicates.** The two ridge-linear maps
   have Frobenius cosine **0.952** and action disagreement 0.300–0.306. Their
   singular spectra are nearly identical (median 0.160/0.158; p95
   0.635/0.610; scaled-polar error fraction 0.674/0.669). Cross-corpus linear
   transfer costs only 0.025–0.030 paired cosine and retains R² 0.233–0.240.
-  Replacing the linear map by its polar rotation erases the gain, so the
-  singular values—not merely a differently estimated rotation—carry signal.
+  Replacing the linear map by its polar rotation erases the gain, so
+  direction-dependent weighting—not merely a differently estimated
+  rotation—carries predictive signal. The singular values themselves combine
+  geometry with ridge shrinkage and are not yet interpretable as physical
+  stretch.
 
 **Working description:** the two Talkies share a corpus-robust,
-rotation-like change of address, plus strong contraction and a smaller but
-real anisotropic deformation. It is not a literal global rotation, and even
-the validated linear family explains only 25–27% of centered held-out
-variance. The WikiText result is a useful contaminated foil, not an
-independent clean replication; the linear map is high-capacity and this is an
-exploratory family screen. The natural next test is to localize the
-non-rotational gain in the E-I eigen-spectrum: conserved head, drifting tail,
-or both.
+rotation-like change of address plus a regularized, anisotropic predictive
+correction. It is not a literal global rotation, but E-Q does **not** yet
+establish literal contraction or stretch. Even the validated linear family
+explains only 25–27% of centered held-out variance. The WikiText result is a
+useful contaminated foil, not an independent clean replication; the linear
+map is high-capacity and this is an exploratory family screen. The natural
+next test is to localize the non-rotational gain in the E-I eigen-spectrum:
+conserved head, drifting tail, or both.
 
 ## Next
 

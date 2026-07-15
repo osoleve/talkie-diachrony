@@ -219,7 +219,7 @@ def main() -> None:
                 "status": "EXPLORATORY transform-family comparison: clean "
                           "bridge vs known-contaminated WikiText foil; "
                           "corpus-robust, approximately rotational with "
-                          "replicated contraction and anisotropic remainder",
+                          "replicated regularized directional correction",
                 "note": "artifact embeds clean run commit, dirty flag, "
                         "script sha256, all four lens sha256s, shared split, "
                         "held-out family metrics, transfer, and stability "
