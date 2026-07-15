@@ -472,7 +472,7 @@
    }
   },
   "eq_transform_foil": {
-   "status": "EXPLORATORY transform-family comparison: clean bridge vs known-contaminated WikiText foil; corpus-robust, approximately rotational with replicated contraction and anisotropic remainder",
+   "status": "EXPLORATORY transform-family comparison: clean bridge vs known-contaminated WikiText foil; corpus-robust, approximately rotational with replicated regularized directional correction",
    "note": "artifact embeds clean run commit, dirty flag, script sha256, all four lens sha256s, shared split, held-out family metrics, transfer, and stability controls",
    "artifacts": {
     "transform_foil.json": {
@@ -483,7 +483,7 @@
    }
   }
  },
- "manifest_generated_at_commit": "69ce8b007eb424b5f5dd2f0e7a2ad3f548512d5c",
+ "manifest_generated_at_commit": "38b4649845ef826aa2f755f92596555a694fd770",
  "manifest_worktree_dirty": false,
  "results_commit_note": "the commit containing an artifact is identifiable from git history (git log --follow on the artifact path); the manifest does not attempt to self-reference its containing commit"
 }
