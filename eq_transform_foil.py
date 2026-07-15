@@ -47,7 +47,7 @@ LAYERS = list(range(27, 35))
 MID_LAYER = 31
 TRAIN_FRACTION = 0.65
 VALIDATION_FRACTION = 0.10
-RIDGE_ALPHAS = [1e-4, 1e-3, 1e-2, 1e-1, 1.0]
+RIDGE_ALPHAS = [1e-4, 1e-3, 1e-2, 1e-1, 3e-1, 1.0, 3.0, 10.0, 30.0, 100.0]
 RETRIEVAL_BATCH = 512
 
 ROOT = Path.home() / "mechinterp-play"
@@ -576,7 +576,53 @@ def run() -> None:
                 probes,
             )
 
+            family_cross_application: dict[str, Any] = {}
+            for source, target in (
+                ("bridge", "wikitext_foil"),
+                ("wikitext_foil", "bridge"),
+            ):
+                source_maps = family_maps[source]
+                target_x, target_y = dictionaries[target]
+                family_cross_application[f"{source}_map_on_{target}"] = {
+                    "orthogonal_origin": evaluate_map(
+                        target_x,
+                        target_y,
+                        test_idx,
+                        source_maps["rotation_origin"],
+                        zero,
+                        zero,
+                    ),
+                    "orthogonal_affine": evaluate_map(
+                        target_x,
+                        target_y,
+                        test_idx,
+                        source_maps["rotation_affine"],
+                        source_maps["mu_x"],
+                        source_maps["mu_y"],
+                    ),
+                    "similarity_affine": evaluate_map(
+                        target_x,
+                        target_y,
+                        test_idx,
+                        source_maps["rotation_affine"],
+                        source_maps["mu_x"],
+                        source_maps["mu_y"],
+                        scale=families[source]["similarity_affine"]["scale"],
+                    ),
+                    "ridge_linear_affine": evaluate_map(
+                        target_x,
+                        target_y,
+                        test_idx,
+                        source_maps["linear"],
+                        source_maps["linear_mu_x"],
+                        source_maps["linear_mu_y"],
+                    ),
+                }
+
             result["family_screen"] = families
+            result["mid_layer_family_cross_application"] = (
+                family_cross_application
+            )
             result["mid_layer_map_comparison"] = {
                 "origin_rotations": rotation_distance(
                     family_maps["bridge"]["rotation_origin"],
