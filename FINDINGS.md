@@ -790,6 +790,62 @@ Pre-registered decision rule: floor tail r ≈ 0.9 → headline ships;
   "61% of drift energy in components carrying 5.9% of variance" headline is
   real.** Both confounds (estimator: E-J; noise floor: E-K) are closed.
 
+## E-Q: Transform-family foil (`eq_transform_foil.py`, `artifacts/eq_transform_foil_20260715/`) — EXPLORATORY
+
+Do the vintage→web maps belong to the model pair, or to the corpus used to
+fit the Jacobian lenses? The clean pre-1931 bridge lenses and the retained,
+known-contaminated WikiText lenses provide two views of the same checkpoints.
+For each view, E-Q constructs row-normalized `V = U·J` dictionaries over the
+same 26,503 shared word tokens. One seeded 65/10/25 train/validation/test split
+is shared across corpora. The all-layer screen fits origin-preserving
+Procrustes maps; L31 additionally compares rotation, scaled rotation, and a
+validation-selected ridge-linear affine map.
+
+- **The corpus effect is small and symmetric on held-out geometry.** At L31,
+  the clean and foil rotations have Frobenius cosine **0.960** and differ in
+  action by **0.304** on clean test rows / **0.307** on foil rows. Direct
+  cross-application loses only 0.027 paired cosine in either direction
+  (own 0.477–0.478; transferred 0.449–0.451). Retrieval remains 94.4% vs
+  94.7–94.9% own.
+- **The raw matrix norm fails as a primary distance.**
+  `||R_clean − R_foil||F / sqrt(d) = 0.288`, but rotations fit on disjoint
+  halves of the *same* corpus are far less stable: norm 1.240 and held-out
+  action disagreement 0.958 (clean) / 0.936 (foil). With word halves matched,
+  the clean-vs-foil action gap reproduces at 0.306–0.309. The observed corpus
+  gap is therefore about one-third of the half-sample action gap and
+  one-quarter of the half-sample full-matrix gap; weakly constrained
+  directions dominate the latter.
+- **Corpus agreement tightens monotonically with depth.** Rotation cosine
+  rises **0.928 → 0.979** from L27→L34 while action disagreement falls
+  **0.411 → 0.224** (clean probes; foil 0.418→0.229). At the same time each
+  rotation's own paired cosine falls 0.526→0.457. The two estimates converge
+  even as “one rotation predicts the whole dictionary” becomes a weaker
+  approximation.
+- **“Roughly rotational” is useful but incomplete.** At L31 the clean/foil
+  origin rotations achieve paired cosine 0.477/0.478, centered R²
+  −0.047/−0.045, and 94.7%/94.9% retrieval. A single fitted contraction
+  (scale **0.631/0.620**) raises paired cosine to 0.500/0.510 and R² to
+  0.159/0.158. Ridge-linear maps raise these again to **0.561/0.561** and
+  **R² 0.265/0.252**. The validation optimum is bracketed at the same ridge
+  multiplier (1.0) for both corpora.
+- **The non-rotational remainder also replicates.** The two ridge-linear maps
+  have Frobenius cosine **0.952** and action disagreement 0.300–0.306. Their
+  singular spectra are nearly identical (median 0.160/0.158; p95
+  0.635/0.610; scaled-polar error fraction 0.674/0.669). Cross-corpus linear
+  transfer costs only 0.025–0.030 paired cosine and retains R² 0.233–0.240.
+  Replacing the linear map by its polar rotation erases the gain, so the
+  singular values—not merely a differently estimated rotation—carry signal.
+
+**Working description:** the two Talkies share a corpus-robust,
+rotation-like change of address, plus strong contraction and a smaller but
+real anisotropic deformation. It is not a literal global rotation, and even
+the validated linear family explains only 25–27% of centered held-out
+variance. The WikiText result is a useful contaminated foil, not an
+independent clean replication; the linear map is high-capacity and this is an
+exploratory family screen. The natural next test is to localize the
+non-rotational gain in the E-I eigen-spectrum: conserved head, drifting tail,
+or both.
+
 ## Next
 
 - Write-up: spectral arc ("conserved spectrum, drifting tail") is

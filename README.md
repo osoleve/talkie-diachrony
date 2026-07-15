@@ -8,7 +8,8 @@ architecture whose only difference is training-corpus era:
 
 Both lenses were fit on the *same* 233-passage pre-1931 bridge corpus (layers
 27–34 → target 39, d=5120), so the corpus is held fixed and the century of
-pretraining is the only intervention.
+pretraining is the only intervention. E-Q repeats the map estimation through
+a retained, known-contaminated WikiText lens pair as a corpus foil.
 
 ## Headline
 
@@ -18,7 +19,11 @@ up to rotation. Conservation is **monotone in component variance** (pattern-r
 (survives a whitened-rotation control, E-J) and above a measured same-model
 noise floor (E-K: floor tail r = 0.975 vs cross-century 0.078). Drift
 concentrates in the low-variance tail — 61% of drift energy in components
-holding 5.9% of variance. Rotation-mediated transplant installs 1930-specific
+holding 5.9% of variance. The foil comparison (E-Q) finds that the estimated
+model-to-model transform is corpus-robust but only approximately rotational:
+clean↔foil transfer costs 0.025–0.030 paired cosine, while a validated linear
+map outperforms rotation through shared contraction and anisotropic stretch.
+Rotation-mediated transplant installs 1930-specific
 content in the web model and vice-versa (E-C), surviving a full
 sham/raw/null/specificity falsification battery plus matched-effective-dose
 (E-L) and matched-reference-set (E-M) controls — **but the preregistered
@@ -36,8 +41,10 @@ positive). The spectral results (E-I/E-J/E-K) are unaffected.
 Full narrative, every number, decision rule, and caveat: **[`FINDINGS.md`](FINDINGS.md)**.
 Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.ipynb)**
 (live cells recompute E-A geometry; the rest render from the tracked JSON).
+The lightweight shared lab notebook is served from Elsie-1 at
+**[192.168.1.110:8791](http://192.168.1.110:8791/)** when the host is online.
 
-## The experiment arc (E-A → E-O)
+## The experiment arc (E-A → E-Q)
 
 | script | what |
 |---|---|
@@ -58,6 +65,7 @@ Follow-along notebook: **[`diachrony_walkthrough.ipynb`](diachrony_walkthrough.i
 | `en_panel.py`, `en_panel_prereg.md` | **preregistered** 18-word confirmatory panel — H1 negative, low-arm tripwire fired; transplant claim suspended |
 | `en_validate.py`, `en_analysis.py`, `en_stats_tests.py`, `en_merge.py` | E-N outcome-blind validator, amended analysis (Amendments 1–2), tests, two-node merge |
 | `eo_register_strip.py` | exploratory channel decomposition of the E-N margins — neighborhood + topical penumbra, register refuted |
+| `eq_transform_foil.py` | clean-vs-WikiText transform families, held-out transfer, and map-norm stability control |
 
 ## Setup
 
@@ -74,7 +82,8 @@ larger `mechinterp-play` stack on the original DGX Spark (GB10) box:
   (`jlens`, `talkie`, `happy-model-happy-life` → `talkie_lens_ui`/`happy_life`).
 - Model snapshots (`talkie-1930-13b-base`, `talkie-web-13b-base`) resolve from
   the local HF hub cache; the bridge lens lives in
-  `~/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709/`.
+  `~/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709/`; E-Q's
+  WikiText foil lives in `~/mechinterp-play/artifacts/talkie_jlens_20260709/`.
 
 This repo is the record of methods and results — code, findings, the rendered
 notebook, and the JSON data behind every figure. Large regenerable tensors

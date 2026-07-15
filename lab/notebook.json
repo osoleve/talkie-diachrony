@@ -1,9 +1,98 @@
 {
-  "status": "Materials ready",
-  "updated": "2026-07-15 15:30 ET",
+  "status": "First pass interpreted",
+  "updated": "2026-07-15 15:58 ET",
   "question": "Does the vintage-to-web transform belong to the models, or to the corpus used to observe them?",
-  "current": "The shared notebook is live. The recovered foil is moving beside the clean pair so both views can enter one outcome-blind comparison.",
+  "current": "The clean and contaminated lenses imply the same transform family: a shared rotation-like address change, strong contraction, and a smaller direction-dependent deformation. Corpus transfer costs little; large full-matrix differences mostly occupy weakly supported directions.",
   "entries": [
+    {
+      "time": "15:58 ET",
+      "kind": "question",
+      "title": "Where does the non-rotational remainder live?",
+      "body": "The natural next question is spectral: does the extra stretch live mainly in the low-variance tail where earlier experiments located diachronic drift, or does it also reshape the conserved head? That distinction would turn “approximately rotational” into a more precise geometric statement."
+    },
+    {
+      "time": "15:57 ET",
+      "kind": "observation",
+      "title": "The stretch replicates through the foil",
+      "body": "Both corpora prefer essentially the same global contraction and the same degree of direction-dependent deformation. The flexible maps are themselves nearly as similar across corpora as the rotations are, so the non-rotational remainder does not look like a contamination artifact.",
+      "metrics": [
+        "global scale 0.63 / 0.62",
+        "linear-map cosine 0.952"
+      ]
+    },
+    {
+      "time": "15:56 ET",
+      "kind": "observation",
+      "title": "Transform families transfer with a small price",
+      "body": "A transform learned through the clean lens predicts the contaminated view almost as well as that view's own transform, and the reverse is equally true. This holds for rotation, scaled rotation, and the flexible linear family.",
+      "metrics": [
+        "paired-cosine penalty 0.025–0.030",
+        "transferred linear R² 0.23–0.24"
+      ]
+    },
+    {
+      "time": "15:55 ET",
+      "kind": "observation",
+      "title": "Contraction is real; anisotropy adds more",
+      "body": "Rotation alone preserves word identity but reconstructs directions poorly. Adding one shared scale recovers meaningful variance; allowing different directions to contract differently recovers more. The gain is held out and nearly identical under both corpora.",
+      "metrics": [
+        "scaled-rotation R² about 0.16",
+        "linear R² 0.25–0.27"
+      ]
+    },
+    {
+      "time": "15:50 ET",
+      "kind": "decision",
+      "title": "Bracket the stretch before naming it",
+      "body": "The most flexible map preferred the edge of the first search range. The qualitative gain is held out, but its exact shape is not yet settled. Widen the comparison and ask each clean-derived family to predict the foil directly, and vice versa, before freezing the interpretation."
+    },
+    {
+      "time": "15:47 ET",
+      "kind": "observation",
+      "title": "The raw norm failed its own control",
+      "body": "Two maps fit on different halves of the same corpus disagree far more than clean and contaminated maps fit on the same words. This makes the whole-matrix distance a poor headline: much of it lives in directions the observed words barely constrain. On supported word geometry, the corpus effect is comparatively small.",
+      "metrics": [
+        "cross-corpus action gap 0.30",
+        "same-corpus split gap 0.94–0.96"
+      ]
+    },
+    {
+      "time": "15:46 ET",
+      "kind": "observation",
+      "title": "The two transforms converge with depth",
+      "body": "From layer 27 through 34, the clean and foil rotations become steadily more alike. There is no reversal or isolated sweet spot; the agreement tightens across the entire late-layer band.",
+      "metrics": [
+        "map cosine 0.928 → 0.979",
+        "action gap 0.41 → 0.22"
+      ]
+    },
+    {
+      "time": "15:45 ET",
+      "kind": "observation",
+      "title": "Roughly rotational is right, but incomplete",
+      "body": "A rotation captures a strong shared address system and almost perfectly retrieves word identity, yet it reconstructs only about half of each held-out target direction. A shared shrink helps, and allowing direction-dependent deformation helps more. The version change is therefore rotation-like without being rotation-only.",
+      "metrics": [
+        "rotation cosine 0.48",
+        "regularized linear cosine 0.56",
+        "retrieval about 95%"
+      ]
+    },
+    {
+      "time": "15:43 ET",
+      "kind": "observation",
+      "title": "The first layer says similar, not identical",
+      "body": "At layer 27 the clean and foil rotations point strongly in the same overall direction, but they move held-out words differently enough to matter. One layer is not a finding; the useful question is whether this gap shrinks, grows, or changes character through the band.",
+      "metrics": [
+        "map cosine 0.928",
+        "held-out action gap 0.41"
+      ]
+    },
+    {
+      "time": "15:40 ET",
+      "kind": "decision",
+      "title": "Freeze the comparison before opening the result",
+      "body": "Both corpora use one lexical split and the same scoring. We will compare their rotations in two ways: as matrices, and by how differently they move held-out words. The second is the result that matters."
+    },
     {
       "time": "15:28 ET",
       "kind": "decision",

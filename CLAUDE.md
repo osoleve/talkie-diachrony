@@ -7,7 +7,7 @@ caveat. This file is operational knowledge.
 
 ## Conventions
 
-- **Experiment letters.** Each experiment is `e<letter>_*.py` (E-A … E-N so
+- **Experiment letters.** Each experiment is `e<letter>_*.py` (E-A … E-Q so
   far). A new experiment gets the next letter, its own
   `artifacts/e<letter>_<name>_<YYYYMMDD>/` directory, and a FINDINGS.md
   section. Follow-ups within an experiment share its letter
@@ -68,7 +68,15 @@ machinery to reuse: `en_validate.py` (structural validation),
   reruns skip completed words, so crashes are cheap.
 - Model snapshots resolve from the local HF hub cache
   (`talkie-lm/talkie-{1930,web}-13b-base`); lenses live in
-  `~/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709/`.
+  `~/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709/`. The
+  retained WikiText foil used by E-Q lives in
+  `~/mechinterp-play/artifacts/talkie_jlens_20260709/`.
+- **Shared lab notebook.** `lab/index.html` reads the mutable, gitignored
+  `lab/live.json` every five seconds, falling back to tracked
+  `lab/notebook.json`. On Elsie-1, `diachrony-lab.service` serves it on port
+  8791. Keep entries conceptual (questions, decisions, observations,
+  caveats), not as command logs; checkpoint durable states into
+  `notebook.json`.
 
 ## Reusable machinery (prefer these over reimplementing)
 

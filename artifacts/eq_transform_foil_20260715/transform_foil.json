@@ -1,0 +1,990 @@
+{
+  "experiment": "E-Q transform-family foil",
+  "question": "Does the vintage-to-web map persist across lens-fitting corpora?",
+  "inputs": {
+    "n_shared": 26503,
+    "lens_sha256": {
+      "bridge": {
+        "vintage": "ab81abad5a7e4b44cb05f8f28eb682ff421c8ae31a81fdfa01de66bb56b21eb9",
+        "web": "a9afd8ed4110a4eed6a4f5a1c26f881fe34792cfba3dd40fffe743fdacbe894b"
+      },
+      "wikitext_foil": {
+        "vintage": "33e87e7b087afc3bce27b6fcf9fc938bd2ecc1cc5a3da6cfce619c40772d367c",
+        "web": "1833e6895c29fce67a792b7b3606540ba3edf787ef9806971b6b7b5cfed0b1de"
+      }
+    }
+  },
+  "split": {
+    "seed": 1930,
+    "train": 17226,
+    "validation": 2650,
+    "fit_for_layer_screen": 19876,
+    "test": 6627
+  },
+  "layers": {
+    "27": {
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.5259454846382141,
+          "relative_error": 0.9739446640014648,
+          "centered_r2": 0.05143177509307861,
+          "predicted_norm_mean": 1.0004737377166748,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9636336200392335,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.5286595225334167,
+          "relative_error": 0.9711538553237915,
+          "centered_r2": 0.056860148906707764,
+          "predicted_norm_mean": 1.0004762411117554,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9622755394597857,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      },
+      "rotation_distance": {
+        "frobenius_over_sqrt_d": 0.3829127252101898,
+        "frobenius_cosine": 0.9280921816825867,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.4114340841770172,
+            "mean_action_cosine": 0.9154453873634338
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.4180575907230377,
+            "mean_action_cosine": 0.9126982688903809
+          }
+        }
+      },
+      "cross_application": {
+        "bridge_map_on_wikitext": {
+          "paired_cosine": 0.47257357835769653,
+          "relative_error": 1.0273158550262451,
+          "centered_r2": -0.055377840995788574,
+          "predicted_norm_mean": 1.000489354133606,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9553342387203863,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_map_on_bridge": {
+          "paired_cosine": 0.47077715396881104,
+          "relative_error": 1.0290817022323608,
+          "centered_r2": -0.05900919437408447,
+          "predicted_norm_mean": 1.0005245208740234,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9616719480911423,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      }
+    },
+    "28": {
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.5184531807899475,
+          "relative_error": 0.9816054105758667,
+          "centered_r2": 0.03645080327987671,
+          "predicted_norm_mean": 1.0004652738571167,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9634827221970725,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.5213298201560974,
+          "relative_error": 0.9786546230316162,
+          "centered_r2": 0.04223501682281494,
+          "predicted_norm_mean": 1.0004340410232544,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9613701524068206,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      },
+      "rotation_distance": {
+        "frobenius_over_sqrt_d": 0.3590392470359802,
+        "frobenius_cosine": 0.9368000030517578,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.38419461250305176,
+            "mean_action_cosine": 0.9262662529945374
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.3905082643032074,
+            "mean_action_cosine": 0.9238208532333374
+          }
+        }
+      },
+      "cross_application": {
+        "bridge_map_on_wikitext": {
+          "paired_cosine": 0.4731682538986206,
+          "relative_error": 1.026727557182312,
+          "centered_r2": -0.054169416427612305,
+          "predicted_norm_mean": 1.0004737377166748,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.955636034404708,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_map_on_bridge": {
+          "paired_cosine": 0.47094810009002686,
+          "relative_error": 1.0288875102996826,
+          "centered_r2": -0.05860936641693115,
+          "predicted_norm_mean": 1.0004702806472778,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9607665610381771,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      }
+    },
+    "29": {
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.5116435885429382,
+          "relative_error": 0.9885327219963074,
+          "centered_r2": 0.022803187370300293,
+          "predicted_norm_mean": 1.0004879236221313,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9583521955636034,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.5130876898765564,
+          "relative_error": 0.9870502352714539,
+          "centered_r2": 0.02573174238204956,
+          "predicted_norm_mean": 1.0004452466964722,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9575977063527992,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      },
+      "rotation_distance": {
+        "frobenius_over_sqrt_d": 0.33792299032211304,
+        "frobenius_cosine": 0.9441749453544617,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.3587183654308319,
+            "mean_action_cosine": 0.9357230067253113
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.3651517629623413,
+            "mean_action_cosine": 0.9333948493003845
+          }
+        }
+      },
+      "cross_application": {
+        "bridge_map_on_wikitext": {
+          "paired_cosine": 0.4724418520927429,
+          "relative_error": 1.0274467468261719,
+          "centered_r2": -0.05564677715301514,
+          "predicted_norm_mean": 1.000496745109558,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9505055077712389,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_map_on_bridge": {
+          "paired_cosine": 0.4712611436843872,
+          "relative_error": 1.0285899639129639,
+          "centered_r2": -0.05799734592437744,
+          "predicted_norm_mean": 1.0004830360412598,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9554851365625472,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      }
+    },
+    "30": {
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.49953708052635193,
+          "relative_error": 1.0007189512252808,
+          "centered_r2": -0.0014382600784301758,
+          "predicted_norm_mean": 1.0005035400390625,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9544288516674212,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.500745415687561,
+          "relative_error": 0.9994938969612122,
+          "centered_r2": 0.0010119080543518066,
+          "predicted_norm_mean": 1.0004721879959106,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9538252602987777,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      },
+      "rotation_distance": {
+        "frobenius_over_sqrt_d": 0.3162693679332733,
+        "frobenius_cosine": 0.951293408870697,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.3344230353832245,
+            "mean_action_cosine": 0.9441367387771606
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.33795467019081116,
+            "mean_action_cosine": 0.9429492950439453
+          }
+        }
+      },
+      "cross_application": {
+        "bridge_map_on_wikitext": {
+          "paired_cosine": 0.4663742482662201,
+          "relative_error": 1.0333442687988281,
+          "centered_r2": -0.06780040264129639,
+          "predicted_norm_mean": 1.000507116317749,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9483929379809869,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_map_on_bridge": {
+          "paired_cosine": 0.4650534689426422,
+          "relative_error": 1.0346183776855469,
+          "centered_r2": -0.0704350471496582,
+          "predicted_norm_mean": 1.000500202178955,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9517126905085257,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      }
+    },
+    "31": {
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.48395636677742004,
+          "relative_error": 1.0161612033843994,
+          "centered_r2": -0.03258347511291504,
+          "predicted_norm_mean": 1.000472903251648,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9479402444545043,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.4849744439125061,
+          "relative_error": 1.0151594877243042,
+          "centered_r2": -0.030548691749572754,
+          "predicted_norm_mean": 1.000476598739624,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9515617926663649,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      },
+      "rotation_distance": {
+        "frobenius_over_sqrt_d": 0.2870989739894867,
+        "frobenius_cosine": 0.960057258605957,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.3033510148525238,
+            "mean_action_cosine": 0.9540337324142456
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.30690211057662964,
+            "mean_action_cosine": 0.9529504179954529
+          }
+        }
+      },
+      "cross_application": {
+        "bridge_map_on_wikitext": {
+          "paired_cosine": 0.45751526951789856,
+          "relative_error": 1.0418702363967896,
+          "centered_r2": -0.08549368381500244,
+          "predicted_norm_mean": 1.0004764795303345,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9464312660328957,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_map_on_bridge": {
+          "paired_cosine": 0.4563430845737457,
+          "relative_error": 1.0430063009262085,
+          "centered_r2": -0.08786225318908691,
+          "predicted_norm_mean": 1.0004985332489014,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9465821638750566,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      }
+    },
+    "32": {
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.4786943197250366,
+          "relative_error": 1.021328330039978,
+          "centered_r2": -0.04311168193817139,
+          "predicted_norm_mean": 1.0004724264144897,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9489965293496303,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.48051828145980835,
+          "relative_error": 1.0195519924163818,
+          "centered_r2": -0.03948640823364258,
+          "predicted_norm_mean": 1.0004968643188477,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9517126905085257,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      },
+      "rotation_distance": {
+        "frobenius_over_sqrt_d": 0.2629426121711731,
+        "frobenius_cosine": 0.9666876792907715,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.27854520082473755,
+            "mean_action_cosine": 0.9612446427345276
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.2819916605949402,
+            "mean_action_cosine": 0.9602789878845215
+          }
+        }
+      },
+      "cross_application": {
+        "bridge_map_on_wikitext": {
+          "paired_cosine": 0.4571499526500702,
+          "relative_error": 1.042219638824463,
+          "centered_r2": -0.08622181415557861,
+          "predicted_norm_mean": 1.0004737377166748,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9467330617172175,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_map_on_bridge": {
+          "paired_cosine": 0.455243855714798,
+          "relative_error": 1.0440701246261597,
+          "centered_r2": -0.09008228778839111,
+          "predicted_norm_mean": 1.0005171298980713,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.946129470348574,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      }
+    },
+    "33": {
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.4717259407043457,
+          "relative_error": 1.0281542539596558,
+          "centered_r2": -0.05710124969482422,
+          "predicted_norm_mean": 1.0005161762237549,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9521653840350083,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.4745987057685852,
+          "relative_error": 1.025356411933899,
+          "centered_r2": -0.051355719566345215,
+          "predicted_norm_mean": 1.000519871711731,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9527689754036517,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      },
+      "rotation_distance": {
+        "frobenius_over_sqrt_d": 0.23805421590805054,
+        "frobenius_cosine": 0.9729896783828735,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.2532776892185211,
+            "mean_action_cosine": 0.9679589867591858
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.25620725750923157,
+            "mean_action_cosine": 0.967212975025177
+          }
+        }
+      },
+      "cross_application": {
+        "bridge_map_on_wikitext": {
+          "paired_cosine": 0.4552259147167206,
+          "relative_error": 1.0440880060195923,
+          "centered_r2": -0.09011960029602051,
+          "predicted_norm_mean": 1.0005178451538086,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9508073034555606,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_map_on_bridge": {
+          "paired_cosine": 0.4522360861301422,
+          "relative_error": 1.046959400177002,
+          "centered_r2": -0.09612393379211426,
+          "predicted_norm_mean": 1.0005383491516113,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9489965293496303,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      }
+    },
+    "34": {
+      "own_map": {
+        "bridge": {
+          "paired_cosine": 0.45746177434921265,
+          "relative_error": 1.0419533252716064,
+          "centered_r2": -0.08566653728485107,
+          "predicted_norm_mean": 1.0005383491516113,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.95246717971933,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_foil": {
+          "paired_cosine": 0.4611892104148865,
+          "relative_error": 1.0383564233779907,
+          "centered_r2": -0.07818412780761719,
+          "predicted_norm_mean": 1.0005161762237549,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9562396257733514,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      },
+      "rotation_distance": {
+        "frobenius_over_sqrt_d": 0.21032889187335968,
+        "frobenius_cosine": 0.9791693091392517,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.2242148369550705,
+            "mean_action_cosine": 0.9748907089233398
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.22897329926490784,
+            "mean_action_cosine": 0.9738132953643799
+          }
+        }
+      },
+      "cross_application": {
+        "bridge_map_on_wikitext": {
+          "paired_cosine": 0.4456402361392975,
+          "relative_error": 1.0532441139221191,
+          "centered_r2": -0.10932314395904541,
+          "predicted_norm_mean": 1.0005394220352173,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.9536743624566169,
+          "retrieval_chance": 0.0001508978421608571
+        },
+        "wikitext_map_on_bridge": {
+          "paired_cosine": 0.4423086941242218,
+          "relative_error": 1.056399941444397,
+          "centered_r2": -0.11598062515258789,
+          "predicted_norm_mean": 1.0005310773849487,
+          "target_norm_mean": 1.0,
+          "retrieval_at_1": 0.950354609929078,
+          "retrieval_chance": 0.0001508978421608571
+        }
+      }
+    }
+  },
+  "mid_layer": 31,
+  "git": {
+    "commit": "5be7378e79da3e6bd9c29f0ec99a9bf77c18d36f",
+    "dirty": false,
+    "status": [],
+    "script_sha256": "984c3d8d0d45d3e6c3cb8e09d575c522da5696c64334bdc5e9d36a097066fbb9"
+  },
+  "family_screen": {
+    "bridge": {
+      "identity_origin": {
+        "paired_cosine": -0.0013154958141967654,
+        "relative_error": 1.415143370628357,
+        "centered_r2": -1.0026309490203857,
+        "predicted_norm_mean": 1.0,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.0,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "orthogonal_origin": {
+        "paired_cosine": 0.4766197204589844,
+        "relative_error": 1.023361325263977,
+        "centered_r2": -0.04726850986480713,
+        "predicted_norm_mean": 1.00047767162323,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9470348574015391,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "orthogonal_affine": {
+        "paired_cosine": 0.4841225743293762,
+        "relative_error": 1.0609403848648071,
+        "centered_r2": -0.12559425830841064,
+        "predicted_norm_mean": 1.0115562677383423,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9462803681907349,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "similarity_affine": {
+        "scale": 0.631054699420929,
+        "paired_cosine": 0.4995996356010437,
+        "relative_error": 0.9168263673782349,
+        "centered_r2": 0.1594294309616089,
+        "predicted_norm_mean": 0.6718887090682983,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9379809868718877,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "ridge_linear_affine": {
+        "paired_cosine": 0.5605587363243103,
+        "relative_error": 0.8571156859397888,
+        "centered_r2": 0.26535284519195557,
+        "predicted_norm_mean": 0.5220199227333069,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9476384487701826,
+        "retrieval_chance": 0.0001508978421608571,
+        "ridge": {
+          "base_mean_eigenvalue": 0.00018545477360021323,
+          "selected_alpha": 1.0,
+          "selected_ridge": 0.00018545477360021323,
+          "validation": [
+            {
+              "alpha": 0.0001,
+              "ridge": 1.8545477360021324e-08,
+              "paired_cosine": 0.5108050107955933,
+              "relative_error": 0.9512210488319397,
+              "centered_r2": 0.09517836570739746,
+              "predicted_norm_mean": 0.8224511742591858,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 0.001,
+              "ridge": 1.8545477360021322e-07,
+              "paired_cosine": 0.5122168660163879,
+              "relative_error": 0.9484638571739197,
+              "centered_r2": 0.10041618347167969,
+              "predicted_norm_mean": 0.8188266754150391,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 0.01,
+              "ridge": 1.8545477360021323e-06,
+              "paired_cosine": 0.5207816362380981,
+              "relative_error": 0.93187415599823,
+              "centered_r2": 0.1316104531288147,
+              "predicted_norm_mean": 0.7958123087882996,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 0.1,
+              "ridge": 1.8545477360021323e-05,
+              "paired_cosine": 0.5495814681053162,
+              "relative_error": 0.8796965479850769,
+              "centered_r2": 0.22613394260406494,
+              "predicted_norm_mean": 0.7034846544265747,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 0.3,
+              "ridge": 5.563643208006397e-05,
+              "paired_cosine": 0.5647585988044739,
+              "relative_error": 0.8555622100830078,
+              "centered_r2": 0.2680131196975708,
+              "predicted_norm_mean": 0.6259862184524536,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 1.0,
+              "ridge": 0.00018545477360021323,
+              "paired_cosine": 0.5674850940704346,
+              "relative_error": 0.8522183895111084,
+              "centered_r2": 0.2737237811088562,
+              "predicted_norm_mean": 0.5233033895492554,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 3.0,
+              "ridge": 0.0005563643208006397,
+              "paired_cosine": 0.5449934601783752,
+              "relative_error": 0.8762694001197815,
+              "centered_r2": 0.2321518063545227,
+              "predicted_norm_mean": 0.4247032105922699,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 10.0,
+              "ridge": 0.0018545477360021323,
+              "paired_cosine": 0.4810374081134796,
+              "relative_error": 0.9204328656196594,
+              "centered_r2": 0.1528031826019287,
+              "predicted_norm_mean": 0.33674731850624084,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 30.0,
+              "ridge": 0.005563643208006397,
+              "paired_cosine": 0.39859339594841003,
+              "relative_error": 0.9572840332984924,
+              "centered_r2": 0.08360713720321655,
+              "predicted_norm_mean": 0.29281437397003174,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 100.0,
+              "ridge": 0.018545477360021323,
+              "paired_cosine": 0.3264012634754181,
+              "relative_error": 0.9821257591247559,
+              "centered_r2": 0.035428762435913086,
+              "predicted_norm_mean": 0.27542829513549805,
+              "target_norm_mean": 1.0
+            }
+          ]
+        },
+        "singular_values": {
+          "minimum": 1.3251242592104973e-07,
+          "p05": 0.008791076019406319,
+          "p25": 0.060487549751996994,
+          "median": 0.1597789227962494,
+          "p75": 0.32965144515037537,
+          "p95": 0.6350893974304199,
+          "maximum": 1.3301331996917725,
+          "geometric_mean": 0.12023698538541794,
+          "log_singular_sd": 1.3975363969802856,
+          "fraction_within_10pct_of_geomean": 0.056640625,
+          "scaled_polar_error_fraction": 0.6735914349555969
+        }
+      },
+      "linear_polar_rotation_affine": {
+        "paired_cosine": 0.46736887097358704,
+        "relative_error": 1.0782320499420166,
+        "centered_r2": -0.16258442401885986,
+        "predicted_norm_mean": 1.0117162466049194,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9458276746642523,
+        "retrieval_chance": 0.0001508978421608571
+      }
+    },
+    "wikitext_foil": {
+      "identity_origin": {
+        "paired_cosine": -0.0010576631175354123,
+        "relative_error": 1.4149612188339233,
+        "centered_r2": -1.002115249633789,
+        "predicted_norm_mean": 1.0,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.0,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "orthogonal_origin": {
+        "paired_cosine": 0.47781088948249817,
+        "relative_error": 1.0222015380859375,
+        "centered_r2": -0.04489588737487793,
+        "predicted_norm_mean": 1.0004889965057373,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9494492228761129,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "orthogonal_affine": {
+        "paired_cosine": 0.4905845820903778,
+        "relative_error": 1.0680384635925293,
+        "centered_r2": -0.14070606231689453,
+        "predicted_norm_mean": 1.0192457437515259,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.946129470348574,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "similarity_affine": {
+        "scale": 0.6201789975166321,
+        "paired_cosine": 0.5098267793655396,
+        "relative_error": 0.9173848032951355,
+        "centered_r2": 0.1584051251411438,
+        "predicted_norm_mean": 0.6745281219482422,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.932397766711936,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "ridge_linear_affine": {
+        "paired_cosine": 0.561080276966095,
+        "relative_error": 0.8645831942558289,
+        "centered_r2": 0.25249606370925903,
+        "predicted_norm_mean": 0.5283456444740295,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9447713897691263,
+        "retrieval_chance": 0.0001508978421608571,
+        "ridge": {
+          "base_mean_eigenvalue": 0.00018514679686632007,
+          "selected_alpha": 1.0,
+          "selected_ridge": 0.00018514679686632007,
+          "validation": [
+            {
+              "alpha": 0.0001,
+              "ridge": 1.851467968663201e-08,
+              "paired_cosine": 0.511519730091095,
+              "relative_error": 0.959399938583374,
+              "centered_r2": 0.07955187559127808,
+              "predicted_norm_mean": 0.8223821520805359,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 0.001,
+              "ridge": 1.8514679686632008e-07,
+              "paired_cosine": 0.5132041573524475,
+              "relative_error": 0.9561214447021484,
+              "centered_r2": 0.08583182096481323,
+              "predicted_norm_mean": 0.8181518316268921,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 0.01,
+              "ridge": 1.8514679686632008e-06,
+              "paired_cosine": 0.5229547619819641,
+              "relative_error": 0.9373722672462463,
+              "centered_r2": 0.12133324146270752,
+              "predicted_norm_mean": 0.792504608631134,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 0.1,
+              "ridge": 1.851467968663201e-05,
+              "paired_cosine": 0.5527058839797974,
+              "relative_error": 0.8841378092765808,
+              "centered_r2": 0.21830034255981445,
+              "predicted_norm_mean": 0.6982519626617432,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 0.3,
+              "ridge": 5.554403905989602e-05,
+              "paired_cosine": 0.5667307376861572,
+              "relative_error": 0.8619066476821899,
+              "centered_r2": 0.2571169137954712,
+              "predicted_norm_mean": 0.6242173910140991,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 1.0,
+              "ridge": 0.00018514679686632007,
+              "paired_cosine": 0.5675651431083679,
+              "relative_error": 0.8599081039428711,
+              "centered_r2": 0.2605580687522888,
+              "predicted_norm_mean": 0.5297712683677673,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 3.0,
+              "ridge": 0.0005554403905989602,
+              "paired_cosine": 0.5445936918258667,
+              "relative_error": 0.88236004114151,
+              "centered_r2": 0.22144079208374023,
+              "predicted_norm_mean": 0.4417385458946228,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 10.0,
+              "ridge": 0.0018514679686632007,
+              "paired_cosine": 0.48595255613327026,
+              "relative_error": 0.922543466091156,
+              "centered_r2": 0.14891356229782104,
+              "predicted_norm_mean": 0.3641834557056427,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 30.0,
+              "ridge": 0.005554403905989602,
+              "paired_cosine": 0.41506800055503845,
+              "relative_error": 0.9565998315811157,
+              "centered_r2": 0.08491665124893188,
+              "predicted_norm_mean": 0.32396838068962097,
+              "target_norm_mean": 1.0
+            },
+            {
+              "alpha": 100.0,
+              "ridge": 0.018514679686632007,
+              "paired_cosine": 0.35260581970214844,
+              "relative_error": 0.9807237982749939,
+              "centered_r2": 0.03818082809448242,
+              "predicted_norm_mean": 0.30637750029563904,
+              "target_norm_mean": 1.0
+            }
+          ]
+        },
+        "singular_values": {
+          "minimum": 2.726420461840462e-06,
+          "p05": 0.008432398550212383,
+          "p25": 0.05920187383890152,
+          "median": 0.15782293677330017,
+          "p75": 0.32509174942970276,
+          "p95": 0.6103007793426514,
+          "maximum": 1.3102130889892578,
+          "geometric_mean": 0.11764933168888092,
+          "log_singular_sd": 1.3961225748062134,
+          "fraction_within_10pct_of_geomean": 0.05625000223517418,
+          "scaled_polar_error_fraction": 0.668552815914154
+        }
+      },
+      "linear_polar_rotation_affine": {
+        "paired_cosine": 0.47350579500198364,
+        "relative_error": 1.0860487222671509,
+        "centered_r2": -0.17950153350830078,
+        "predicted_norm_mean": 1.019408106803894,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9476384487701826,
+        "retrieval_chance": 0.0001508978421608571
+      }
+    }
+  },
+  "mid_layer_family_cross_application": {
+    "bridge_map_on_wikitext_foil": {
+      "orthogonal_origin": {
+        "paired_cosine": 0.4505966007709503,
+        "relative_error": 1.0484955310821533,
+        "centered_r2": -0.099342942237854,
+        "predicted_norm_mean": 1.000481128692627,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9443186962426438,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "orthogonal_affine": {
+        "paired_cosine": 0.46317383646965027,
+        "relative_error": 1.0889004468917847,
+        "centered_r2": -0.18570423126220703,
+        "predicted_norm_mean": 1.017702579498291,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9432624113475178,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "similarity_affine": {
+        "paired_cosine": 0.48085013031959534,
+        "relative_error": 0.935268223285675,
+        "centered_r2": 0.1252734661102295,
+        "predicted_norm_mean": 0.6761471033096313,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9333031537649011,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "ridge_linear_affine": {
+        "paired_cosine": 0.5358340740203857,
+        "relative_error": 0.8759465217590332,
+        "centered_r2": 0.23271769285202026,
+        "predicted_norm_mean": 0.5304683446884155,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9437151048740003,
+        "retrieval_chance": 0.0001508978421608571
+      }
+    },
+    "wikitext_foil_map_on_bridge": {
+      "orthogonal_origin": {
+        "paired_cosine": 0.4492117464542389,
+        "relative_error": 1.0498321056365967,
+        "centered_r2": -0.10214734077453613,
+        "predicted_norm_mean": 1.0005122423171997,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.944016900558322,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "orthogonal_affine": {
+        "paired_cosine": 0.4603378176689148,
+        "relative_error": 1.082027792930603,
+        "centered_r2": -0.17078399658203125,
+        "predicted_norm_mean": 1.0182470083236694,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9425079221367134,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "similarity_affine": {
+        "paired_cosine": 0.47530725598335266,
+        "relative_error": 0.9298831224441528,
+        "centered_r2": 0.13531750440597534,
+        "predicted_norm_mean": 0.6714990139007568,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9283235249735928,
+        "retrieval_chance": 0.0001508978421608571
+      },
+      "ridge_linear_affine": {
+        "paired_cosine": 0.5304831266403198,
+        "relative_error": 0.8717814683914185,
+        "centered_r2": 0.2399970293045044,
+        "predicted_norm_mean": 0.5108123421669006,
+        "target_norm_mean": 1.0,
+        "retrieval_at_1": 0.9420552286102308,
+        "retrieval_chance": 0.0001508978421608571
+      }
+    }
+  },
+  "mid_layer_map_comparison": {
+    "origin_rotations": {
+      "frobenius_over_sqrt_d": 0.2877657115459442,
+      "frobenius_cosine": 0.9598926901817322,
+      "action": {
+        "bridge": {
+          "relative_disagreement": 0.3035842478275299,
+          "mean_action_cosine": 0.9539638757705688
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.3072441816329956,
+          "mean_action_cosine": 0.9528462886810303
+        }
+      }
+    },
+    "affine_rotations": {
+      "frobenius_over_sqrt_d": 0.2881785035133362,
+      "frobenius_cosine": 0.9597571492195129,
+      "action": {
+        "bridge": {
+          "relative_disagreement": 0.2980751395225525,
+          "mean_action_cosine": 0.9556213021278381
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.3014915883541107,
+          "mean_action_cosine": 0.9545971751213074
+        }
+      }
+    },
+    "ridge_linear_maps": {
+      "relative_frobenius": 0.3125667870044708,
+      "frobenius_cosine": 0.9516211152076721,
+      "action": {
+        "bridge": {
+          "relative_disagreement": 0.3055320680141449,
+          "mean_action_cosine": 0.9550250768661499
+        },
+        "wikitext_foil": {
+          "relative_disagreement": 0.2996019721031189,
+          "mean_action_cosine": 0.9556316137313843
+        }
+      }
+    },
+    "split_half_stability": {
+      "bridge": {
+        "frobenius_over_sqrt_d": 1.2398958206176758,
+        "frobenius_cosine": 0.2326255589723587,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.9577393531799316,
+            "mean_action_cosine": 0.5418257117271423
+          }
+        }
+      },
+      "wikitext_foil": {
+        "frobenius_over_sqrt_d": 1.240496039390564,
+        "frobenius_cosine": 0.2318713665008545,
+        "action": {
+          "wikitext_foil": {
+            "relative_disagreement": 0.9361205697059631,
+            "mean_action_cosine": 0.5622764825820923
+          }
+        }
+      },
+      "cross_corpus_half_a": {
+        "frobenius_over_sqrt_d": 0.2905026078224182,
+        "frobenius_cosine": 0.9591361880302429,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.30557504296302795,
+            "mean_action_cosine": 0.9533607959747314
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.3090590536594391,
+            "mean_action_cosine": 0.9522900581359863
+          }
+        }
+      },
+      "cross_corpus_half_b": {
+        "frobenius_over_sqrt_d": 0.289349764585495,
+        "frobenius_cosine": 0.959389328956604,
+        "action": {
+          "bridge": {
+            "relative_disagreement": 0.3057542145252228,
+            "mean_action_cosine": 0.9533028602600098
+          },
+          "wikitext_foil": {
+            "relative_disagreement": 0.3092832565307617,
+            "mean_action_cosine": 0.9522178173065186
+          }
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 452.2145411968231
+}

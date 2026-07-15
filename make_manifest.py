@@ -51,6 +51,8 @@ EO_ARTIFACTS = ("fillers.json", "eo_senses_vintage.json",
                 "eo_senses_web.json", "partition.json",
                 "eo_analysis.json", "penumbra_pilot.json",
                 *(f"results_eo/{w}.json" for w in EO_WORDS))
+EQ_DIR = BASE / "diachrony/artifacts/eq_transform_foil_20260715"
+EQ_ARTIFACTS = ("transform_foil.json",)
 EN_DIR = BASE / "diachrony/artifacts/en_panel_20260713"
 EN_ARTIFACTS = ("candidates.json", "fragcheck_vintage.json",
                 "fragcheck_web.json", "panel.json", "senses_vintage.json",
@@ -109,7 +111,7 @@ def git_out(*args: str) -> str:
 def main() -> None:
     bridge_meta = json.loads((LENS_DIR / "prompts.json").read_text())
     manifest = {
-        "purpose": "audit trail for the diachrony (E-A..E-L) experiments",
+        "purpose": "audit trail for the diachrony (E-A..E-Q) experiments",
         "models": {
             "vintage": model_entry("talkie-lm/talkie-1930-13b-base",
                                    VINTAGE_SNAP, "final.ckpt"),
@@ -211,6 +213,21 @@ def main() -> None:
                     name: {**file_id(EO_DIR / name),
                            "sha256": sha256(EO_DIR / name)}
                     for name in EO_ARTIFACTS
+                },
+            },
+            "eq_transform_foil": {
+                "status": "EXPLORATORY transform-family comparison: clean "
+                          "bridge vs known-contaminated WikiText foil; "
+                          "corpus-robust, approximately rotational with "
+                          "replicated contraction and anisotropic remainder",
+                "note": "artifact embeds clean run commit, dirty flag, "
+                        "script sha256, all four lens sha256s, shared split, "
+                        "held-out family metrics, transfer, and stability "
+                        "controls",
+                "artifacts": {
+                    name: {**file_id(EQ_DIR / name),
+                           "sha256": sha256(EQ_DIR / name)}
+                    for name in EQ_ARTIFACTS
                 },
             },
         },
