@@ -1,5 +1,5 @@
 {
- "purpose": "audit trail for the diachrony (E-A..E-Q) experiments",
+ "purpose": "audit trail for the diachrony (E-A..E-R) experiments",
  "models": {
   "vintage": {
    "hf_repo": "talkie-lm/talkie-1930-13b-base",
@@ -481,9 +481,20 @@
      "sha256": "22e3d07993a811748713854fe77b9cad2bbb182e4d8ab967e069ae4f5ef825de"
     }
    }
+  },
+  "er_midpoint_path": {
+   "status": "EXPLORATORY exact 50/50 corpus midpoint: induced rotation-action coordinate 0.506-0.515 across L27-L34; off-path residual falls 13.8% to 7.9%",
+   "note": "endpoint lens arithmetic makes raw J midpoint exact; artifact measures nonlinear row-normalization and Procrustes path, embeds clean run commit, lens hashes, split, dirty flag, and script sha256; complementary cloud-fit sampling control pending",
+   "artifacts": {
+    "midpoint_path.json": {
+     "path": "/home/osoleve/mechinterp-play/diachrony/artifacts/er_midpoint_path_20260715/midpoint_path.json",
+     "bytes": 31967,
+     "sha256": "915e1d2a61b8fb4950a4172201fc1c4b8629d0b465f5e9dec5e2d0c990084147"
+    }
+   }
   }
  },
- "manifest_generated_at_commit": "38b4649845ef826aa2f755f92596555a694fd770",
+ "manifest_generated_at_commit": "869369216867e6a08aae4797b8140b4f3397b4fc",
  "manifest_worktree_dirty": false,
  "results_commit_note": "the commit containing an artifact is identifiable from git history (git log --follow on the artifact path); the manifest does not attempt to self-reference its containing commit"
 }
