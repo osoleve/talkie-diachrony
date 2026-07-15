@@ -349,7 +349,10 @@
 
     async function refresh() {
       try {
-        const response = await fetch(`notebook.json?t=${Date.now()}`, { cache: "no-store" });
+        let response = await fetch(`live.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) {
+          response = await fetch(`notebook.json?t=${Date.now()}`, { cache: "no-store" });
+        }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         render(await response.json());
       } catch (error) {

@@ -12,3 +12,6 @@ artifacts/**/*.log
 # ruff/pytest caches
 .ruff_cache/
 .pytest_cache/
+
+# Mutable state served by the shared lab notebook.
+lab/live.json
