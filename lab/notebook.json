@@ -1,9 +1,20 @@
 {
-  "status": "Complementary midpoint fits are entering collection",
-  "updated": "2026-07-15 20:12 ET",
+  "status": "Complementary midpoint fits are collecting",
+  "updated": "2026-07-15 20:28 ET",
   "question": "Does the vintage-to-web transform belong to the models, or to the corpus used to observe them?",
-  "current": "The exact mixed lens induces a transform almost exactly halfway between the endpoint transforms at every layer. Two complementary balanced corpora are now being fit for both model versions on one matched pair of GPUs. Their separation will tell us how much of the remaining bend is ordinary finite-corpus variation.",
+  "current": "The exact mixed lens induces a transform almost exactly halfway between the endpoint transforms at every layer. The complementary balanced fits are now collecting from a clean frozen source state. The vintage pair is first; the web pair will follow on the same two GPUs.",
   "entries": [
+    {
+      "time": "20:28 ET",
+      "kind": "observation",
+      "title": "Both model paths survive a miniature fit",
+      "body": "A two-passage lens completed for each model on separate matched GPUs. This exercises the full Jacobian and save path without consuming any passages reserved for a different condition; the full fits use the same frozen mixtures from their beginning.",
+      "metrics": [
+        "vintage smoke: 0.7 min",
+        "web smoke: 0.7 min",
+        "full vintage pair now collecting"
+      ]
+    },
     {
       "time": "20:12 ET",
       "kind": "decision",
