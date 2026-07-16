@@ -1,9 +1,20 @@
 {
-  "status": "Complementary midpoint fits are collecting",
-  "updated": "2026-07-15 20:28 ET",
+  "status": "Complementary fits are restarting on reserved capacity",
+  "updated": "2026-07-15 21:27 ET",
   "question": "Does the vintage-to-web transform belong to the models, or to the corpus used to observe them?",
-  "current": "The exact mixed lens induces a transform almost exactly halfway between the endpoint transforms at every layer. The complementary balanced fits are now collecting from a clean frozen source state. The vintage pair is first; the web pair will follow on the same two GPUs.",
+  "current": "The first collection attempt was interrupted by spot-capacity preemption before either vintage fit completed. The experiment is restarting from the same clean frozen source state on non-spot copies of the same two Blackwell GPUs; corpora, ordering, and fit settings are unchanged.",
   "entries": [
+    {
+      "time": "21:27 ET",
+      "kind": "decision",
+      "title": "Repeat unchanged on non-spot capacity",
+      "body": "The provider reclaimed the spot pod during the first vintage wave, before a completed lens existed. We are repeating the collection on the same GPU model with reserved capacity. This is a pure execution retry: the frozen mixtures, ordering, model versions, and fitting configuration remain identical.",
+      "metrics": [
+        "completed lenses before interruption: 0",
+        "same 2 × 96 GB GPU family",
+        "experimental inputs unchanged"
+      ]
+    },
     {
       "time": "20:28 ET",
       "kind": "observation",
