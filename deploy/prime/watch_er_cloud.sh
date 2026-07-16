@@ -23,7 +23,15 @@ REMOTE_ROOT="$POD_HOME/mechinterp-play/diachrony"
 REMOTE_OUT="$REMOTE_ROOT/artifacts/er_mixture_lenses_20260715"
 REMOTE_RUN_LOG="$POD_HOME/er_run.log"
 REMOTE_RUN_PID="$POD_HOME/er_run.pid"
-SSH_OPTS=(-i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=15)
+SSH_OPTS=(
+  -i "$SSH_KEY"
+  -o BatchMode=yes
+  -o StrictHostKeyChecking=no
+  -o ConnectTimeout=15
+  -o ConnectionAttempts=1
+  -o ServerAliveInterval=10
+  -o ServerAliveCountMax=1
+)
 
 log() {
   printf '%s %s\n' "$(date --iso-8601=seconds)" "$*"
@@ -99,6 +107,12 @@ while true; do
         continue
         ;;
     esac
+  fi
+
+  if ! pod_ssh "true"; then
+    log "pod is active but SSH is temporarily unavailable; waiting"
+    sleep "$POLL_SECONDS"
+    continue
   fi
 
   if complete; then
