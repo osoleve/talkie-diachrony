@@ -80,8 +80,17 @@ while true; do
   status="$(pod_status || true)"
 
   if [[ "$status" != "ACTIVE" ]]; then
-    log "pod status is ${status:-unavailable}; watcher stopping"
-    exit 2
+    case "$status" in
+      TERMINATED|ERROR|FAILED)
+        log "pod status is $status; watcher stopping"
+        exit 2
+        ;;
+      *)
+        log "pod status is ${status:-unavailable}; waiting for recovery"
+        sleep "$POLL_SECONDS"
+        continue
+        ;;
+    esac
   fi
 
   if complete; then
