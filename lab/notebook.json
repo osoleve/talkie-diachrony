@@ -1,9 +1,26 @@
 {
-  "status": "Exact midpoint confirmed; sampling control pending",
-  "updated": "2026-07-15 17:12 ET",
+  "status": "Complementary midpoint fits are entering collection",
+  "updated": "2026-07-15 20:12 ET",
   "question": "Does the vintage-to-web transform belong to the models, or to the corpus used to observe them?",
-  "current": "The exact mixed lens induces a transform almost exactly halfway between the endpoint transforms at every layer. The small nonlinear bend shrinks steadily with depth. Complementary cloud fits are prepared to measure whether that bend exceeds finite-prompt and hardware variation.",
+  "current": "The exact mixed lens induces a transform almost exactly halfway between the endpoint transforms at every layer. Two complementary balanced corpora are now being fit for both model versions on one matched pair of GPUs. Their separation will tell us how much of the remaining bend is ordinary finite-corpus variation.",
   "entries": [
+    {
+      "time": "20:12 ET",
+      "kind": "decision",
+      "title": "Hold the hardware fixed across all four fits",
+      "body": "The two vintage fits and two web fits will all use the same matched pair of Blackwell GPUs. We will fit one complementary corpus per model together, then the other pair. This keeps hardware variation out of the comparison while preserving the exact complementary design.",
+      "metrics": [
+        "2 matched GPUs",
+        "2 complementary waves",
+        "same runtime for all four lenses"
+      ]
+    },
+    {
+      "time": "20:10 ET",
+      "kind": "question",
+      "title": "Is the observed bend larger than resampling noise?",
+      "body": "The exact arithmetic midpoint already establishes the center of the path. The new fits ask a narrower question: how far do two balanced, complementary samples wander around that center when every passage is used exactly once?"
+    },
     {
       "time": "17:12 ET",
       "kind": "observation",
