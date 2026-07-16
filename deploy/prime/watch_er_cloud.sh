@@ -5,16 +5,24 @@ set -euo pipefail
 # a stopped driver twice, retrieves verified final artifacts, and terminates the
 # pod on completion or after the wall-clock cap.
 
-POD_ID="${1:?usage: watch_er_cloud.sh POD_ID POD_HOST}"
-POD_HOST="${2:?usage: watch_er_cloud.sh POD_ID POD_HOST}"
+POD_ID="${1:?usage: watch_er_cloud.sh POD_ID POD_HOST [POD_USER]}"
+POD_HOST="${2:?usage: watch_er_cloud.sh POD_ID POD_HOST [POD_USER]}"
+POD_USER="${3:-root}"
 PRIME="${PRIME:-$HOME/.local/bin/prime}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_ed25519}"
 MAX_SECONDS="${MAX_SECONDS:-18000}"
 POLL_SECONDS="${POLL_SECONDS:-60}"
 MAX_RESTARTS="${MAX_RESTARTS:-2}"
 DEST="${DEST:-$HOME/mechinterp-play/diachrony/artifacts/er_mixture_lenses_20260715_cloud}"
-REMOTE_ROOT="/root/mechinterp-play/diachrony"
+if [[ "$POD_USER" == "root" ]]; then
+  POD_HOME="/root"
+else
+  POD_HOME="/home/$POD_USER"
+fi
+REMOTE_ROOT="$POD_HOME/mechinterp-play/diachrony"
 REMOTE_OUT="$REMOTE_ROOT/artifacts/er_mixture_lenses_20260715"
+REMOTE_RUN_LOG="$POD_HOME/er_run.log"
+REMOTE_RUN_PID="$POD_HOME/er_run.pid"
 SSH_OPTS=(-i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=15)
 
 log() {
@@ -22,7 +30,7 @@ log() {
 }
 
 pod_ssh() {
-  ssh "${SSH_OPTS[@]}" "root@$POD_HOST" "$@"
+  ssh "${SSH_OPTS[@]}" "$POD_USER@$POD_HOST" "$@"
 }
 
 pod_status() {
@@ -34,7 +42,7 @@ snapshot() {
   mkdir -p "$DEST"
   pod_ssh "tar -C '$REMOTE_ROOT/artifacts' -cf - er_mixture_lenses_20260715" |
     tar -C "$DEST" --strip-components=1 -xf -
-  pod_ssh "cat /root/er_run.log" >"$DEST/er_run.log" || true
+  pod_ssh "cat '$REMOTE_RUN_LOG'" >"$DEST/er_run.log" || true
   log "snapshot copied to $DEST"
 }
 
@@ -48,21 +56,21 @@ complete() {
     test -f '$REMOTE_OUT/mix_b/vintage/metadata.json' &&
     test -f '$REMOTE_OUT/mix_a/web/metadata.json' &&
     test -f '$REMOTE_OUT/mix_b/web/metadata.json' &&
-    grep -q 'all four E-R fits complete' /root/er_run.log
+    grep -q 'all four E-R fits complete' '$REMOTE_RUN_LOG'
   "
 }
 
 driver_running() {
-  pod_ssh "test -s /root/er_run.pid && kill -0 \$(cat /root/er_run.pid) 2>/dev/null"
+  pod_ssh "test -s '$REMOTE_RUN_PID' && kill -0 \$(cat '$REMOTE_RUN_PID') 2>/dev/null"
 }
 
 restart_driver() {
   pod_ssh "
     cd '$REMOTE_ROOT'
-    export HF_HOME=/root/mechinterp-play/.hf-cache
-    nohup bash deploy/prime/run_er_parallel.sh /root/mechinterp-play \
-      > /root/er_run.log 2>&1 &
-    echo \$! > /root/er_run.pid
+    export HF_HOME='$POD_HOME/mechinterp-play/.hf-cache'
+    nohup bash deploy/prime/run_er_parallel.sh '$POD_HOME/mechinterp-play' \
+      > '$REMOTE_RUN_LOG' 2>&1 &
+    echo \$! > '$REMOTE_RUN_PID'
   "
 }
 
