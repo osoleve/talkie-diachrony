@@ -26,9 +26,9 @@ df -h "$ROOT"
 echo ">> creating cloud venv"
 "$UV_BIN" venv --clear --python 3.12 "$VENV"
 
-echo ">> torch 2.12.1 cu128"
+echo ">> torch 2.11.0 cu128"
 "$UV_BIN" pip install --python "$VENV" \
-  --index "$TORCH_INDEX" "torch==2.12.1"
+  --index "$TORCH_INDEX" "torch==2.11.0"
 
 echo ">> local editables"
 "$UV_BIN" pip install --python "$VENV" \
@@ -53,7 +53,7 @@ print("gpu count", torch.cuda.device_count())
 for index in range(torch.cuda.device_count()):
     print(index, torch.cuda.get_device_name(index))
 assert torch.cuda.is_available()
-assert torch.__version__.startswith("2.12.1+")
+assert torch.__version__.startswith("2.11.0+")
 print("jlens", jlens.__file__)
 print("talkie", talkie.__file__)
 print("runtime", runtime.__file__)
@@ -72,4 +72,3 @@ echo ">> freezing and validating the E-R split"
 "$VENV/bin/python" "$ROOT/diachrony/er_mixture_lens_fit.py" prepare
 
 echo ">> cloud bootstrap complete"
-
