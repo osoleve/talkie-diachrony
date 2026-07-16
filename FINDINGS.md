@@ -890,6 +890,47 @@ disjoint and exhaustive) for four matched cloud fits. Their separation will
 measure finite-prompt variation, while their average-vs-endpoint-midpoint gap
 will expose cloud hardware/numerical displacement.
 
+## E-R cloud control: Complementary sampling around the midpoint (`er_cloud_mixture_analysis.py`, `artifacts/er_cloud_mixture_analysis_20260716/`) — EXPLORATORY
+
+Four new lenses fit the two Talkie versions on two complementary balanced
+corpora. Mix A contains 116 bridge + 117 foil passages; mix B contains
+117 bridge + 116 foil passages. Each has 233 passages, they are disjoint, and
+their union exhausts all 466 endpoint passages exactly once. The completed
+fits share one frozen source commit (`ea5993a`), script SHA, runtime, and matched
+RTX PRO 6000 Blackwell hardware. A spot attempt was preempted before producing
+any completed lens; the recorded results are the unchanged non-spot retry.
+
+- **The sampling center reproduces the exact midpoint path.** Averaging the
+  two fitted rotations' held-out actions gives coordinates **0.5145, 0.5134,
+  0.5126, 0.5087, 0.5087, 0.5079, 0.5061, 0.5081** from L27→L34. These differ
+  from the exact-midpoint coordinates by at most **0.00049**. Center off-path
+  residual falls monotonically **13.6% → 7.8%**, within 0.24 percentage points
+  of the exact-midpoint curve at every layer.
+- **The cloud fits close the raw lens identity to 0.025%.** For each model and
+  layer, `(J_mixA + J_mixB)/2` differs from
+  `(J_bridge + J_foil)/2` by only **0.022–0.025%** in relative Frobenius norm.
+  This bounds numerical/hardware displacement far below the geometric effects
+  being discussed.
+- **Finite-corpus variation is real, mostly sideways, and shrinks with
+  depth.** The complementary sampling half-span in held-out transform action
+  decreases monotonically from **9.34% to 7.94%** of the endpoint displacement.
+  Yet the individual along-path coordinates occupy only **0.504–0.518**, and
+  their largest separation is 0.0077. Most of the sampling wobble therefore
+  lies off the bridge→foil chord rather than changing the halfway conclusion.
+- **The late-layer bend is not cleanly larger than one sampling realization.**
+  Center curvature is about 1.45× the complementary half-span at L27, but the
+  ratio tightens to about 0.98× by L34. The midpoint *location* is robust; the
+  final few layers' 8–9% off-path curvature is the same scale as finite-prompt
+  wobble and should not be over-interpreted as a precisely resolved nonlinear
+  arc.
+
+**Interpretation:** the user's halfway prediction survives actual refitting,
+not just algebraic lens merging. Complementary resampling leaves a sizable
+off-axis uncertainty cloud, but its center recovers the exact midpoint path
+almost perfectly and numerical/hardware displacement is negligible. One
+complementary partition calibrates scale; it is not a multi-seed confidence
+interval.
+
 ## Next
 
 - Write-up: spectral arc ("conserved spectrum, drifting tail") is

@@ -1,9 +1,52 @@
 {
-  "status": "Complementary fits are restarting on reserved capacity",
-  "updated": "2026-07-15 21:27 ET",
+  "status": "Complementary control complete; the midpoint survives refitting",
+  "updated": "2026-07-16 00:24 ET",
   "question": "Does the vintage-to-web transform belong to the models, or to the corpus used to observe them?",
-  "current": "The first collection attempt was interrupted by spot-capacity preemption before either vintage fit completed. The experiment is restarting from the same clean frozen source state on non-spot copies of the same two Blackwell GPUs; corpora, ordering, and fit settings are unchanged.",
+  "current": "All four complementary fits are complete. Their averaged transform reproduces the exact midpoint path almost perfectly, while the separation between the two samples reveals a mostly off-axis finite-corpus wobble. The halfway location is robust; the small late-layer bend is only about as large as one complementary sampling half-span.",
   "entries": [
+    {
+      "time": "00:24 ET",
+      "kind": "observation",
+      "title": "The midpoint survives actual refitting",
+      "body": "The average action of the two separately fitted complementary transforms traces the same path as the exact merged-lens midpoint. The largest coordinate discrepancy is less than five ten-thousandths, and the depth-dependent curvature is reproduced.",
+      "metrics": [
+        "center coordinate 0.506–0.514",
+        "max difference from exact midpoint 0.00049",
+        "center off-path 13.6% → 7.8%"
+      ]
+    },
+    {
+      "time": "00:23 ET",
+      "kind": "observation",
+      "title": "Sampling wobbles sideways more than along the path",
+      "body": "The two complementary estimates differ by roughly eight to nine percent of the clean-to-foil displacement, but their along-path coordinates remain tightly clustered around halfway. Most finite-corpus variation is therefore orthogonal to the endpoint chord.",
+      "metrics": [
+        "sampling half-span 9.3% → 7.9%",
+        "individual coordinates 0.504–0.518",
+        "monotone tightening with depth"
+      ]
+    },
+    {
+      "time": "00:22 ET",
+      "kind": "caveat",
+      "title": "The late bend is sampling-scale",
+      "body": "Early-layer curvature is larger than the complementary sampling half-span, but the two become comparable by the final layer. The midpoint location is well resolved; the precise late-layer curvature is not. One complementary partition is a scale calibration, not a confidence interval.",
+      "metrics": [
+        "bend / half-span 1.45× at L27",
+        "bend / half-span 0.98× at L34"
+      ]
+    },
+    {
+      "time": "00:20 ET",
+      "kind": "observation",
+      "title": "All four production lenses completed",
+      "body": "Both complementary corpora were fit for both Talkie versions on matched non-spot hardware. Their raw average closes against the endpoint midpoint to about one part in four thousand, making numerical and hardware displacement negligible here.",
+      "metrics": [
+        "4 × 233-passage lenses",
+        "raw midpoint error 0.022–0.025%",
+        "paid pod terminated after retrieval"
+      ]
+    },
     {
       "time": "21:27 ET",
       "kind": "decision",
