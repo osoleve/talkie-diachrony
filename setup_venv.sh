@@ -15,6 +15,15 @@ MP="$(cd "$HERE/.." && pwd)"                       # mechinterp-play root
 VENV="$HERE/.venv"
 TORCH_INDEX="https://download.pytorch.org/whl/cu130"
 
+# Check the research layout before replacing an environment or downloading torch.
+for dep in "$MP/vendor/jacobian-lens" "$MP/vendor/talkie" "$MP"; do
+  if [[ ! -f "$dep/pyproject.toml" && ! -f "$dep/setup.py" ]]; then
+    echo "Missing research package at $dep. See docs/experiments.md." >&2
+    echo "For the saved results, use requirements-notebook.txt instead." >&2
+    exit 1
+  fi
+done
+
 echo ">> creating venv at $VENV (python 3.13)"
 uv venv --clear --python 3.13 "$VENV"
 

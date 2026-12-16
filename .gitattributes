@@ -1,0 +1,9 @@
+# Keep archived bytes and frozen script hashes stable on Windows checkouts.
+.git* text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.ipynb text eol=lf
+*.md text eol=lf
+*.png binary

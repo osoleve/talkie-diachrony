@@ -1,5 +1,7 @@
 # venv (rebuild via setup_venv.sh)
 .venv/
+.venv-notebook/
+.ipynb_checkpoints/
 __pycache__/
 *.pyc
 

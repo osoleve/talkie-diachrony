@@ -1,84 +1,65 @@
-"""Generate diachrony_walkthrough.ipynb — a follow-along notebook for the
-E-A → E-O diachronic J-space program. Cells load saved artifacts (fast) and
-re-run the core geometry live (one layer) so the reader sees the actual math
-execute. Regenerate with:  python make_walkthrough.py
-"""
+"""Generate the Talkie Diachrony walkthrough. Use --execute to refresh outputs."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path
+from textwrap import indent
 
 import nbformat as nbf
 
 nb = nbf.v4.new_notebook()
 cells = []
-md = lambda s: cells.append(nbf.v4.new_markdown_cell(s))
-py = lambda s: cells.append(nbf.v4.new_code_cell(s))
+
+
+def md(source):
+    cells.append(nbf.v4.new_markdown_cell(source))
+
+
+def py(source):
+    cells.append(nbf.v4.new_code_cell(source))
+
+
+def live(source):
+    """Keep the original model-dependent calculations available as opt-ins."""
+    py("# Optional GPU calculation. See RUN_LIVE in the first cell.\n"
+       "if RUN_LIVE:\n" + indent(source.rstrip(), "    ") + "\n")
+
 
 md("""\
-# A Century in the Tail: Diachronic Structure of J-Space
+# Talkie Diachrony · What changes around a word?
 
-**Two 13B language models, identical architecture, one trained on pre-1931 text
-(`talkie-1930-13b-base`), one on the modern web (`talkie-web-13b-base`). Paired
-Jacobian lenses fit on the same 233-passage 1880–1930 bridge corpus. Corpus era
-is the only intervention.**
+In Talkie 1930, *odds* sits near *obstacles* and *disadvantage*. In Talkie Web,
+*probability* moves from twelfth to second place among its neighbors. How far
+can we go from a shift in association to a claim about a change of sense?
 
-This notebook walks the full experimental arc:
+- **For a close reading**, start with the prompted words in §4 and try changing
+  the word in the plot in §5. Compare *odds*, *probability* and *hazard*.
+- **For the geometry**, see §§1–3 and §11. After alignment the models agree
+  most on the directions that explain the most variation across tokens.
+- **For the intervention**, follow the four pilot words in §6 through the
+  controls in §§12–13. The preregistered test in §14 **failed** to show that
+  the effect was specific to high-drift words. In §15, look for *cheek*.
 
-1. **E-A** — the two models' J-space steering dictionaries are congruent up to a
-   single rotation (95–96% held-out retrieval across a century).
-2. **E-B** — static dictionary drift predicts live workspace content divergence.
-3. **E-D** — the probability/odds cluster de-moralized and de-criminalized;
-   axes reveal it.
-4. **E-C** — 1930 word senses transplant *causally* into the web model through
-   the rotation (and survive a falsification battery, frame diversity, and
-   inversion into the 1930 model).
-5. **E-E/E-E2** — registers transplant as anchor-defined axes, not as residual
-   averages.
-6. **E-F/E-F2** — axis stability is general, and the method detects
-   deliberately broken axes.
-7. **E-G/E-H** — a calibrated, label-free drift detector; the coherence bonus
-   and its mechanism (signal averaging).
-8. **E-I/E-J/E-K** — the unifying spectral claim with both controls closed:
-   *conservation of dictionary structure is monotone in component variance;
-   61% of a century's drift energy lives in components carrying 5.9% of the
-   variance — and that tail is signal, not estimation noise.*
-9. **E-L/E-M** — the transplant result stress-tested: every control re-dosed
-   to *equal output perturbation* (E-L), then the decisive specificity metric
-   re-scored against 200 matched reference draws (E-M). Atomic, gambling, and
-   grid survive; odds demotes to the weakest evidence tier.
-10. **E-N/E-O** — the preregistered 18-word held-out panel **fails the
-    drift-specificity hypothesis** (low-drift controls transplant as readily
-    as high-drift words; tripwire fired), and the exploratory channel
-    decomposition explains why: the injectable quantity is word-associated
-    era vocabulary — string neighborhood plus an arm-nonspecific topical
-    penumbra — not drifted senses, and not shared register. The sense-
-    transplant claim is suspended; the spectral claim (8) is untouched.
-
-**Prerequisites.** Run from `~/mechinterp-play/diachrony/` with the interpreter
-at `~/gpu-art/triangle-lab/.venv/bin/python` (has torch + tiktoken + the
-vendored `talkie`/`jlens` packages on path via `mechinterp-play`). Sections
-marked **[live]** recompute geometry on GPU (~1–2 min total) and need the two
-Talkie checkpoints in the HF cache plus the paired lenses in
-`~/mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709/`. Everything
-else renders from saved artifacts under `diachrony/artifacts/`. The behavioral
-experiments (model forwards) are **not** re-run here — each section names the
-script that regenerates its artifact.
+**Run all** from the repository root with the [notebook dependencies](requirements-notebook.txt).
+The default path uses only the saved results and runs on CPU. All model outputs
+come from the archive. Set `RUN_LIVE` only on a configured research machine to
+also rebuild one layer of geometry and load the auxiliary tensors in §§3 and 8.
+See the [experiment guide](docs/experiments.md) for those prerequisites.
 """)
 
 py("""\
-import json, sys
+import json
 from pathlib import Path
 
-import torch
-import torch.nn.functional as F
 import matplotlib.pyplot as plt
 
-NB_DIR = Path.home() / "mechinterp-play/diachrony"
-ART = NB_DIR / "artifacts"
-LENSES = Path.home() / "mechinterp-play/artifacts/talkie_jlens_pre1931_bridge_20260709"
-sys.path.insert(0, str(NB_DIR))
-
-DEV = "cuda" if torch.cuda.is_available() else "cpu"
+RUN_LIVE = False
+ART = Path("artifacts")
+if not ART.is_dir():
+    raise FileNotFoundError("Start the notebook from the talkie-diachrony repository root.")
 
 def jload(p):
-    return json.loads(Path(p).read_text())
+    return json.loads(Path(p).read_bytes())
 
 def table(rows, headers):
     widths = [max(len(str(h)), *(len(str(r[i])) for r in rows)) for i, h in enumerate(headers)]
@@ -86,31 +67,35 @@ def table(rows, headers):
     print(line(headers)); print(line(["-" * w for w in widths]))
     for r in rows: print(line(r))
 
-print(f"device: {DEV}")
+manifest = jload("manifest.json")
 """)
 
 md("""\
 ## 1. The instruments
 
-Both lenses were fit with identical config on the **same** pre-1931 bridge
-corpus (Gutenberg, HathiTrust, LoC, American Stories newspapers, USPTO
-patents, case law), so dictionary differences reflect the models, not the
-corpus-of-fit. The lens for layer $\\ell$ stores $J_\\ell = \\mathbb{E}\\,
+Two 13B base models share an architecture. One was trained on pre-1931
+writing, the other on modern web text. The lens fits use the same **233
+passages from 1880–1930**. That controls the lens sample. The models' training
+data can differ in genre and source as well as date. See the manifest for
+the limits of the comparison.
+
+The lens for layer $\\ell$ stores $J_\\ell = \\mathbb{E}\\,
 [\\partial h_{\\text{final}} / \\partial h_\\ell]$, the corpus-average Jacobian
 transporting a residual into the final-layer basis before the model's own
 unembedding.
 """)
 
 py("""\
-for name in ("talkie-1930-13b-base", "talkie-web-13b-base"):
-    m = jload(LENSES / name / "metadata.json")
+for key in ("vintage", "web"):
+    m = manifest["lenses"][key]["fit_metadata"]
+    name = m["model_name"]
     print(f"{name}: layers {m['source_layers'][0]}-{m['source_layers'][-1]} -> "
           f"L{m['target_layer']}, d={5120}, prompts={m['n_prompts']}, "
           f"fit {m['elapsed_seconds']/60:.0f} min on {m['gpu']}")
 """)
 
 md("""\
-## 2. Steering dictionaries **[live]**
+## 2. Steering dictionaries
 
 The per-layer *steering dictionary* assigns each vocabulary token $t$ the
 direction $v_{t,\\ell} = J_\\ell^\\top u_t$ — the layer-$\\ell$ input direction
@@ -122,11 +107,20 @@ their intersection. Two gotchas learned the hard way:
 
 - `vocab.txt` holds >65k merges but the models use ranks < 65535 only;
 - BPE *prefix fragments* (`belie`, `condu`) encode tokenizer machinery, not
-  semantics — all headline analyses filter to clean standalone words.
+  so even an alphabetic string can be part of a longer word. E-A keeps
+  leading-space ASCII alphabetic tokens of length ≥3. Later filters vary.
 """)
 
 py("""\
-from ea_dictionary_geometry import (VINTAGE_SNAP, WEB_SNAP, clean_word_tokens,
+ea = jload(ART / "ea_20260712/results.json")
+print(f"{ea['n_shared']:,} shared tokens · {ea['n_fit']:,} for alignment · {ea['n_test']:,} held out")
+""")
+
+live("""\
+import torch
+import torch.nn.functional as F
+DEV = "cuda"
+from ea_dictionary_geometry import (LENS_DIR as LENSES, VINTAGE_SNAP, WEB_SNAP, clean_word_tokens,
                                     load_jacobians, load_unembedding, procrustes)
 
 vv = clean_word_tokens(VINTAGE_SNAP / "vocab.txt")
@@ -148,15 +142,15 @@ print(f"dictionaries at L{L}: {tuple(V.shape)} per model")
 """)
 
 md("""\
-## 3. E-A: Congruence across a century **[live]**
+## 3. E-A · Matching held-out tokens
 
-**The transplant test.** Fit one orthogonal rotation $R$ (Procrustes) on 75% of
+**Retrieval.** Fit one orthogonal rotation $R$ (Procrustes) on 75% of
 shared tokens; ask whether held-out vintage entries land nearest their own web
 counterparts. Identity (no rotation) is the "coordinate systems are unrelated"
 baseline; shuffled-correspondence CKA is the relational-geometry noise floor.
 """)
 
-py("""\
+live("""\
 g = torch.Generator().manual_seed(1930)
 perm = torch.randperm(len(shared), generator=g)
 n_fit = int(len(shared) * 0.75)
@@ -178,8 +172,7 @@ print(f"L{L}: CKA = {cka(V, W):.3f}  (shuffled floor {cka(V, W[shuf]):.3f})")
 """)
 
 py("""\
-ea = jload(ART / "ea_20260712/results.json")
-rows = [[l, r_["retrieval_at_1"], round(r_["cka"], 3), round(r_["cka_shuffled"], 3),
+rows = [[l, f'{r_["retrieval_at_1"]:.2%}', round(r_["cka"], 3), round(r_["cka_shuffled"], 3),
          round(r_["pr_vintage"]), round(r_["pr_web"])]
         for l, r_ in sorted(ea["layers"].items(), key=lambda kv: int(kv[0]))]
 table(rows, ["layer", "retrieval@1", "CKA", "CKA shuf", "PR 1930", "PR web"])
@@ -188,19 +181,19 @@ print(f"\\nwithin-model cross-layer CKA ceiling: "
 """)
 
 md("""\
-Retrieval@1 of ~96% across a century with a single rigid rotation: corpus era
-does not break workspace congruence — it relocates a minority of tokens. Note
-also the **participation ratio**: the web model's dictionary is uniformly
-~15–35% larger *on the same fitting corpus* — dictionary size is a model
-property it carries to any text.
+The nearest web token matches the held-out 1930 token about 95% of the time.
+This is a test of identity among 6,626 alternatives. A token can still have
+very different neighbors. CKA (centered kernel alignment) compares the
+similarities among all the rows. PR (participation ratio) estimates how
+many dimensions carry substantial variation.
 
-**Per-token drift.** The post-rotation cosine of each token is its drift score.
-It must be (a) dictionary-word filtered (fragments) and (b) residualized
-against BPE merge rank (drift correlates −0.47 with rarity). What survives is a
-catalog of 20th-century sense birth.
+**Per-token drift** is indexed by post-rotation cosine. Lower cosine means
+more drift. Raw lists include fragments, and both models' token ranks correlate
+with the score. The optional cell adjusts for merge rank using the full
+untracked score tensor and the system word list.
 """)
 
-py("""\
+live("""\
 d = torch.load(ART / "ea_20260712/drift_scores.pt", weights_only=False)
 dwords, drift = d["words"], d["mean_drift"]
 dvid, dwid = d["vintage_ids"].float(), d["web_ids"].float()
@@ -219,10 +212,8 @@ print("\\nleast drifted:",
 """)
 
 md("""\
-`dial, plastic, neon, media, grid, script, network, menu, host, profile,
-spectrum, atomic, silicon…` — technology sense birth, plus a register cluster
-(what 1930 print wouldn't say). Least drifted: gerunds, comparatives, numerals
-— compositional morphology held still.
+The word comparisons below use the existing E-B selection. They show some
+of the limits of treating the token itself as the unit of meaning.
 
 ## 4. E-B: Does static drift predict live workspace content?
 
@@ -235,20 +226,25 @@ py("""\
 eb = jload(ART / "eb_20260712/analysis.json")
 print(f"mean Jaccard, high-drift words : {eb['mean_jaccard_high_drift']:.3f}")
 print(f"mean Jaccard, control words    : {eb['mean_jaccard_low_drift']:.3f}")
-print(f"Spearman(static drift, overlap): {eb['spearman_jaccard_vs_static_cos']:.2f}\\n")
-for w in ("atomic", "grid", "media", "chat"):
-    r = next(r for r in eb["rows"] if r["word"] == w)
-    print(f"== {w} (J={r['jaccard']:.3f}) ==")
-    print("  1930:", ", ".join(r["vintage_only"][:10]))
-    print("  web :", ", ".join(r["web_only"][:10]))
+print(f"Reported rank association (static cosine, overlap): {eb['spearman_jaccard_vs_static_cos']:.2f}\\n")
+from tools.word_atlas import readouts, frequent
+for r, vintage, web in readouts():
+    if r["word"] in {"atomic", "grid", "chat", "letter"}:
+        print(f"{r['word']} (Jaccard {r['jaccard']:.3f})")
+        print(f"  1930 ({len(vintage)} forms)  {frequent(vintage)}")
+        print(f"  Web  ({len(web)} forms)  {frequent(web)}")
 """)
 
 md("""\
-1930's workspace for **atomic** is *weight* (a chemistry column header); the
-web's is *bomb, blast, annihilation*. **grid** is gridiron vs power/data array.
-**media** is the middle of *mediæval*. Static geometry predicts live content
-(ρ = 0.58). Caveat: vintage readouts carry more BPE fragments, which the word
-filter drops — absolute Jaccard understates similarity; the contrast is valid.
+Each count is the number of top-50 lists containing that form, across
+three prompts and eight layers. Jaccard overlap divides the number of
+shared forms by the size of their union. We recompute it for all 40 words
+from the archived lists and compare it with the reported values.
+
+For **atomic**, the 1930 lists yield just *theory* and *weight* after
+filtering, with *weight* in one list. The web lists yield 91 forms.
+A striking contrast can owe something to which strings survive the filter.
+Use [the atlas](docs/words.md#prompted-readouts) to find counterexamples.
 
 ## 5. E-D: Valence and crime — the probability/odds cluster
 
@@ -264,41 +260,37 @@ print(f"valence: cluster mean Δ(web−1930) = {ed['cluster_mean_delta']:+.3f} "
 rows = [[r["word"], r["z_vintage"], r["z_web"], r["delta"], r["delta_percentile"]]
         for r in ed["cluster"][-8:]]
 table(rows, ["word", "z 1930", "z web", "Δ", "pctl"])
-print("\\n1930 neighbors of 'gambling':", ", ".join(ed["neighbors"]["vintage"]["gambling"][:12]))
-print("web  neighbors of 'gambling':", ", ".join(ed["neighbors"]["web"]["gambling"][:12]))
+from tools.plot_neighbors import plot_neighbors
+plot_neighbors(ed["neighbors"], "odds")  # Try "hazard" or "probability".
+plt.show()
 
 crime = jload(ART / "ed_20260712/crime_axis.json")
-print(f"\\ncrime axis: cluster mean Δ = {crime['cluster_mean_delta']:+.3f} "
-      f"(t = -8.1; every cluster word decriminalized)")
+print(f"\\ncrime axis: cluster mean Δ = {crime['cluster_mean_delta']:+.3f}")
 top = sorted(crime["rows"], key=lambda r: r[1], reverse=True)[:6]
 table([[w, round(a, 2), round(b, 2)] for w, a, b, *_ in top],
       ["word", "crime z 1930", "crime z web"])
 """)
 
 md("""\
-The valence rise is carried by the **vice register** (note `immoral` in 1930's
-gambling neighbors — dropped by the web), the epistemic core is flat, and
-`hazard` moves the other way (venture/daring → threat/menace). The crime axis
-shows the same event from the other side: in 1930, gambling *was* crime
-(z = +2.7) — even `probability` itself loaded +1.28. De-moralization and
-de-criminalization are one historical process on two axes.
+The valence shift is larger for *gambling* (+1.36) than for *probability*
+(+0.02). Yet *probability* moves from +1.28 to +0.20 on the crime axis.
+These are separate dimensions of association. A claim about changing social
+attitudes would need evidence from historical usage.
 
-*(Lesson recorded in the artifacts: the first dynamic run put adjectives in
-nominal frames — "the probably" — and measured ungrammaticality. Match frame
-syntax to target POS; the noun-only analysis replicates the vice-register
-shift at ~4 SEM.)*
+The first prompted analysis put some adjectives and adverbs in noun slots
+(“the probably”). Only the noun comparison used appropriate frames.
 
-## 6. E-C: The concept transplant
+## 6. E-C · Steering four pilot words
 
-The causal move: rotate a vintage dictionary vector into web steering space
-and **inject it during generation** (added at band layers, final position,
-scaled to the residual norm). The load-bearing condition is the **residual**
-— the component orthogonal to the web model's own vector for the same token,
-i.e. the part of 1930's concept the modern model does not have.
+Rotate a 1930 vector into web coordinates and add it during generation at
+the final position of each selected layer. The **residual** removes the
+component parallel to the web model's vector for that token. What remains
+can carry associations, spelling effects and alignment error. The held-out
+test in §14 is essential for interpreting these examples.
 
 Dose matters: ratio 0.5 compounds across 8 layers into token loops; the
 usable band is 0.08–0.15 (KL 0.2–4 nats). Regenerate:
-`ec_transplant.py prep && ec_transplant.py run`.
+`python ec_transplant.py prep` followed by `python ec_transplant.py run`.
 """)
 
 py("""\
@@ -312,10 +304,9 @@ print("grid/residual@0.15:", repr(ec["grid"]["residual@0.15"]["text"][:95].strip
 """)
 
 md("""\
-Unsteered, the web model's *atomic* is the Manhattan Project. The residual —
-which **never contains the token "atomic"** and is orthogonal to the web's own
-vector by construction — makes it discuss molecular weights. `own` amplifies
-the token (loops); `rotated`/`residual` move the *sense*.
+The unsteered web continuation for *atomic* mentions the Manhattan Project.
+After adding the residual it mentions molecular weight. Amplifying the web
+vector alone produces repetition. Which aspect of the donor word moved?
 
 **Falsification battery** (`ec_falsify.py`): leave-words-out rotation (F0),
 sham rotation with permuted correspondence (F1), unrotated vintage vector
@@ -342,13 +333,13 @@ print(" ", repr(fres["atomic"]["cross:grid"]["text"][:100].strip()))
 """)
 
 md("""\
-Sham and raw do nothing; 32/32 random draws produce zero hits; the sense
-follows the donor vector across prompts (grid's residual drags the *atomic*
-prompt to the football game). Across 32 word×frame cells: 27 wins, 5 ties,
-0 losses vs the best control.
+For the hand-selected targets, sham and raw controls sometimes produce one
+hit. The random draws produce none. Across the eight frames for four words
+there are 27 wins and five ties against the best control. §12 checks how
+much each intervention changes the output distribution.
 
-**Inversion** (`ec_invert.py`): the rotation is orthogonal, so web→1930 is
-$R^\\top$. Handing a pre-Hiroshima model the 2026 atomic prior:
+**Inversion** (`ec_invert.py`) uses the transpose of the rotation to
+steer Talkie 1930 with a direction from Talkie Web.
 """)
 
 py("""\
@@ -361,13 +352,9 @@ print("(unsteered 1930 'gambling', newspaper frame:",
 """)
 
 md("""\
-*"…a bomb that would be used in the future."* The receiver reconstructs the
-injected prior from its own materials — WWI bombs, radium — and the only shape
-available is premonition. (And the unsteered 1930 continuation for gambling is
-a police raid: the E-D crime register confirmed behaviorally, no steering.)
-The inversion is systematically weaker than the forward direction: the web
-corpus contains 1930; 1930 contains no future, and has a smaller dictionary PR
-to compose with.
+These are individual continuations. They illustrate how steering can draw
+on material already available to the receiving model. They cannot establish
+the origin or historical novelty of a concept.
 
 ## 7. E-E / E-E2: What is a register, geometrically?
 
@@ -376,8 +363,7 @@ Two attempts to transplant the 1930 crime *register* (rather than a word):
 - **E-E (negative)**: averaging the vice cluster's rotated residuals cancels
   the register — the mean keeps the shared *topic* (gaming, sporting), crime
   hits ≈ 0, indistinguishable from a generic-1930 direction built identically
-  from neutral nouns. Registers live in word-specific binding, not as
-  cluster-mean components.
+  from neutral nouns.
 - **E-E2 (positive)**: an **anchor-defined axis** (10 crime anchors − 10
   neutral refs, scoring targets fully disjoint from anchors) transports at
   parity with the web's own native crime axis.
@@ -400,7 +386,7 @@ that was scattered senses in 1930), **d2_scattered** (incoherent but
 era-stable anchors), **d3_comm** (same domain as d1, stable anchors).
 """)
 
-py("""\
+live("""\
 surv = torch.load(ART / "ef_axes_20260712/axis_survey_vectors.pt", weights_only=False)
 fail = torch.load(ART / "ef2_fail_20260712/fail_axes_vectors.pt", weights_only=False)
 layers = surv["layers"]
@@ -415,6 +401,9 @@ plt.xlabel("layer"); plt.ylabel("cos(transported, web-native)")
 plt.title("Axis transport: 8 stable axes (grey) vs designed-to-fail probes")
 plt.legend(); plt.tight_layout(); plt.show()
 
+""")
+
+py("""\
 ef = jload(ART / "ef_axes_20260712/axis_survey_analysis.json")
 table([[a, v["cos_mid"], round(sum(v["transported"]) / len(v["transported"]), 2),
         round(sum(v["webnative"]) / len(v["webnative"]), 2), v["fidelity"]]
@@ -423,17 +412,17 @@ table([[a, v["cos_mid"], round(sum(v["transported"]) / len(v["transported"]), 2)
 """)
 
 md("""\
-Every stable axis transports at behavioral parity (fidelity 0.85–1.50, sham 0
-in all cells); d1_tech's *best* layer (0.576) sits below every stable axis's
-*worst* (0.672) — total separation, and the two controls pin the cause to
-anchor drift, not incoherence or domain. The method detects moved axes.
+The table uses the saved E-F summary. The optional plot also uses the E-F2
+vector files. The original run found lower alignment for the technology
+probe than for any of the eight stable axes. The next section shows the
+mid-layer comparison for the subset included in E-G.
 
 ## 9. E-G: The calibrated drift detector
 
 200 random 8-anchor axes across ten drift deciles of a frequency-controlled
 pool, one LOO rotation. Rank confound handled by partial correlation:
 partial(cos, drift | log-rank) = **0.73** vs partial(cos, log-rank | drift) =
-−0.24 — the detector detects drift, not rarity.
+−0.24. Here drift is a geometric score, with lower cosine indicating more change.
 """)
 
 py("""\
@@ -443,70 +432,67 @@ ys = [r["cos_mid_mean"] for r in eg["rows"]]
 es = [r["cos_mid_sd"] for r in eg["rows"]]
 plt.figure(figsize=(7, 4))
 plt.errorbar(xs, ys, yerr=es, fmt="o-", capsize=3, label="random 8-anchor sets (20/decile)")
-a, b = eg["linfit"]
 for name, v in eg["ef_validation"].items():
     plt.scatter([v["anchor_drift"]], [v["observed_refit"]],
                 marker="x" if name == "d1_tech" else "^",
                 color="red" if name == "d1_tech" else "green", zorder=5)
-    plt.annotate(name, (v["anchor_drift"], v["observed_refit"]), fontsize=7,
-                 xytext=(4, 4), textcoords="offset points")
-plt.xlabel("anchor-set mean drift (E-A cosine)"); plt.ylabel("axis cos@mid")
-plt.title(f"Band-departure calibration (per-set Pearson {eg['pearson_mid']:.2f})")
+    offset = (-37, 4) if name == "science" else (5, 4)
+    plt.annotate(name, (v["anchor_drift"], v["observed_refit"]), fontsize=8,
+                 xytext=offset, textcoords="offset points")
+plt.ylim(.495, .793)
+plt.xlabel("Mean token cosine after alignment (higher = less drift)")
+plt.ylabel("Axis cosine at layer 31")
+plt.title(f"Anchor similarity and axis alignment (Pearson r = {eg['pearson_mid']:.2f})")
 plt.legend(); plt.tight_layout(); plt.show()
-print("coherent-domain axes sit +0.06–0.10 ABOVE the random-set curve -> §10")
+
 """)
 
 md("""\
 ## 10. E-H: The coherence bonus and its mechanism
 
-k-swap dose-response: coherent NN-cluster axes vs variants with k members
-replaced by drift-matched random words — drift and rank held *exactly* fixed,
-only coherence varies.
+Replace up to eight members of a group of close neighbors with random
+words matched on drift. Across the five conditions, mean cosine stays
+near 0.730 and mean log rank varies between 9.18 and 9.21.
 """)
 
 py("""\
 eh = jload(ART / "eh_coherence_20260712/coherence.json")
 dr = eh["dose_response"]
-fig, ax1 = plt.subplots(figsize=(6.5, 4))
-ax1.plot([r["k"] for r in dr], [r["cos"] for r in dr], "o-", color="tab:blue")
-ax1.set_xlabel("k anchors swapped for drift-matched random words")
-ax1.set_ylabel("axis cos", color="tab:blue")
-ax2 = ax1.twinx()
-ax2.plot([r["k"] for r in dr], [r["coherence_v"] for r in dr], "s--", color="tab:orange")
-ax2.set_ylabel("anchor coherence", color="tab:orange")
-plt.title("Coherence dose-response (drift & rank held fixed)")
-plt.tight_layout(); plt.show()
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.5))
+for ax, key, title, color in zip(axes, ["coherence_v", "cos"],
+        ["Anchor coherence", "Axis alignment"], ["#a03d1e", "#146764"]):
+    ax.plot([r["k"] for r in dr], [r[key] for r in dr], "o-", color=color)
+    ax.set(title=title, xlabel="Number of anchors replaced", ylabel="Mean cosine",
+           xticks=[0, 2, 4, 6, 8])
+plt.tight_layout()
+plt.show()
 p = eh["partials"]
 print(f"partial(cos, coherence | drift, rank) = {p['coherence']:+.3f}")
 print(f"partial(cos, drift | coherence, rank) = {p['drift']:+.3f}")
-print(f"partial(cos, coherence | ..., NORM)   = {p['coherence_given_norm']:+.3f}  "
-      f"<- norm mediates: corr(coherence, axis norm) = 0.97")
+print(f"partial(cos, coherence | drift, rank, norm) = {p['coherence_given_norm']:+.3f}")
 """)
 
 md("""\
-The bonus is real (Δcos = +0.060, matching the E-F offset) and fully mediated
-by the pre-normalization norm of the averaged direction: coherent anchors
-share a large common component that survives averaging; random means are
-noise-dominated residuals. **The rotation conserves high-norm shared
-components** — which is the E-I claim in miniature.
+The association with coherence shrinks and changes sign after controlling for the norm of
+the averaged direction. A possible explanation is that a shared component
+survives averaging more easily in a coherent group.
 
-## 11. E-I / E-J / E-K: The spectrum, with both controls closed
+## 11. E-I, E-J and E-K · Where the models agree
 
-Eigendecompose the vintage dictionary over the pool; per component, measure
-whether the transported direction reproduces the component's word-loading
-pattern on the web side (regularization-free; the naive lstsq-direction cosine
-is tail-amplified garbage — a recorded lesson).
+At layer 31, rank the principal components of the 1930 dictionary by
+variance over 5,546 tokens excluded from the alignment fit. For each
+component, project the words onto that direction. Do the web projections,
+using the rotated direction, put the same words high and low? **Pattern r**
+is the correlation of those two lists of numbers.
 
-Two confounds, two controls:
+- **E-J** repeats the fit with whitening to reduce the influence of
+  high-variance directions when learning the rotation.
+- **E-K** compares two lenses for the same 1930 model fitted on disjoint
+  halves of the original sample. This checks sensitivity to lens fitting.
 
-- **E-J (estimator)**: Procrustes spends capacity ∝ variance, so a
-  head-favoring curve could be estimator bias. Refit on **whitened** vectors
-  (variance-equalized influence, condition-capped): 98% of the gradient
-  survives.
-- **E-K (noise floor)**: the tail could be estimation noise. Two *independent*
-  lens fits of the same model on disjoint halves of the bridge prompts
-  (~3.2 h each on a GB10), identical measurement between them. Pre-registered
-  rule: floor tail ≈ 0.9 → the tail claim ships; ≈ 0.1 → it deflates.
+The [coordinate note](docs/experiments.md#residual-energy) explains why
+this plot uses pattern correlation and omits the archived estimates of
+residual energy by component.
 """)
 
 py("""\
@@ -514,34 +500,30 @@ ei = jload(ART / "ei_spectrum_20260712/spectrum.json")
 ej = jload(ART / "ej_whitened_20260712/whitened_control.json")
 ek = jload(ART / "ek_noise_floor_20260712/noise_floor_analysis.json")
 
-mids = [(lo + hi) / 2 for lo, hi in (r["bin"] for r in ei["pattern_r_bins"])]
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
-ax1.semilogx(mids, [r["pattern_r"] for r in ei["pattern_r_bins"]], "o-", label="cross-century (raw fit)")
-ax1.semilogx(mids, [r["whitened"] for r in ej["bins"]], "s--", label="cross-century (whitened fit, E-J)")
-ax1.semilogx(mids, [r["floor_r"] for r in ek["bins"]], "^-", color="green",
-             label="same-model noise floor (E-K)")
-ax1.set_xlabel("eigencomponent rank (bin midpoint)"); ax1.set_ylabel("conservation (pattern r)")
-ax1.set_title("Conservation spectrum + controls"); ax1.legend(fontsize=8)
-
-ax2.loglog(mids, [r["cross_rs"] for r in ek["bins"]], "o-", label="cross-century resid/signal")
-ax2.loglog(mids, [max(r["floor_rs"], 1e-4) for r in ek["bins"]], "^-", color="green",
-           label="same-model floor")
-ax2.set_xlabel("eigencomponent rank"); ax2.set_ylabel("residual / signal energy")
-ax2.set_title("Where drift energy lives"); ax2.legend(fontsize=8)
-plt.tight_layout(); plt.show()
+mids = [(lo + hi) / 2 for lo, hi in (r["bin"] for r in ek["bins"])]
+fig, ax = plt.subplots(figsize=(8, 4.2))
+ax.semilogx(mids, [r["floor_r"] for r in ek["bins"]], "^:", color="#555e70",
+            label="Same model, separate fits (E-K)")
+ax.semilogx(mids, [r["cross_r"] for r in ek["bins"]], "o-", color="#146764",
+            label="Across models (E-K)")
+ax.semilogx(mids, [r["whitened"] for r in ej["bins"]], "s--", color="#a03d1e",
+            label="Across models, whitened (E-J)")
+ax.set(xlabel="Component rank (bin midpoint, log scale)", ylabel="Mean pattern correlation",
+       ylim=(-.03, 1.06), title=f"Agreement across {ei['pool']:,} tokens at layer 31")
+ax.legend(loc="lower left")
+plt.tight_layout()
+plt.show()
 
 v = ek["verdict"]
-print(f"floor tail r = {v['floor_tail_r']}   cross tail r = {v['cross_tail_r']}")
-print(f"total floor residual energy = {v['floor_total_resid_over_cross']}x the cross residual")
-print(f"corr(log eigenvalue, pattern r): raw {ei['corr_logvar_pattern_r']}, "
-      f"whitened {ej['corr_logvar']['whitened_fit']}")
+print(f"Tail (indices 2000–5119): same model {v['floor_tail_r']}, across models {v['cross_tail_r']}")
+print("E-J: first 100 and last 3,120 components", ej["head_tail"])
 """)
 
 md("""\
-**Verdict (against the pre-registered rule): floor tail r = 0.975 vs
-cross-century 0.078; total same-model residual = 0.001× the cross-century
-residual — and the floor is deliberately ~2× conservative (116-prompt halves
-defending 233-prompt fits).** The tail is drift, not noise.
+Across models, agreement drops as components account for less variation.
+The decline persists with whitening. Agreement stays high for two fits of
+the same model. The split-half result addresses one source of uncertainty.
+It cannot separate changes in usage from differences in training or tokenization.
 
 ## 12. E-L: Matched effective dose — is it the sense, or just the kick?
 
@@ -622,7 +604,7 @@ means = [em["words"][w]["word_margin"]["mean"] for w in names]
 los = [means[i] - em["words"][w]["word_margin"]["draw_lo95"] for i, w in enumerate(names)]
 his = [em["words"][w]["word_margin"]["draw_hi95"] - means[i] for i, w in enumerate(names)]
 ax.errorbar(means, range(len(names)), xerr=[los, his], fmt="o", capsize=4, color="grey")
-ax.axvline(0, color="red", lw=1)
+ax.axvline(0, color="#595959", lw=1, zorder=0)
 ax.set_yticks(range(len(names))); ax.set_yticklabels(names)
 ax.invert_yaxis()
 ax.set_xlabel("LOO − best-control dspec margin")
@@ -650,21 +632,20 @@ the E-N panel's preregistered matching floor.
 
 ## 14. E-N: The preregistered panel — the transplant claim meets its test
 
-Everything through E-M was built on four pilot words chosen *because* they
-showed the effect. E-N is the confirmatory step: an 18-word panel derived
-**mechanically and outcome-blind** from the E-A drift ranking (dictionary,
-rank, family, and BPE-fragment filters — no judgment calls), split 12
-high-drift / 6 low-drift *before* any model scoring, protocol frozen at
-commit `b43a3ca` with two dated pre-analysis amendments, run dual-node, and
-analyzed exactly once behind an outcome-blind structural validator
-(regenerate: `en_panel.py`, `en_validate.py`, `en_analysis.py`; protocol:
-`en_panel_prereg.md`).
+The steering pilot focused on four selected words. For the new 18-word
+panel, the team froze the [protocol](en_panel_prereg.md) before steering,
+with two dated amendments before analysis. The study derived its own
+target lists from readouts on six prompts per word. Scoring used eight
+different prompts. The [archive](artifacts/en_panel_20260713/) preserves
+the validation and the one-time analysis.
 
-Preregistered hypotheses: **H1** — high-drift words pass (positive
-LOO−best-control margin) at a higher rate than low-drift controls (one-sided
-Fisher); **H2** — high-arm margins are positive overall (bootstrap CI on the
-median). Plus a tripwire: ≥3/6 low-arm passes means the contrast is not
-measuring drift, whatever H1 says.
+- **H1** asks whether high-drift words pass at a higher rate than
+  low-drift controls (one-sided Fisher test). A word passes if its 95%
+  reference-draw interval lies entirely above zero.
+- **H2** asks whether the median high-drift margin is positive (bootstrap
+  over words).
+- Three or more passes among the six controls trigger the protocol's
+  rule to suspend the sense-transfer claim.
 """)
 
 py("""\
@@ -687,28 +668,22 @@ print(f"low-arm tripwire (>=3/6): "
 """)
 
 md("""\
-**H1 FAIL (p = 0.294), H2 PASS (+1.39 [+0.48, +4.43]), tripwire FIRED at
-exactly 3/6.** The injections do something real and positive (H2), but
-low-drift words' residuals deliver target-specific content just as readily
-— so whatever the specificity contrast measures, it is not word-sense
-drift. Per the frozen interpretation commitments: E-C/E-L/E-M demote to
-exploratory case studies and the sense-transplant claim is suspended. Note
-the two largest margins sit on `cheek` (+12.3) and `fart` (+7.2), the
-panel's most string-neighborhood-suspect derivations — which motivates the
-diagnosis.
+**The primary test failed.** Nine of 12 high-drift words passed, as did
+three of six low-drift controls (one-sided Fisher p = 0.294). Three passes
+in the control group also triggered the preregistered stopping rule for the
+interpretation. The positive high-group median (H2) does not establish
+specificity to drift. The pilot examples remain exploratory and the
+sense-transplant claim is suspended.
 
 ## 15. E-O: Where the margin actually lives
 
-Exploratory channel decomposition (`eo_register_strip.py`): each E-N word's
-**frozen** target set is relabeled — never altered — into three channels,
-and the E-N endpoint is re-scored per channel with pinned ratios and fresh
-matched draws. **register** = appears in the vintage-specific vocabulary of
-≥3 of 20 generic era-stable filler words (269-token pool: telegrams,
-despatches, hitherto, …); **neighborhood** = string neighbor of the panel
-word (prefix ≥3 or Levenshtein ≤2); **sense_core** = the rest, i.e. the
-putative drifted-sense content. Fixed predictions: a register story puts
-both arms' margins in the register channel; a sense story puts them in
-high-arm core.
+The exploratory [follow-up](eo_register_strip.py) kept the same target
+IDs and rescored three subsets separately. **Register** covers forms
+that appeared in the 1930-specific readouts for at least three of 20
+filler words. **Near forms** share at least three initial characters
+with the query or have an edit distance of at most two. **Remainder**
+(`sense_core`) contains everything else. The labels give no guarantee
+that this last group captures a sense.
 """)
 
 py("""\
@@ -722,16 +697,16 @@ for w, r in eo["words"].items():
         row.append(f"{q['mean']:+.2f}{'*' if q['positive'] else ''}" if q else "—")
     rows.append(row)
 table(rows, ["word", "arm", "E-N whole", "core", "neighborhood", "register"])
-print("\\n(* = 95% reference-draw sensitivity interval excludes 0)\\n")
+print("\\n(* = lower bound of the 95% reference-draw interval above zero)\\n")
 for k, v in eo["arm_channel"].items():
     print(f"{k:22s} mean {v['mean_of_means']:+.2f} "
           f"({v['n_positive_words']}/{v['n_words']} words positive)")
 
-fig, ax = plt.subplots(figsize=(7, 5.5))
+fig, ax = plt.subplots(figsize=(8, 6.5))
 names = sorted(eo["words"], key=lambda w: (eo["words"][w]["arm"] != "high",
                                            -en["words"][w]["margin"]["mean"]))
-colors = {"sense_core": "tab:blue", "neighborhood": "tab:orange",
-          "register": "tab:green"}
+colors = {"sense_core": "#146764", "neighborhood": "#a03d1e", "register": "#6e64a2"}
+labels = {"sense_core": "Remainder", "neighborhood": "Near forms", "register": "Register"}
 for i, w in enumerate(names):
     ax.plot(en["words"][w]["margin"]["mean"], i, "k|", ms=12,
             label="E-N whole set" if i == 0 else None)
@@ -742,47 +717,55 @@ for i, w in enumerate(names):
             ax.errorbar(q["mean"], y,
                         xerr=[[q["mean"] - q["draw_lo95"]],
                               [q["draw_hi95"] - q["mean"]]],
-                        fmt="o", ms=4, capsize=2, color=colors[c],
-                        label=c if w == names[0] else None)
+                        fmt=("o", "s", "^")[j], ms=4, capsize=2, color=colors[c],
+                        label=labels[c] if w == names[0] else None)
 ax.axvline(0, color="red", lw=1)
 ax.axhline(11.5, color="grey", lw=0.5, ls="--")
-ax.text(14.5, 5.5, "high arm", rotation=90, va="center", color="grey")
-ax.text(14.5, 14.7, "low arm", rotation=90, va="center", color="grey")
+ax.text(15.5, 8, "High drift", ha="right", color="#444444")
+ax.text(15.5, 14, "Low drift", ha="right", color="#444444")
 ax.set_yticks(range(len(names))); ax.set_yticklabels(names)
 ax.invert_yaxis()
 ax.set_xlabel("LOO − best-control dspec margin")
-ax.set_title("E-O: the E-N margin, decomposed by channel")
-ax.legend(loc="lower right", fontsize=8)
+ax.set_title("Whole target sets and independently scored subsets")
+ax.legend(loc="upper center", bbox_to_anchor=(.5, -.1), ncol=4, fontsize=9)
 plt.tight_layout(); plt.show()
 """)
 
 md("""\
-Both pre-stated stories lose. **Register is uniformly non-positive (0/14
-words, both arms)** — the residual does not carry shared era register.
-**Neighborhood dominates wherever present (6/6 positive)**: cheek's entire
-+12.3 is the check/checks family (its core is −0.2), and corporate's +9.4
-neighborhood is the single token `incorporate`, a morphological relative the
-family-exclusion stemmer missed but Levenshtein ≤2 caught. And for every
-uncontaminated word, **core reproduces the E-N margin almost exactly —
-in both arms** (high +1.46 mean, low +0.92). Working diagnosis: what
-transplants is the word's *vintage topical penumbra* plus its string
-neighborhood — word-associated era vocabulary that exists for drifted and
-undrifted words alike. A confirmatory version needs its own prereg.
+The largest whole-set margin belongs to **cheek**. Its near forms are
+*check*, *checks*, *checking* and *checked*. Those forms score +15.36,
+while the remainder scores −0.23. The scores are separate contrasts and
+cannot be added together. For other words such as *reaches*, the remainder
+still scores positively despite low drift. None of the 14 words with
+shared-register targets has a positive register interval.
 
-## 16. The claim, and how to reproduce everything
+A final exploratory pilot considered how well a linear approximation of
+the intervention predicts the score on the remaining tokens.
+""")
 
-> Two language models trained on corpora a century apart learn the same
-> high-variance structure of English concept space, up to a rotation.
-> Conservation of dictionary structure is monotone in component variance
-> (estimator-independent, E-J); 61% of a century's semantic-drift energy lives
-> in components carrying 5.9% of the variance, above a measured same-model
-> noise floor of 0.1% (E-K); and the drift axes are conserved while word
-> positions move within them (E-F, E-G). Rotation-mediated injection moves
-> real, dose-matched, reference-robust era content (E-C, E-L, E-M, E-N H2) —
-> but the preregistered panel (E-N) showed the effect is **not specific to
-> drifted senses**: what injects is word-associated era vocabulary (topical
-> penumbra + string neighborhood, E-O). The sense-transplant claim is
-> suspended pending a confirmatory diagnosis experiment.
+py("""\
+pilot = jload(ART / "eo_register_strip_20260713/penumbra_pilot.json")
+print(pilot["note"])
+for key in ("fo_align", "arm_high"):
+    p = pilot["spearman_vs_core_margin"][key]
+    print(f"{key}: rank correlation {p['rho']:+.3f}, unadjusted permutation p = {p['perm_p_two_sided']:.3f}")
+""")
+
+md("""\
+The approximation (`fo_align`) shares reference draws with the outcome.
+Several predictors were tried on these same 18 words. Its correlation is a
+lead for a new panel, with no change to the preregistered verdict.
+
+## 16. What the evidence supports
+
+The models align closely enough to recover most held-out tokens. Their
+high-variance directions agree more closely than their low-variance ones.
+Intervening on a word's representation can change the associations we
+read out. The experiment leaves open when that change counts as a
+transfer of sense.
+
+[Experiment guide](docs/experiments.md) · [Word atlas](docs/words.md) ·
+[Detailed results](FINDINGS.md)
 
 | section | script | artifact dir |
 |---|---|---|
@@ -799,26 +782,33 @@ undrifted words alike. A confirmatory version needs its own prereg.
 | E-L | `el_matched_dose.py`, `el_invert_controls.py` | `el_matched_20260713/` |
 | E-M | `em_ref_robustness.py` | `em_ref_robustness_20260713/` |
 | E-N | `en_panel.py` + `en_validate.py`/`en_analysis.py`/`en_merge.py` (prereg: `en_panel_prereg.md`) | `en_panel_20260713/` |
-| E-O | `eo_register_strip.py` | `eo_register_strip_20260713/` |
+| E-O | `eo_register_strip.py`, `eo_penumbra_pilot.py` | `eo_register_strip_20260713/` |
 
-**Standing caveats.** Behavioral experiments use one to eight carrier frames
-and small readout counts (the falsification battery, frame sweep, and
-matched-dose/matched-reference controls are the defense); odds' transplant
-claim is readout-hit-level only after E-L/E-M; a few bare/capitalized target
-forms match loosely against any reference pool (E-M audit) — the E-N panel's
-preregistered floor addresses this; E-D's adjective/adverb dynamic
-measurements need POS-matched frames
-(bug documented, noun analyses unaffected); the E-K floor is bf16-on-GB10
-while the production lenses were fit elsewhere (conservative direction);
-vintage/web sense-target reachability differs by tokenizer (checked and
-reported wherever it matters); `talkie-1930`'s corpus is not perfectly virgin
-of, e.g., Wells' 1914 "atomic bombs" — baselines quantify the prior's
-weakness. Full details: `FINDINGS.md` beside this notebook.
+The table lists the original scripts. Rebuilding the experiments requires
+the external stack described in the guide. The shipped notebook uses the
+saved results and leaves the frozen E-N analysis untouched.
 """)
 
-nb.cells = cells
-nb.metadata.kernelspec = {"display_name": "Python 3", "language": "python",
-                          "name": "python3"}
-out = "diachrony_walkthrough.ipynb"
-nbf.write(nb, out)
-print(f"wrote {out} with {len(cells)} cells")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute", action="store_true", help="run the CPU walkthrough")
+    args = parser.parse_args()
+    for cell in cells:
+        cell.id = sha256(cell.source.encode()).hexdigest()[:12]
+    nb.cells = cells
+    nb.metadata.kernelspec = {"display_name": "Python 3", "language": "python",
+                              "name": "python3"}
+    root = Path(__file__).resolve().parent
+    if args.execute:
+        from nbclient import NotebookClient
+
+        NotebookClient(nb, timeout=120, record_timing=False).execute(cwd=str(root))
+    nbf.validate(nb)
+    out = root / "diachrony_walkthrough.ipynb"
+    out.write_text(nbf.writes(nb) + "\n", encoding="utf-8", newline="\n")
+    print(f"Wrote {out.name} with {len(cells)} cells")
+
+
+if __name__ == "__main__":
+    main()

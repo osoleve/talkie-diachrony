@@ -1,20 +1,31 @@
-# Diachronic J-space: talkie-1930 vs talkie-web (13B)
+# Talkie Diachrony · Research findings
 
-Preliminary findings, 2026-07-12. Two base models, identical architecture,
-identical fitting corpus (233-passage pre-1931 bridge), corpus era is the only
-intervention. Lenses: layers 27–34 → target 39, d=5120. All experiments in
-`~/mechinterp-play/diachrony/`; run with the interpreter at
-`~/gpu-art/triangle-lab/.venv/bin/python`.
+[Overview](README.md) · [Word atlas](docs/words.md) · [Experiment guide](docs/experiments.md) · [Notebook](diachrony_walkthrough.ipynb)
+
+These notes follow the experiments of July 12–13, 2026, including the early
+interpretations and later checks. The models share an architecture. Both
+lenses use the same 233 pre-1931 passages and map layers 27–34 to layer 39
+(d = 5,120). The [manifest](manifest.json) records the limits on attributing
+differences to the era of pretraining alone.
+
+> [!IMPORTANT]
+> **Read the pilots in light of the held-out test.** E-N failed its primary
+> hypothesis and reached the prespecified threshold of three low-drift
+> control passes. The sense-transfer claim is suspended. E-O is exploratory.
+> [Compare all 18 words](docs/words.md#steering).
+>
+> **The spectrum has two distinct measurements.** E-J and E-K support
+> the decline in pattern correlation. The archived percentage of residual
+> energy attributed to the tail needs a [coordinate correction](docs/experiments.md#residual-energy).
 
 ## E-A: Dictionary geometry (`ea_dictionary_geometry.py`, `artifacts/ea_20260712/`)
 
-Steering dictionaries V_l = U_shared @ J_l over 26,503 shared clean BPE word
-tokens.
+Steering dictionaries V_l = U_shared @ J_l over 26,503 shared alphabetic BPE
+tokens. Some of these strings are fragments.
 
-- **Rotation transplant across a century:** orthogonal Procrustes fit on 75% of
-  shared tokens → held-out retrieval@1 = **95–96% at every layer** (chance
-  0.015%, identity 0). Corpus era does not break workspace congruence; it
-  relocates a minority of tokens.
+- **Token retrieval.** Orthogonal Procrustes fit on 75% of shared tokens
+  gives **94.8–96.4%** retrieval at rank one among 6,626 held-out tokens.
+  Chance is 0.015%. The identity map gets zero or one match per layer.
 - **CKA** vintage↔web 0.63–0.71 (shuffled floor 0.03–0.06; within-model
   L27↔L34 ceiling 0.92).
 - **Participation ratio:** web dictionary uniformly larger on the *same*
@@ -32,16 +43,16 @@ tokens.
 Top-k J-lens readouts, 20 high-drift nouns vs 20 low-drift controls, neutral
 frames, final position, band layers.
 
-- Jaccard of workspace content: high-drift **0.053** vs controls **0.169**;
-  Spearman(static drift, readout overlap) = **0.58**. Static geometry predicts
-  live workspace content.
+- Mean Jaccard overlap is **0.053** for high-drift words and **0.169**
+  for controls. Higher post-rotation cosine is associated with higher
+  overlap (reported rank association **0.58**).
 - Qualitative: atomic → *weight* (1930) vs *bomb/blast/annihilation* (web);
   grid → *cage/irons/gridiron* vs *array/alignment/blackout*; media →
   *mediæ-val fragment* vs *advertising/bias*; chat → *betwixt* vs *bot/box*;
   silicon → *content* (assay) vs *amorphous/atoms* (zero overlap).
-- Caveat: vintage readouts contain more BPE fragments (dropped by the word
-  filter → smaller sets → globally depressed Jaccard). Contrast is valid;
-  absolute levels understate similarity.
+- The string filter drops many more tokens in the 1930 readouts. Compare
+  the [retained set sizes](docs/words.md#prompted-readouts) before drawing
+  conclusions from this contrast.
 
 ## E-D: Valence drift of the probability/odds cluster (`ed_valence_drift.py`, `ed2_valence_dynamic.py`, `artifacts/ed_20260712/`)
 
@@ -72,15 +83,14 @@ tokens. Prompted by Andy's mood-ring observation of a weak valence change.
 
 Axis from 15 crime/violence anchors vs 15 neutral references.
 
-- **Cluster Δ(web−1930) = −0.53, t = −8.1; every cluster word decriminalized.**
+- **Cluster Δ(web−1930) = −0.53, t = −8.1; every cluster word scored lower.**
 - 1930 crime-axis loadings: gambling +2.7, gambler +1.6, risk +1.4, hazard
   +1.4, **probability +1.28**, lottery +1.1 → web: gambling +1.6,
   probability +0.20.
-- Synthesis: in 1930 the vice and crime registers were one register (gambling
-  broadly illegal); the valence rise and the decriminalization are the same
-  historical process measured along two axes. The epistemic core of
-  probability vocabulary was already neutral and stayed put; its *social
-  penumbra* moved.
+- The clearest contrast is `probability`. Its valence changes little, yet
+  its crime-axis score falls by more than a standard deviation. The
+  hypothesis that these associations track changing social attitudes to
+  gambling would need independent historical evidence.
 
 ## Methodological gotchas (repeat offenders)
 
@@ -104,7 +114,7 @@ mathematical identity — the vector can also carry transport error and
 model-specific structure), `random`. Usable band: ratio 0.08–0.15 (KL 0.2–4 nats);
 ratio ≥ 0.5 compounds across 8 layers into token-loop degeneracy.
 
-**The 1930 senses transfer causally:**
+**Pilot continuations and readouts (exploratory after E-N)**
 
 - **atomic** (baseline continuation: Manhattan Project; readout bomb-heavy):
   `residual@0.15` → generation becomes *"weight of the molecule, and then he
@@ -141,7 +151,7 @@ leave-words-out Procrustes (F0: no leakage).
   construction, no semantic alignment): 0–1 hits vs LOO 1–3; atomic text
   stays "bomb". Alignment is the carrier.
 - **F2 raw vintage vector, no rotation**: 0–1 hits; text stays "bomb".
-  Coordinate transport is necessary, matching E-A's identity-retrieval = 0.
+  Coordinate transport is necessary, consistent with E-A's near-zero identity retrieval.
 - **F3 specificity**: sense follows the donor vector across prompts —
   grid-residual in the *atomic* prompt yields "I think I will go to the
   football game"; atomic-residual in the *gambling* prompt yields "the
@@ -720,30 +730,22 @@ pattern correlation between the transported direction's word-loading pattern
 (W·(u_j R)) and the true pattern (V·u_j) — regularization-free. (First-pass
 lstsq-direction cosine was ill-conditioned tail-amplified; discarded.)
 
-- **Conservation is a smooth monotone function of component variance**:
-  pattern r = 0.962 (top-10) → 0.929 → 0.894 → 0.834 → 0.731 → 0.569 →
+- **Mean pattern correlation decreases across the nine variance bins.**
+  Pattern r = 0.962 (top-10) → 0.929 → 0.894 → 0.834 → 0.731 → 0.569 →
   0.338 → 0.132 → 0.028 (tail). corr(log eigenvalue, pattern r) = **0.86**.
-- **Drift energy concentrates in the non-conserved tail**: residual/signal
-  energy ratio rises 0.029 (top-10) → 51.8 (tail). Top-500 components carry
-  61% of dictionary variance but only 10% of drift energy; components 2000+
-  carry 5.9% of variance and **61% of drift energy**.
+- **Residual energy by component requires recomputation.** The first 500
+  components carry 61.3% of variance and the components after the first
+  2,000 carry 5.9%. The corresponding archived residual shares of 9.8%
+  and 60.9% use the 1930 basis on a web-coordinate residual. See the
+  [coordinate note](docs/experiments.md#residual-energy) before using
+  these shares or per-bin residual/signal ratios.
 - Expressibility (best-web-direction pattern fit) stays ≥ 0.94 everywhere —
   near-ceiling by construction (5120 dof); weak diagnostic, ordered but not
   load-bearing.
-- **The unifying statement**: the cross-century rotation acts like a low-pass
-  filter in the dictionary eigenbasis — conservation ∝ component variance.
-  This subsumes everything upstream: E-A's 95% retrieval (neighborhoods live
-  in top components), E-F axis parity (coherent axes load on top components),
-  E-F2's detected failure (scattered-sense means land in the tail), E-H's
-  coherence bonus (norm ≈ top-component loading). The century-invariant part
-  of English concept space is its high-variance shared structure; change
-  lives in the low-variance idiosyncratic detail.
-- Caveat: no spectral noise-floor control on this box (WikiText lenses not
-  local). Matrix-level bound from the bridge 2×2: same-model lens-corpus
-  perturbation = 0.289 rel-Frobenius vs 0.838 cross-model → lens-fit noise
-  ≈ 12% of cross-model residual energy. Tail-concentrated noise cannot be
-  fully excluded without a second same-model lens fit (~94 min/model to
-  produce).
+- The correlation gradient suggests a possible explanation for the
+  high retrieval rates and stability of coherent axes. E-J changes how
+  the rotation is fitted. E-K estimates how much agreement survives
+  fitting two different lenses to the same model.
 
 ## E-J: Whitened-rotation control (`ej_whitened_rotation.py`, `artifacts/ej_whitened_20260712/`)
 
@@ -761,11 +763,10 @@ whitened curves computed in one pipeline; only the estimator differs.
 - Whitened curve uniformly slightly lower — the expected signature of a
   variance-blind fit paying a head tax to chase unalignable tail directions.
   Capacity reallocation, no shape change.
-- **Verdict: the low-pass structure is a property of the geometry, not the
-  estimator. Pretraining on corpora a century apart genuinely conserves
-  high-variance dictionary structure preferentially.**
+- **Interpretation.** The decline in pattern correlation persists under
+  both estimators tested here.
 
-## E-K: Spectral noise floor — HEADLINE SHIPS
+## E-K: Split-half lens comparison
 (`ek_noise_floor_fit.py`, `ek_noise_floor_analysis.py`,
 `artifacts/ek_noise_floor_20260712/`)
 
@@ -779,22 +780,23 @@ Procrustes-outside-pool estimator, same eigenbasis), so the floor includes
 estimator noise, and it is ~2x conservative (116-prompt halves vs 233-prompt
 production fits).
 
-Pre-registered decision rule: floor tail r ≈ 0.9 → headline ships;
-≈ 0.1 → tail claim deflates to estimation noise.
+The original decision rule used high split-half tail correlation (around
+0.9) as evidence against lens-fit noise explaining low cross-model
+correlation. A value around 0.1 would undermine that interpretation.
 
-- **Floor tail (2000+) pattern-r = 0.975** vs cross-century 0.078. Floor is
-  ≥ 0.955 in every bin including 3500–5120.
-- **Total same-model residual energy = 0.001× the cross-century residual.**
-  Deep-tail bin residual/signal: floor 0.031 vs cross 51.8.
-- **Verdict: the tail non-conservation is drift, not estimation noise. The
-  "61% of drift energy in components carrying 5.9% of variance" headline is
-  real.** Both confounds (estimator: E-J; noise floor: E-K) are closed.
+- **Tail pattern r (indices 2000+) is 0.975** between the halves,
+  compared with 0.078 across models. Split-half agreement is at least
+  0.955 in every bin, including the last 1,620 components.
+- **Total same-model residual energy is 0.001× the cross-model residual.**
+  This total is unchanged by orthogonal changes of basis.
+- The split-half result supports the pattern correlation gradient.
+  It cannot validate the archived 60.9% tail energy estimate because
+  E-K repeats the E-I coordinate mismatch for that calculation.
 
 ## Next
 
-- Write-up: spectral arc ("conserved spectrum, drifting tail") is
-  paper-ready — E-I/E-J/E-K unaffected by the E-N outcome. The transplant
-  arc now ends at E-N (negative) + E-O (diagnosis); write it up as such.
+- Recompute the E-I and E-K residual shares after aligning the projection
+  basis. Keep the original artifacts separately for comparison.
 - Confirmatory follow-up to E-O's working diagnosis (own prereg, new
   letter): the penumbra pilot narrows the design — scalar penumbra
   properties don't order core margins, first-order residual↔readout
