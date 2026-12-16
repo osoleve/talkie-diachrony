@@ -55,9 +55,11 @@ An earlier estimate of the fraction of drift energy in the tail needs
 The [atlas](docs/words.md) and [executed notebook](diachrony_walkthrough.ipynb)
 open directly on GitHub. To check the atlas and recompute the 40 overlap
 scores from the saved token lists, use Python 3.10+ with no extra packages.
+From a branch page, **Code → Download ZIP** gives you that exact version.
+Alternatively, clone the reader branch and run the check from its root.
 
 ```sh
-git clone https://github.com/osoleve/talkie-diachrony.git
+git clone --branch codex/reader-guide https://github.com/osoleve/talkie-diachrony.git
 cd talkie-diachrony
 python tools/word_atlas.py --check
 ```
