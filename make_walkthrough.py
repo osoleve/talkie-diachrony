@@ -804,6 +804,15 @@ def main():
         from nbclient import NotebookClient
 
         NotebookClient(nb, timeout=120, record_timing=False).execute(cwd=str(root))
+        # Jupyter may split one print across messages. Preserve figure order.
+        for cell in cells:
+            outputs = cell.get("outputs", [])
+            for i in range(len(outputs) - 1, 0, -1):
+                prev, curr = outputs[i - 1], outputs[i]
+                if (prev.output_type == curr.output_type == "stream"
+                        and prev.name == curr.name):
+                    prev.text += curr.text
+                    outputs.pop(i)
     nbf.validate(nb)
     out = root / "diachrony_walkthrough.ipynb"
     out.write_text(nbf.writes(nb) + "\n", encoding="utf-8", newline="\n")
